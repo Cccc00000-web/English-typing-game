@@ -1,191 +1,694 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我獨自英打 - v4 掉落字母模式</title>
-  <style>
-    body {
-      font-family: system-ui, "Microsoft JhengHei", sans-serif;
-      background-color: #0b0c10;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      margin: 0;
-    }
-    .game-area {
-      position: relative;
-      width: 360px;
-      height: 400px;
-      background: #1f2833;
-      border: 2px solid #45a29e;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 15px;
-    }
-    .falling-char {
-      position: absolute;
-      font-size: 3rem;
-      font-weight: bold;
-      color: #66fcf1;
-      width: 100%;
-      text-align: center;
-      text-shadow: 0 0 10px #66fcf1;
-    }
-    .controls {
-      background: #1f2833;
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      width: 330px;
-    }
-    .control-group {
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .btn {
-      padding: 8px 16px;
-      background: #66fcf1;
-      color: #0b0c10;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .back-link {
-      margin-top: 15px;
-      color: #8892b0;
-      text-decoration: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我獨自英打 - 多元文學與影視副本</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #070913;
+            --card-bg: rgba(18, 23, 42, 0.88);
+            --card-border: #1e295d;
+            --primary-glow: #6366f1;
+            --primary-neon: #818cf8;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-pink: #ec4899;
+            --text-light: #f8fafc;
+            --text-dim: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 10% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .system-badge {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 2px 12px;
+            border-radius: 20px;
+            letter-spacing: 2px;
+            background: rgba(6, 182, 212, 0.05);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-neon) 50%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 850px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 頂部功能列 */
+        .top-action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .force-end-btn {
+            background: rgba(236, 72, 153, 0.1);
+            color: var(--accent-pink);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .force-end-btn:hover {
+            background: var(--accent-pink);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        /* 歌詞/段落流動展示區 */
+        .lyrics-arena {
+            background: rgba(4, 6, 12, 0.9);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lyrics-container {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 0 20px;
+        }
+
+        .lyric-line {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.15rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            white-space: normal;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            text-align: center;
+            padding: 10px 0;
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+            opacity: 0.35;
+            transform: scale(0.95);
+            max-width: 100%;
+        }
+
+        .lyric-line.active {
+            font-size: 1.35rem;
+            color: #fff;
+            opacity: 1;
+            transform: scale(1);
+            text-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+        }
+
+        .char-done {
+            color: var(--accent-green);
+            text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .char-current {
+            color: #fff;
+            background: rgba(99, 102, 241, 0.6);
+            border-bottom: 3px solid var(--accent-cyan);
+            padding: 0 2px;
+        }
+
+        .char-todo {
+            color: var(--text-dim);
+        }
+
+        .lyric-line.active .char-todo {
+            color: #94a3b8;
+        }
+
+        .tip-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+
+        /* 遮罩按鈕層 */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 9, 19, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+        }
+
+        .overlay.hidden {
+            display: none;
+        }
+
+        .overlay h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .overlay p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            max-width: 500px;
+            line-height: 1.5;
+        }
+
+        .result-source-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            max-width: 550px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .source-title {
+            color: var(--accent-cyan);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .source-text {
+            color: var(--text-light);
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .settings-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .setting-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-box select {
+            background: #111827;
+            color: var(--accent-cyan);
+            border: 1px solid var(--card-border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-glow) 0%, #4f46e5 100%);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+        }
+    </style>
 </head>
 <body>
 
-  <h2>v4：十鍵字母掉落訓練</h2>
+    <header>
+        <div class="system-badge">MULTIVERSE QUEST MODE</div>
+        <h1>我獨自英打：多元靈魂副本</h1>
+    </header>
 
-  <div class="controls">
-    <div class="control-group">
-      <label>基礎掉落時間 (秒): <span id="speed-val">8</span>s</label>
-      <input type="range" id="speed-range" min="3" max="14" value="8">
+    <div class="game-container">
+        <!-- 開始與結算遮罩 -->
+        <div class="overlay" id="startOverlay">
+            <h2 id="overlayTitle">影之君王：模式選擇</h2>
+            <p id="overlayDesc">含 20 篇文學名著、影視經典、科技哲學與暗黑題材！隨機抽取不重複。</p>
+            
+            <div id="settingsContainer">
+                <div class="settings-box">
+                    <div class="setting-group">
+                        <label for="modeSelect">遊戲模式：</label>
+                        <select id="modeSelect" onchange="toggleModeSettings()">
+                            <option value="timeAttack">1. 限時挑戰 (看時間內打多少)</option>
+                            <option value="endless">2. 耐力通關 (不限時記錄花費時間)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-group" id="timeLimitGroup">
+                        <label for="timeSelect">限時秒數：</label>
+                        <select id="timeSelect">
+                            <option value="30">30 秒</option>
+                            <option value="60" selected>60 秒</option>
+                            <option value="90">90 秒</option>
+                            <option value="120">120 秒</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultSourceBox" class="result-source-box" style="display: none;">
+                <div class="source-title" id="sourceTitle">原文出處</div>
+                <div class="source-text" id="sourceTextContent"></div>
+            </div>
+
+            <div class="btn-group" id="actionBtnGroup">
+                <button class="btn" onclick="startGame()">開始挑戰</button>
+            </div>
+        </div>
+
+        <!-- 頂部功能列 -->
+        <div class="top-action-bar">
+            <div style="font-size: 0.8rem; color: var(--text-dim);">HUNTER SYSTEM ACTIVE</div>
+            <button class="force-end-btn" onclick="forceEndGame()">強制結束</button>
+        </div>
+
+        <!-- 數據面板 -->
+        <div class="stats-bar">
+            <div class="stat-box">
+                <div class="stat-label">Progress</div>
+                <div class="stat-value" id="progressVal">1 / 5</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">WPM</div>
+                <div class="stat-value" id="wpmVal">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Accuracy</div>
+                <div class="stat-value" id="accVal">100%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label" id="timeLabel">Time Left</div>
+                <div class="stat-value" id="timeVal">60s</div>
+            </div>
+        </div>
+
+        <!-- 歌詞流動展示區 -->
+        <div class="lyrics-arena">
+            <div class="lyrics-container" id="lyricsContainer">
+                <!-- 動態生成的行 -->
+            </div>
+        </div>
+        <div class="tip-text">打對字母即時響起提示音，長句子自動換行、單字完整保留</div>
     </div>
-    <div class="control-group">
-      <label for="accel-check">每答對 3 題加速 1 秒</label>
-      <input type="checkbox" id="accel-check">
-    </div>
-    <button id="start-btn" class="btn" style="width: 100%;">開始挑戰 (10 題)</button>
-  </div>
 
-  <div>得分: <span id="score">0</span> | 落地錯過: <span id="missed">0</span> / 10</div>
+    <script>
+        // 擴充至 20 篇多元題庫（文學、電影、哲學、科技、動漫主題）
+        const masterLibrary = [
+            // 文學名著
+            { text: "It is our choices, Harry, that show what we truly are, far more than our abilities.", source: "《哈利波特：消失的密室》 J.K. Rowling" },
+            { text: "All we have to decide is what to do with the time that is given to us.", source: "《魔戒首部曲：魔戒現身》 J.R.R. Tolkien" },
+            { text: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.", source: "《傲慢與偏見》 Jane Austen" },
+            { text: "So we beat on, boats against the current, borne back ceaselessly into the past.", source: "《大亨小傳》 F. Scott Fitzgerald" },
+            { text: "Dark times lie ahead of us, and there will be a time when we must choose between what is easy and what is right.", source: "《哈利波特：火盃的考驗》 J.K. Rowling" },
+            { text: "To live is the rarest thing in the world. Most people exist, that is all.", source: "《朵莉絲·巴恩斯的呢喃》 Oscar Wilde" },
+            { text: "Not all those who wander are lost in the endless shadows of the gateway.", source: "《魔戒首部曲：魔戒現身》 J.R.R. Tolkien" },
+            { text: "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.", source: "《雙城記》 Charles Dickens" },
+            { text: "Whatever our souls are made of, his and mine are the same.", source: "《咆哮山莊》 Emily Brontë" },
 
-  <div class="game-area" id="game-area">
-    <div id="char" class="falling-char" style="display: none;">?</div>
-  </div>
+            // 影視經典與原力哲學
+            { text: "May the Force be with you, always, through every single battle in the dungeon.", source: "《星際大戰》 Movie Quote" },
+            { text: "Do, or do not. There is no try in this relentless world.", source: "《星際大戰：帝國大反擊》 Master Yoda" },
+            { text: "Why do we fall? So that we can learn to pick ourselves back up.", source: "《蝙蝠俠：開戰時刻》 Christopher Nolan" },
+            { text: "The only limit to our realization of tomorrow will be our doubts of today.", source: "《名言錄》 Franklin D. Roosevelt" },
+            { text: "The future belongs to those who believe in the beauty of their dreams.", source: "《名言錄》 Eleanor Roosevelt" },
 
-  <a href="../index.html" class="back-link">← 回開發歷程</a>
+            // 科技哲學與現代經典
+            { text: "Stay hungry, stay foolish. Never stop searching for the next breakthrough.", source: "《史丹佛畢業演講》 Steve Jobs" },
+            { text: "Talk is cheap. Show me the code and let the results speak for themselves.", source: "《Linux 創辦人》 Linus Torvalds" },
+            { text: "Computers are incredibly fast, accurate, and stupid. Human beings are incredibly slow, inaccurate, and brilliant.", source: "《科技哲學》 Leo Cherne" },
 
-  <script>
-    const keys = ["A", "S", "D", "F", "G", "H", "J", "K", "L", ";"];
-    let score = 0, missed = 0, totalRounds = 0;
-    let currentKey = "";
-    let isPlaying = false;
+            // 主題風格與影子君王對白
+            { text: "Arise! My shadow army shall conquer every obstacle standing in our path.", source: "《我獨自升級》 Solo Leveling System" },
+            { text: "I alone am the one who can grow endlessly in this endless dungeon.", source: "《我獨自升級》 Sung Jin-Woo Quote" },
+            { text: "From the weakest E-Rank to the apex of the S-Rank, the journey never stops.", source: "《我獨自升級》 Hunter Association" }
+        ];
 
-    let posY = 0;
-    let animId = null;
-    let baseSpeed = 8; // 秒數
-    let currentSpeed = 8;
-    let correctCount = 0;
-
-    const charEl = document.getElementById("char");
-    const scoreEl = document.getElementById("score");
-    const missedEl = document.getElementById("missed");
-    const startBtn = document.getElementById("start-btn");
-    const speedRange = document.getElementById("speed-range");
-    const speedVal = document.getElementById("speed-val");
-    const accelCheck = document.getElementById("accel-check");
-    const gameArea = document.getElementById("game-area");
-
-    speedRange.addEventListener("input", (e) => {
-      baseSpeed = parseInt(e.target.value);
-      speedVal.textContent = baseSpeed;
-    });
-
-    function spawnKey() {
-      if (totalRounds >= 10) {
-        endGame();
-        return;
-      }
-      totalRounds++;
-      currentKey = keys[Math.floor(Math.random() * keys.length)];
-      charEl.textContent = currentKey;
-      charEl.style.display = "block";
-      posY = 0;
-      charEl.style.top = posY + "px";
-
-      animate();
-    }
-
-    function animate() {
-      const areaHeight = gameArea.clientHeight - 50;
-      // 計算每幀移動像素 (預設 60 FPS)
-      const step = areaHeight / (currentSpeed * 60);
-      posY += step;
-      charEl.style.top = posY + "px";
-
-      if (posY >= areaHeight) {
-        // 落地錯過
-        missed++;
-        missedEl.textContent = missed;
-        cancelAnimationFrame(animId);
-        spawnKey();
-      } else {
-        animId = requestAnimationFrame(animate);
-      }
-    }
-
-    function startGame() {
-      score = 0; missed = 0; totalRounds = 0; correctCount = 0;
-      currentSpeed = baseSpeed;
-      scoreEl.textContent = score;
-      missedEl.textContent = missed;
-      isPlaying = true;
-      startBtn.disabled = true;
-      spawnKey();
-    }
-
-    function endGame() {
-      isPlaying = false;
-      cancelAnimationFrame(animId);
-      charEl.style.display = "none";
-      startBtn.disabled = false;
-      alert(`回合結束！得分：${score}，錯過：${missed}`);
-    }
-
-    window.addEventListener("keydown", (e) => {
-      if (!isPlaying || e.repeat) return;
-      
-      let pressed = e.key.toUpperCase();
-      if (e.key === ";") pressed = ";";
-
-      if (pressed === currentKey) {
-        score++;
-        correctCount++;
-        scoreEl.textContent = score;
+        let activeSentences = [];
+        let currentSentenceIdx = 0;
+        let currentCharIdx = 0;
+        let isPlaying = false;
+        let startTime = null;
+        let timerInterval = null;
+        let totalTyped = 0;
+        let errors = 0;
         
-        // 漸進加速邏輯：每對 3 題縮短 1 秒 (最短 3 秒)
-        if (accelCheck.checked && correctCount % 3 === 0) {
-          currentSpeed = Math.max(3, currentSpeed - 1);
+        let gameMode = 'timeAttack';
+        let timeLimit = 60;
+        let timeLeft = 60;
+
+        const startOverlay = document.getElementById('startOverlay');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const settingsContainer = document.getElementById('settingsContainer');
+        const resultSourceBox = document.getElementById('resultSourceBox');
+        const sourceTitle = document.getElementById('sourceTitle');
+        const sourceTextContent = document.getElementById('sourceTextContent');
+        const actionBtnGroup = document.getElementById('actionBtnGroup');
+
+        const lyricsContainer = document.getElementById('lyricsContainer');
+        const progressVal = document.getElementById('progressVal');
+        const wpmVal = document.getElementById('wpmVal');
+        const accVal = document.getElementById('accVal');
+        const timeVal = document.getElementById('timeVal');
+        const timeLabel = document.getElementById('timeLabel');
+        const modeSelect = document.getElementById('modeSelect');
+        const timeSelect = document.getElementById('timeSelect');
+        const timeLimitGroup = document.getElementById('timeLimitGroup');
+
+        let audioCtx = null;
+        function playBeepSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.08);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch(e) {}
         }
 
-        cancelAnimationFrame(animId);
-        spawnKey();
-      }
-    });
+        function toggleModeSettings() {
+            if (modeSelect.value === 'endless') {
+                timeLimitGroup.style.display = 'none';
+            } else {
+                timeLimitGroup.style.display = 'flex';
+            }
+        }
 
-    startBtn.addEventListener("click", startGame);
-  </script>
+        function pickNewSentences() {
+            let shuffled = [...masterLibrary].sort(() => Math.random() - 0.5);
+            let count = (modeSelect.value === 'endless') ? 10 : 5; // 限時抽取 5 句，耐力抽取 10 句
+            activeSentences = shuffled.slice(0, count);
+        }
+
+        function startGame(reuseSame = false) {
+            gameMode = modeSelect.value;
+            if (!reuseSame) {
+                pickNewSentences();
+            }
+
+            currentSentenceIdx = 0;
+            currentCharIdx = 0;
+            totalTyped = 0;
+            errors = 0;
+            isPlaying = true;
+            startTime = Date.now();
+
+            if (gameMode === 'timeAttack') {
+                timeLimit = parseInt(timeSelect.value);
+                timeLeft = timeLimit;
+                timeLabel.textContent = "Time Left";
+                timeVal.textContent = timeLeft + 's';
+            } else {
+                timeLabel.textContent = "Elapsed";
+                timeVal.textContent = "0s";
+            }
+
+            startOverlay.classList.add('hidden');
+            renderLyrics();
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateStats, 200);
+        }
+
+        function forceEndGame() {
+            if (!isPlaying) return;
+            endGame("已強制結束挑戰", true);
+        }
+
+        function renderLyrics() {
+            progressVal.textContent = `${currentSentenceIdx + 1} / ${activeSentences.length}`;
+            let html = '';
+
+            activeSentences.forEach((item, idx) => {
+                let sentence = item.text;
+                let lineContent = '';
+                if (idx < currentSentenceIdx) {
+                    lineContent = `<span class="char-done">${sentence}</span>`;
+                } else if (idx === currentSentenceIdx) {
+                    for (let i = 0; i < sentence.length; i++) {
+                        if (i < currentCharIdx) {
+                            lineContent += `<span class="char-done">${sentence[i]}</span>`;
+                        } else if (i === currentCharIdx) {
+                            lineContent += `<span class="char-current">${sentence[i]}</span>`;
+                        } else {
+                            lineContent += `<span class="char-todo">${sentence[i]}</span>`;
+                        }
+                    }
+                } else {
+                    lineContent = `<span class="char-todo">${sentence}</span>`;
+                }
+
+                const activeClass = (idx === currentSentenceIdx) ? 'active' : '';
+                html += `<div class="lyric-line ${activeClass}">${lineContent}</div>`;
+            });
+
+            lyricsContainer.innerHTML = html;
+
+            const offsetTop = currentSentenceIdx * 50;
+            lyricsContainer.style.transform = `translateY(calc(50% - ${offsetTop + 25}px))`;
+        }
+
+        function updateStats() {
+            if (!isPlaying) return;
+
+            const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+            const elapsedMinutes = (Date.now() - startTime) / 60000;
+
+            if (gameMode === 'timeAttack') {
+                timeLeft = Math.max(0, timeLimit - elapsedSeconds);
+                timeVal.textContent = timeLeft + 's';
+                if (timeLeft <= 0) {
+                    endGame("限時到！挑戰結算");
+                    return;
+                }
+            } else {
+                timeVal.textContent = elapsedSeconds + 's';
+            }
+
+            if (elapsedMinutes > 0) {
+                const wpm = Math.round((totalTyped / 5) / elapsedMinutes);
+                wpmVal.textContent = wpm;
+            }
+
+            let totalAttempts = totalTyped + errors;
+            if (totalAttempts > 0) {
+                let acc = Math.round((totalTyped / totalAttempts) * 100);
+                accVal.textContent = acc + '%';
+            }
+        }
+
+        function endGame(title = "試煉圓滿完成！", isForced = false) {
+            isPlaying = false;
+            if (timerInterval) clearInterval(timerInterval);
+
+            const elapsedMinutes = (Date.now() - startTime) / 60000;
+            const finalWpm = Math.round((totalTyped / 5) / (elapsedMinutes || 1));
+            const totalSeconds = Math.floor((Date.now() - startTime) / 1000);
+
+            let lastItem = activeSentences[Math.min(currentSentenceIdx, activeSentences.length - 1)];
+            sourceTitle.textContent = "📖 當前閱讀文章出處：";
+            sourceTextContent.innerHTML = `<strong>${lastItem.source}</strong><br>"${lastItem.text}"`;
+            resultSourceBox.style.display = 'block';
+
+            let resultHtml = `最終 WPM：<strong>${finalWpm}</strong> | 正確率：<strong>${accVal.textContent}</strong><br>總打字數：<strong>${totalTyped}</strong> 字元`;
+            if (gameMode === 'endless' && !isForced) {
+                resultHtml += `<br>通關總耗時：<strong>${totalSeconds} 秒</strong>`;
+            }
+
+            overlayTitle.textContent = title;
+            overlayDesc.innerHTML = resultHtml;
+            settingsContainer.style.display = 'none';
+
+            actionBtnGroup.innerHTML = `
+                <button class="btn" onclick="startGame(true)">再挑戰一次剛剛的文本</button>
+                <button class="btn btn-secondary" onclick="resetToHome()">挑選新文本 / 返回主頁</button>
+            `;
+
+            startOverlay.classList.remove('hidden');
+        }
+
+        function resetToHome() {
+            overlayTitle.textContent = "影之君王：模式選擇";
+            overlayDesc.textContent = "含 20 篇文學名著、影視經典、科技哲學與暗黑題材！隨機抽取不重複。";
+            settingsContainer.style.display = 'block';
+            resultSourceBox.style.display = 'none';
+            actionBtnGroup.innerHTML = `<button class="btn" onclick="startGame()">開始挑戰</button>`;
+            startOverlay.classList.remove('hidden');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (!isPlaying) return;
+
+            const currentTargetText = activeSentences[currentSentenceIdx].text;
+            const expectedChar = currentTargetText[currentCharIdx];
+
+            if (e.key.length > 1 && e.key !== ' ') return;
+
+            if (e.key === expectedChar) {
+                playBeepSound();
+                currentCharIdx++;
+                totalTyped++;
+                renderLyrics();
+
+                if (currentCharIdx >= currentTargetText.length) {
+                    currentSentenceIdx++;
+                    currentCharIdx = 0;
+                    if (currentSentenceIdx >= activeSentences.length) {
+                        setTimeout(() => endGame(gameMode === 'endless' ? "恭喜完賽！全段落通關" : "限時內全數通關！"), 400);
+                    } else {
+                        setTimeout(renderLyrics, 200);
+                    }
+                }
+            } else {
+                errors++;
+            }
+        });
+    </script>
 </body>
 </html>
