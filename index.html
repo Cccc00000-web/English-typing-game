@@ -1,694 +1,1233 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我獨自英打 - 多元文學與影視副本</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #070913;
-            --card-bg: rgba(18, 23, 42, 0.88);
-            --card-border: #1e295d;
-            --primary-glow: #6366f1;
-            --primary-neon: #818cf8;
-            --accent-cyan: #06b6d4;
-            --accent-green: #10b981;
-            --accent-pink: #ec4899;
-            --text-light: #f8fafc;
-            --text-dim: #64748b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TYPE95｜英打練習室</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0618;--face:#1b1636;--face2:#272050;--hi:#6a60b8;--lo:#06031a;--ink:#e8e4ff;--dim:#8d86b8;--cyan:#2ee6ff;--mag:#ff3cac;--amber:#ffd23f;--green:#39ff88;--red:#ff4d5e;--t1:#12106b;--t2:#7a2fc0;
+--px:'VT323','Noto Sans TC','PMingLiU','MS Gothic',monospace;--px2:'Press Start 2P','VT323',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--px);font-size:21px;line-height:1.35;color:var(--ink);background:var(--bg);
+background-image:linear-gradient(45deg,#0e0824 25%,transparent 25%,transparent 75%,#0e0824 75%),linear-gradient(45deg,#0e0824 25%,transparent 25%,transparent 75%,#0e0824 75%);background-size:8px 8px;background-position:0 0,4px 4px;
+padding:16px 14px 20px;image-rendering:pixelated;cursor:default}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px);box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+body.shake-error{animation:shake .3s}
+@keyframes shake{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}100%{transform:translateX(0)}}
+input,textarea,select,button{font-family:var(--px);font-size:inherit;color:var(--ink)}
+input,textarea{user-select:text}
+button{cursor:pointer}
+.ico{width:20px;height:20px;flex:none;color:currentColor;shape-rendering:crispEdges}
+.ico.lg{width:48px;height:48px}
+/* deco */
+#deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#deco svg{position:absolute;shape-rendering:crispEdges}
+.d1{right:-30px;bottom:-20px;width:380px;color:var(--mag);opacity:.13;animation:bob 6s steps(6) infinite}
+.d2{left:42%;top:8px;width:120px;color:var(--cyan);opacity:.12;animation:bob 5s steps(5) infinite reverse}
+.d3{left:-20px;bottom:40px;width:200px;color:var(--amber);opacity:.1;animation:bob 7s steps(7) infinite}
+.d4{right:12%;top:30%;width:90px;color:var(--green);opacity:.09;animation:bob 4s steps(4) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* windows */
+.win{background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:5px 5px 0 #000;position:relative}
+.win-title{background:linear-gradient(90deg,var(--t1),var(--t2));color:#fff;font-family:var(--px2);font-size:10px;line-height:14px;padding:5px 6px;display:flex;align-items:center;gap:8px;letter-spacing:1px;text-shadow:1px 1px 0 #000}
+.win-title .ico{width:16px;height:16px}
+.win-title .grow{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wb{display:inline-block;width:16px;height:14px;background:var(--face);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);margin-left:2px}
+.win-body{padding:14px}
+.inset{border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#0b0820}
+.btn{background:var(--face2);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);padding:4px 14px;box-shadow:2px 2px 0 #000;color:var(--ink);transition:none}
+.btn:hover{background:#342a68;color:#fff}
+.btn:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo);transform:translate(2px,2px);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:linear-gradient(180deg,#8a2fd0,#4a1a9a);color:#fff;font-weight:bold}
+.btn.danger{color:var(--red)}
+.btn.sm{padding:1px 10px;font-size:18px}
+select,input[type=text],input[type=search],textarea{background:#0b0820;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:3px 8px;outline:none;color:var(--cyan)}
+textarea{width:100%;resize:vertical;line-height:1.3}
+select:focus,input:focus,textarea:focus{outline:1px dotted var(--amber);outline-offset:1px}
+.note{color:var(--dim);font-size:18px}
+.badge{display:inline-block;font-family:var(--px2);font-size:9px;color:var(--amber);border:2px solid var(--amber);padding:4px 8px;letter-spacing:1px;background:#1a1200}
+h1,h2,h3{font-family:var(--px2);font-weight:normal;letter-spacing:1px;line-height:1.5}
+h2{font-size:13px;color:var(--cyan);text-shadow:0 0 8px rgba(46,230,255,.6)}
+h3{font-size:10px;color:var(--amber)}
+/* shell */
+.app-shell{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+.sidebar{position:sticky;top:14px}
+.avatar-btn{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 12px;background:none;border:0;border-bottom:2px dashed var(--hi);margin-bottom:10px}
+.avatar-btn:hover .avatar-square{filter:brightness(1.3)}
+.avatar-square{width:84px;height:84px;display:grid;place-items:center;font-size:2.6rem;background:#0b0820;border:4px solid var(--avatar,#2ee6ff);box-shadow:4px 4px 0 #000,0 0 12px var(--avatar,#2ee6ff)}
+.avatar-btn small{color:var(--dim);font-size:16px}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.nav-btn{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;background:var(--face2);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);color:var(--ink)}
+.nav-btn:hover{background:#342a68}
+.nav-btn.active{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#0b0820;color:var(--cyan);text-shadow:0 0 6px var(--cyan)}
+.side-foot{margin-top:14px;padding-top:8px;border-top:2px dashed var(--hi);display:flex;align-items:center;gap:8px;color:var(--dim)}
+.page{display:none;animation:pop .2s steps(4)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page .win+.win{margin-top:16px}
+/* dashboard */
+.banner{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.banner .ico.lg{color:var(--mag);filter:drop-shadow(0 0 6px var(--mag))}
+.banner h1{font-size:18px;color:#fff;text-shadow:3px 3px 0 var(--t2)}
+.xpbar{height:16px;margin-top:6px;max-width:360px}
+.xpbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--green) 0 8px,#1c9a55 8px 10px);box-shadow:0 0 8px var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{padding:8px 10px}
+.card .k{color:var(--dim);font-size:17px}
+.card .v{font-family:var(--px2);font-size:16px;color:var(--cyan);margin-top:4px;text-shadow:0 0 8px rgba(46,230,255,.5)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--px);font-size:13px;fill:var(--dim)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{text-align:left;padding:2px 8px;border-bottom:1px dotted var(--hi)}
+.tbl th{color:var(--amber);font-weight:normal}
+.weak{display:flex;flex-wrap:wrap;gap:8px}
+.weak .k{min-width:96px;padding:4px 8px;text-align:center}
+.weak b{font-family:var(--px2);font-size:14px;color:var(--red)}
+.empty{color:var(--dim);padding:18px;text-align:center}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+/* forms */
+.form-row{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.form-row label{min-width:110px;color:var(--amber)}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.item-card{text-align:center;padding:10px 6px;background:var(--face2);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);cursor:pointer}
+.item-card.locked{opacity:.45;cursor:not-allowed}
+.item-card.equipped{border-color:var(--green);box-shadow:0 0 10px var(--green)}
+.item-icon{font-size:2rem}
+/* library */
+.lib-grid{display:grid;grid-template-columns:190px 280px minmax(0,1fr);gap:12px;align-items:start}
+.lib-cats button,.lib-list button.it{display:block;width:100%;text-align:left;background:none;border:2px solid transparent;padding:3px 8px;color:var(--ink)}
+.lib-cats button:hover,.lib-list button.it:hover{background:#241c4c}
+.lib-cats button.on,.lib-list button.it.on{background:#0b0820;border-color:var(--cyan);color:var(--cyan)}
+.lib-list{max-height:460px;overflow:auto}
+.lib-list .it small{display:block;color:var(--dim);font-size:16px}
+.tag{font-size:15px;color:#000;background:var(--amber);padding:0 6px;margin-left:6px}
+.lib-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.song{display:flex;gap:10px;align-items:center;padding:6px;border-bottom:1px dotted var(--hi)}
+.song img{width:56px;height:56px;image-rendering:pixelated;border:2px solid var(--hi);background:#000}
+.song .meta{flex:1;min-width:0}.song .meta b,.song .meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song small{color:var(--dim);font-size:16px}
+.song.on{background:#0b0820;outline:1px solid var(--cyan)}
+/* tutorial */
+.tut-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tut-tabs button{padding:0 10px;font-family:var(--px2);font-size:10px;height:26px}
+.tut-tabs button.on{background:#0b0820;color:var(--cyan);border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.dialog{border-left:4px solid var(--cyan);background:rgba(46,230,255,.06);padding:8px 12px;margin:10px 0;color:#cfd0ee}
+.tut-prompt{padding:12px;text-align:center;margin:10px 0}
+.tut-target{font-size:2rem;letter-spacing:4px;word-break:break-all;min-height:44px}
+.tut-err{color:var(--red);min-height:24px}.tut-err.ok{color:var(--green)}
+.char-done{color:var(--green);text-shadow:0 0 8px rgba(57,255,136,.7)}
+.char-current{color:#fff;background:var(--mag);box-shadow:0 0 10px var(--mag);animation:blink .8s steps(2) infinite}
+.char-todo{color:#d3cffa;text-shadow:0 0 4px rgba(211,207,250,.35)}
+@keyframes blink{50%{background:#7a1d58}}
+.kbd-wrap{margin:12px 0 4px;padding:10px}
+.kbd{width:100%;height:auto;display:block}
+.kbd .k rect{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-width:2}
+.kbd .k text{fill:var(--c);font-family:var(--px);font-size:17px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.kbd .k.on rect{fill-opacity:1;filter:drop-shadow(0 0 8px var(--c))}
+.kbd .k.on text{fill:#000;font-weight:bold}
+.kbd .k.hint rect{stroke:#fff;stroke-width:3;stroke-dasharray:5 3;animation:dash .5s steps(2) infinite}
+.kbd .k.lock rect{stroke:#fff}
+@keyframes dash{50%{stroke-dasharray:3 5}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:17px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--c);margin-right:5px;box-shadow:0 0 6px var(--c)}
+.tut-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ref{margin-top:14px}.ref img{max-width:100%;border:2px solid var(--hi)}
+/* play */
+.play-screen{display:none;position:fixed;inset:0;z-index:1000;background:var(--bg);background-image:linear-gradient(45deg,#0e0824 25%,transparent 25%,transparent 75%,#0e0824 75%),linear-gradient(45deg,#0e0824 25%,transparent 25%,transparent 75%,#0e0824 75%);background-size:8px 8px;background-position:0 0,4px 4px;overflow:auto;padding:14px}
+.play-win{max-width:1040px;margin:0 auto}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.stat-box{padding:6px;text-align:center}
+.stat-label{color:var(--dim);font-size:16px}
+.stat-value{font-family:var(--px2);font-size:15px;color:var(--cyan);text-shadow:0 0 8px var(--cyan);margin-top:2px}
+.arena{position:relative;overflow:hidden;height:300px;background:#000;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 0 0 40px rgba(122,47,192,.5)}
+.lyrics-container{position:absolute;top:0;left:0;width:100%;padding:0 22px;transition:transform .3s steps(6)}
+.lyric-line{font-size:1.7rem;text-align:center;padding:8px 0;color:#d3cffa;opacity:.8;overflow-wrap:break-word;letter-spacing:1px}
+.lyric-line.active{opacity:1;color:#cfd0ee;font-size:2rem;text-shadow:0 0 6px var(--cyan),0 0 16px rgba(46,230,255,.6)}
+.notice{text-align:center;color:var(--amber);min-height:26px;margin:8px 0}
+.notice.warn{color:var(--red)}
+.modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(3,1,12,.82);align-items:center;justify-content:center;padding:14px;overflow:auto}
+.modal .win{width:100%;max-width:900px;max-height:96vh;overflow:auto}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.err-tag{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px dotted var(--hi);padding:2px 0;font-size:18px}
+.ime-gate{z-index:3000;background:rgba(3,1,12,.94)}
+#imeGateInput{width:100%;text-align:center;font-size:1.6rem;letter-spacing:4px;margin:10px 0}
+.ime-status{min-height:26px;color:var(--dim)}.ime-status.err{color:var(--red)}.ime-status.ok{color:var(--green)}
+@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{position:static}.side-nav{display:grid;grid-template-columns:repeat(2,1fr)}.avatar-btn{flex-direction:row;justify-content:flex-start;border-bottom:0}.avatar-square{width:52px;height:52px;font-size:1.6rem}.lib-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.stats-bar{grid-template-columns:repeat(2,1fr)}.arena{height:240px}}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
-
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-light);
-            min-height: 100vh;
-            background-image: 
-                radial-gradient(circle at 50% 10%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
-                radial-gradient(circle at 10% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
-            background-attachment: fixed;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px 10px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 850px;
-        }
-
-        .system-badge {
-            display: inline-block;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
-            color: var(--accent-cyan);
-            border: 1px solid var(--accent-cyan);
-            padding: 2px 12px;
-            border-radius: 20px;
-            letter-spacing: 2px;
-            background: rgba(6, 182, 212, 0.05);
-            margin-bottom: 8px;
-        }
-
-        h1 {
-            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            background: linear-gradient(135deg, #ffffff 0%, var(--primary-neon) 50%, var(--accent-cyan) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
-        }
-
-        .game-container {
-            width: 100%;
-            max-width: 850px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 24px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* 頂部功能列 */
-        .top-action-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .force-end-btn {
-            background: rgba(236, 72, 153, 0.1);
-            color: var(--accent-pink);
-            border: 1px solid rgba(236, 72, 153, 0.3);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .force-end-btn:hover {
-            background: var(--accent-pink);
-            color: #fff;
-            box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
-        }
-
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .stat-box {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 8px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .stat-label {
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .stat-value {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--accent-cyan);
-        }
-
-        /* 歌詞/段落流動展示區 */
-        .lyrics-arena {
-            background: rgba(4, 6, 12, 0.9);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 25px 20px;
-            margin-bottom: 20px;
-            min-height: 220px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .lyrics-container {
-            position: absolute;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-            padding: 0 20px;
-        }
-
-        .lyric-line {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.15rem;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            white-space: normal;
-            word-break: keep-all;
-            overflow-wrap: break-word;
-            text-align: center;
-            padding: 10px 0;
-            color: var(--text-dim);
-            transition: all 0.3s ease;
-            opacity: 0.35;
-            transform: scale(0.95);
-            max-width: 100%;
-        }
-
-        .lyric-line.active {
-            font-size: 1.35rem;
-            color: #fff;
-            opacity: 1;
-            transform: scale(1);
-            text-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
-        }
-
-        .char-done {
-            color: var(--accent-green);
-            text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-        }
-
-        .char-current {
-            color: #fff;
-            background: rgba(99, 102, 241, 0.6);
-            border-bottom: 3px solid var(--accent-cyan);
-            padding: 0 2px;
-        }
-
-        .char-todo {
-            color: var(--text-dim);
-        }
-
-        .lyric-line.active .char-todo {
-            color: #94a3b8;
-        }
-
-        .tip-text {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            margin-bottom: 10px;
-        }
-
-        /* 遮罩按鈕層 */
-        .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(7, 9, 19, 0.95);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-            padding: 30px;
-            text-align: center;
-            backdrop-filter: blur(8px);
-            overflow-y: auto;
-        }
-
-        .overlay.hidden {
-            display: none;
-        }
-
-        .overlay h2 {
-            font-size: 1.8rem;
-            font-weight: 900;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-
-        .overlay p {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            max-width: 500px;
-            line-height: 1.5;
-        }
-
-        .result-source-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 12px 18px;
-            margin-bottom: 20px;
-            max-width: 550px;
-            text-align: left;
-            font-size: 0.85rem;
-        }
-
-        .source-title {
-            color: var(--accent-cyan);
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
-
-        .source-text {
-            color: var(--text-light);
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        .settings-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 15px 20px;
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 400px;
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            font-size: 0.9rem;
-        }
-
-        .setting-group {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .settings-box select {
-            background: #111827;
-            color: var(--accent-cyan);
-            border: 1px solid var(--card-border);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: bold;
-            cursor: pointer;
-            outline: none;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, var(--primary-glow) 0%, #4f46e5 100%);
-            color: white;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--card-border);
-        }
-    </style>
+#pauseModal{gap:14px;align-items:flex-start;padding-top:10vh;flex-wrap:wrap;align-content:flex-start}
+#pauseModal .win{width:auto;max-width:none}
+.pause-win{flex:0 0 300px}
+.finder-win{flex:0 1 460px;min-width:280px}
+</style>
 </head>
-<body>
+<body onload="initApp()">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-pyr" viewBox="0 0 32 32"><polygon points="16,3 30,28 2,28" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="16,3 16,28 2,28" fill="currentColor" opacity=".25"/><path d="M9 21 Q16 14 23 21 Q16 27 9 21Z" fill="#0b0820" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="21" r="2.2" fill="currentColor"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 32 32"><path d="M2 16 Q16 3 30 16 Q16 29 2 16Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/><path d="M16 0v4M6 5l2 3M26 5l-2 3" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-home" viewBox="0 0 32 32"><polygon points="16,4 30,16 26,16 26,28 6,28 6,16 2,16" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="18" width="6" height="10" fill="currentColor"/></symbol>
+ <symbol id="i-kbd" viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 12h3M12 12h3M18 12h3M24 12h2M6 17h3M12 17h3M18 17h3M24 17h2M9 22h14" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-dir" viewBox="0 0 32 32"><polygon points="2,6 13,6 16,10 30,10 30,27 2,27" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="2,14 30,14 30,27 2,27" fill="currentColor" opacity=".3"/></symbol>
+ <symbol id="i-cube" viewBox="0 0 32 32"><polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9l13 7 13-7M16 16v14" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+ <symbol id="i-sq" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="7" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="8" height="8" fill="currentColor"/></symbol>
+ <symbol id="i-note" viewBox="0 0 32 32"><path d="M12 25V6l15-3v19" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="9" cy="25" rx="4" ry="3" fill="currentColor"/><ellipse cx="24" cy="22" rx="4" ry="3" fill="currentColor"/></symbol>
+</svg>
 
-    <header>
-        <div class="system-badge">MULTIVERSE QUEST MODE</div>
-        <h1>我獨自英打：多元靈魂副本</h1>
-    </header>
+<div id="deco" aria-hidden="true">
+ <svg class="d1" viewBox="0 0 32 32"><use href="#i-pyr"/></svg>
+ <svg class="d2" viewBox="0 0 32 32"><use href="#i-eye"/></svg>
+ <svg class="d3" viewBox="0 0 32 32"><use href="#i-cube"/></svg>
+ <svg class="d4" viewBox="0 0 32 32"><use href="#i-sq"/></svg>
+</div>
 
-    <div class="game-container">
-        <!-- 開始與結算遮罩 -->
-        <div class="overlay" id="startOverlay">
-            <h2 id="overlayTitle">影之君王：模式選擇</h2>
-            <p id="overlayDesc">含 20 篇文學名著、影視經典、科技哲學與暗黑題材！隨機抽取不重複。</p>
-            
-            <div id="settingsContainer">
-                <div class="settings-box">
-                    <div class="setting-group">
-                        <label for="modeSelect">遊戲模式：</label>
-                        <select id="modeSelect" onchange="toggleModeSettings()">
-                            <option value="timeAttack">1. 限時挑戰 (看時間內打多少)</option>
-                            <option value="endless">2. 耐力通關 (不限時記錄花費時間)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="setting-group" id="timeLimitGroup">
-                        <label for="timeSelect">限時秒數：</label>
-                        <select id="timeSelect">
-                            <option value="30">30 秒</option>
-                            <option value="60" selected>60 秒</option>
-                            <option value="90">90 秒</option>
-                            <option value="120">120 秒</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
+<div class="app-shell" id="appShell">
+ <aside class="win sidebar" id="sidePanel">
+  <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">TYPE95.EXE</span><span class="wb"></span></div>
+  <div class="win-body">
+   <button class="avatar-btn" id="tabProfile" onclick="switchTab('profile')" aria-label="開啟個人頁面">
+    <span class="avatar-square" id="sidebarAvatar">👤</span>
+    <b id="sidebarPlayerName">玩家</b><small id="sidebarTitle">BEGINNER TYPIST</small><small id="sidebarId" style="color:var(--cyan)"></small>
+   </button>
+   <nav class="side-nav" aria-label="主選單">
+    <button class="nav-btn active" id="tabHome" onclick="switchTab('home')"><svg class="ico"><use href="#i-home"/></svg>首頁</button>
+    <button class="nav-btn" id="tabGame" onclick="switchTab('game')"><svg class="ico"><use href="#i-kbd"/></svg>英打挑戰</button>
+    <button class="nav-btn" id="tabLibrary" onclick="switchTab('library')"><svg class="ico"><use href="#i-dir"/></svg>倉庫</button>
+    <button class="nav-btn" id="tabTutorial" onclick="switchTab('tutorial')"><svg class="ico"><use href="#i-eye"/></svg>指法教學</button>
+   </nav>
+   <div class="side-foot"><svg class="ico"><use href="#i-sq"/></svg><span id="clock">--:--</span></div>
+  </div>
+ </aside>
 
-            <div id="resultSourceBox" class="result-source-box" style="display: none;">
-                <div class="source-title" id="sourceTitle">原文出處</div>
-                <div class="source-text" id="sourceTextContent"></div>
-            </div>
+ <main id="contentPanel">
+  <!-- 首頁：成長紀錄 -->
+  <section class="page" id="pageHome"></section>
 
-            <div class="btn-group" id="actionBtnGroup">
-                <button class="btn" onclick="startGame()">開始挑戰</button>
-            </div>
-        </div>
-
-        <!-- 頂部功能列 -->
-        <div class="top-action-bar">
-            <div style="font-size: 0.8rem; color: var(--text-dim);">HUNTER SYSTEM ACTIVE</div>
-            <button class="force-end-btn" onclick="forceEndGame()">強制結束</button>
-        </div>
-
-        <!-- 數據面板 -->
-        <div class="stats-bar">
-            <div class="stat-box">
-                <div class="stat-label">Progress</div>
-                <div class="stat-value" id="progressVal">1 / 5</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-label">WPM</div>
-                <div class="stat-value" id="wpmVal">0</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-label">Accuracy</div>
-                <div class="stat-value" id="accVal">100%</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-label" id="timeLabel">Time Left</div>
-                <div class="stat-value" id="timeVal">60s</div>
-            </div>
-        </div>
-
-        <!-- 歌詞流動展示區 -->
-        <div class="lyrics-arena">
-            <div class="lyrics-container" id="lyricsContainer">
-                <!-- 動態生成的行 -->
-            </div>
-        </div>
-        <div class="tip-text">打對字母即時響起提示音，長句子自動換行、單字完整保留</div>
+  <!-- 英打挑戰設定 -->
+  <section class="page" id="pageGame">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-kbd"/></svg><span class="grow">CHALLENGE.CFG — 英打挑戰設定</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body">
+     <h2>選擇挑戰</h2>
+     <div class="form-row"><label for="modeSelect">遊戲模式</label>
+      <select id="modeSelect" onchange="toggleModeSettings()">
+       <option value="timeAttack">限時挑戰（時間內打多少）</option>
+       <option value="endless">耐力通關（不限時，記錄花費時間）</option>
+       <option value="custom">倉庫文本（不限時）</option>
+      </select></div>
+     <div class="form-row" id="timeLimitGroup"><label for="timeSelect">限時秒數</label>
+      <select id="timeSelect"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></div>
+     <div class="form-row" id="textPickGroup" style="display:none"><label for="libSelect">練習文本</label>
+      <select id="libSelect" onchange="songInfo()"></select><span class="note" id="libSelectHint"></span></div>
+     <div id="songOpts" class="inset" style="display:none;padding:12px;margin:10px 0">
+      <h3 style="margin-bottom:6px">🎵 歌曲同步設定</h3>
+      <div id="songSync">
+       <div class="form-row"><label for="songStart">從第幾行開始</label><input type="number" id="songStart" min="1" value="1" style="width:90px" onchange="songInfo()"></div>
+       <div class="form-row"><label for="songLines">挑戰行數</label><select id="songLines" onchange="songInfo()"><option value="3">3 句</option><option value="4" selected>4 句</option><option value="6">6 句</option><option value="8">8 句</option></select></div>
+       <div class="form-row"><label for="songRate">歌曲速度</label><select id="songRate" onchange="songInfo()"><option value="0.6">0.6×（慢，建議新手）</option><option value="0.8" selected>0.8×</option><option value="1">1.0×（原速）</option></select></div>
+       <p class="note">音樂會一句一句播放：你打得比音樂快或一樣快，音樂持續播放；比音樂慢，音樂會停在該句結尾，等你打完再繼續。因為沒有歌詞時間軸，每句的長度依字數分配 30 秒試聽。</p>
+      </div>
+      <p class="note" id="songInfoTxt"></p>
+     </div>
+     <p class="note">進入前會先確認英文輸入法；按下第一個按鍵後才開始計時。挑戰中可隨時暫停並開啟指法教學複習。</p>
+     <div class="row-actions"><button class="btn primary" onclick="startGame()">▶ 開始挑戰</button></div>
     </div>
+   </div>
+  </section>
 
-    <script>
-        // 擴充至 20 篇多元題庫（文學、電影、哲學、科技、動漫主題）
-        const masterLibrary = [
-            // 文學名著
-            { text: "It is our choices, Harry, that show what we truly are, far more than our abilities.", source: "《哈利波特：消失的密室》 J.K. Rowling" },
-            { text: "All we have to decide is what to do with the time that is given to us.", source: "《魔戒首部曲：魔戒現身》 J.R.R. Tolkien" },
-            { text: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.", source: "《傲慢與偏見》 Jane Austen" },
-            { text: "So we beat on, boats against the current, borne back ceaselessly into the past.", source: "《大亨小傳》 F. Scott Fitzgerald" },
-            { text: "Dark times lie ahead of us, and there will be a time when we must choose between what is easy and what is right.", source: "《哈利波特：火盃的考驗》 J.K. Rowling" },
-            { text: "To live is the rarest thing in the world. Most people exist, that is all.", source: "《朵莉絲·巴恩斯的呢喃》 Oscar Wilde" },
-            { text: "Not all those who wander are lost in the endless shadows of the gateway.", source: "《魔戒首部曲：魔戒現身》 J.R.R. Tolkien" },
-            { text: "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.", source: "《雙城記》 Charles Dickens" },
-            { text: "Whatever our souls are made of, his and mine are the same.", source: "《咆哮山莊》 Emily Brontë" },
+  <!-- 倉庫 -->
+  <section class="page" id="pageLibrary">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">LIBRARY.DIR — 倉庫</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body" id="libRoot"></div>
+   </div>
+  </section>
 
-            // 影視經典與原力哲學
-            { text: "May the Force be with you, always, through every single battle in the dungeon.", source: "《星際大戰》 Movie Quote" },
-            { text: "Do, or do not. There is no try in this relentless world.", source: "《星際大戰：帝國大反擊》 Master Yoda" },
-            { text: "Why do we fall? So that we can learn to pick ourselves back up.", source: "《蝙蝠俠：開戰時刻》 Christopher Nolan" },
-            { text: "The only limit to our realization of tomorrow will be our doubts of today.", source: "《名言錄》 Franklin D. Roosevelt" },
-            { text: "The future belongs to those who believe in the beauty of their dreams.", source: "《名言錄》 Eleanor Roosevelt" },
+  <!-- 指法教學 -->
+  <section class="page" id="pageTutorial">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">FINGERS.HLP — 鍵盤指法教學</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body">
+     <details class="ref" id="refBox" open style="margin:0 0 14px"><summary>核心參考圖：鍵盤與手指對應（顏色＝負責的手指）</summary><img id="refImg" alt="鍵盤與手指對應圖" src="assets/keyboard.jpg" onerror="document.getElementById('refBox').style.display='none'"></details>
+     <div id="tutPageRoot"></div>
+    </div>
+   </div>
+  </section>
 
-            // 科技哲學與現代經典
-            { text: "Stay hungry, stay foolish. Never stop searching for the next breakthrough.", source: "《史丹佛畢業演講》 Steve Jobs" },
-            { text: "Talk is cheap. Show me the code and let the results speak for themselves.", source: "《Linux 創辦人》 Linus Torvalds" },
-            { text: "Computers are incredibly fast, accurate, and stupid. Human beings are incredibly slow, inaccurate, and brilliant.", source: "《科技哲學》 Leo Cherne" },
+  <!-- 個人頁面 -->
+  <section class="page" id="pageProfile">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">PLAYER.INI — 個人頁面</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body">
+     <div class="form-row"><label>帳戶名</label><b id="profileAcctId" style="color:var(--cyan)"></b><span class="note">🔒 建立後無法更改，是你的專屬 ID</span><button class="btn sm" onclick="logout()">登出／切換帳戶</button></div>
+     <div class="form-row"><label for="inputPlayerName">暱稱</label><input type="text" id="inputPlayerName" maxlength="16" onchange="saveProfileInputs()"></div>
+     <div class="form-row"><label for="selectTitle">稱號</label>
+      <select id="selectTitle" onchange="saveProfileInputs()">
+       <option value="BEGINNER TYPIST">初始稱號（預設）</option>
+       <option value="SKILLED TYPIST" id="optSkilled" disabled>熟練打字者（需最高 WPM ≥ 40）</option>
+       <option value="FAST TYPIST" id="optFast" disabled>高速打字者（需最高 WPM ≥ 50）</option></select></div>
+     <p class="note">最高 WPM：<b id="profileMaxWpm" style="color:var(--cyan)">0</b>　登入次數：<b id="profileLoginCount" style="color:var(--cyan)">1</b></p>
+     <h3 style="margin:14px 0 8px">外觀與頭像（練習累積解鎖）</h3>
+     <div class="items-grid" id="cosmeticsGrid"></div>
+     <h3 style="margin:18px 0 8px">活動紀錄（最近 30 筆）</h3>
+     <div class="inset" style="padding:8px;max-height:260px;overflow:auto" id="actLog"></div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
 
-            // 主題風格與影子君王對白
-            { text: "Arise! My shadow army shall conquer every obstacle standing in our path.", source: "《我獨自升級》 Solo Leveling System" },
-            { text: "I alone am the one who can grow endlessly in this endless dungeon.", source: "《我獨自升級》 Sung Jin-Woo Quote" },
-            { text: "From the weakest E-Rank to the apex of the S-Rank, the journey never stops.", source: "《我獨自升級》 Hunter Association" }
-        ];
+<!-- 全螢幕挑戰畫面 -->
+<div class="play-screen" id="playScreen">
+ <div class="win play-win">
+  <div class="win-title"><svg class="ico"><use href="#i-kbd"/></svg><span class="grow" id="playTitle">TYPING.EXE</span><span class="wb"></span></div>
+  <div class="win-body">
+   <div class="stats-bar">
+    <div class="inset stat-box"><div class="stat-label">進度</div><div class="stat-value" id="progressVal">1 / 5</div></div>
+    <div class="inset stat-box"><div class="stat-label">WPM</div><div class="stat-value" id="wpmVal">0</div></div>
+    <div class="inset stat-box"><div class="stat-label">正確率</div><div class="stat-value" id="accVal">100%</div></div>
+    <div class="inset stat-box"><div class="stat-label" id="timeLabel">剩餘時間</div><div class="stat-value" id="timeVal">60s</div></div>
+   </div>
+   <div class="arena"><div class="lyrics-container" id="lyricsContainer"></div></div>
+   <div class="notice" id="inputMethodNotice" role="status"></div>
+   <div class="row-actions" style="justify-content:space-between">
+    <button class="btn" onclick="pauseGame()">⏸ 暫停・指法教學</button>
+    <span><button class="btn danger" onclick="forceEndGame()">■ 強制結束</button> <button class="btn" onclick="leaveGameToHome()">← 離開</button></span>
+   </div>
+  </div>
+ </div>
 
-        let activeSentences = [];
-        let currentSentenceIdx = 0;
-        let currentCharIdx = 0;
-        let isPlaying = false;
-        let startTime = null;
-        let timerInterval = null;
-        let totalTyped = 0;
-        let errors = 0;
-        
-        let gameMode = 'timeAttack';
-        let timeLimit = 60;
-        let timeLeft = 60;
+ <!-- 結算視窗 -->
+ <div class="modal" id="resultModal">
+  <div class="win" style="max-width:640px">
+   <div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">RESULT.TXT</span><span class="wb"></span></div>
+   <div class="win-body">
+    <h2 id="resultTitle">挑戰完成！</h2>
+    <div class="result-grid" id="resultGrid"></div>
+    <div class="note" id="resultSource"></div><div id="resultExtra" style="margin-top:8px"></div>
+    <div id="errorStatsBox" style="display:none;margin-top:10px"><h3>錯字分析</h3><div id="errorTagList"></div></div>
+    <div class="row-actions"><button class="btn primary" onclick="startGame(true)">↻ 再挑戰一次</button><button class="btn" onclick="returnHomeAfterResult()">返回首頁</button></div>
+   </div>
+  </div>
+ </div>
 
-        const startOverlay = document.getElementById('startOverlay');
-        const overlayTitle = document.getElementById('overlayTitle');
-        const overlayDesc = document.getElementById('overlayDesc');
-        const settingsContainer = document.getElementById('settingsContainer');
-        const resultSourceBox = document.getElementById('resultSourceBox');
-        const sourceTitle = document.getElementById('sourceTitle');
-        const sourceTextContent = document.getElementById('sourceTextContent');
-        const actionBtnGroup = document.getElementById('actionBtnGroup');
+ <!-- 暫停：小視窗＋旁邊的指法速查 -->
+ <div class="modal" id="pauseModal">
+  <div class="win pause-win">
+   <div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">PAUSED — 計時已暫停</span><span class="wb"></span></div>
+   <div class="win-body" style="display:flex;flex-direction:column;gap:10px">
+    <p class="note">休息一下，按 Esc 也可以繼續。</p>
+    <button class="btn primary" onclick="resumeGame()">▶ 繼續挑戰</button>
+    <button class="btn danger" onclick="restartFromPause()">↻ 重新挑戰</button>
+    <button class="btn" onclick="toggleFinder()">📖 指法速查（顯示／隱藏）</button>
+   </div>
+  </div>
+  <div class="win finder-win" id="finderBox">
+   <div class="win-title"><svg class="ico"><use href="#i-kbd"/></svg><span class="grow">指法速查</span><span class="wb"></span></div>
+   <div class="win-body">
+    <div id="miniKbd"></div>
+    <details class="ref" style="margin-top:8px"><summary>手指對應圖</summary><img alt="鍵盤與手指對應圖" src="assets/keyboard.jpg" onerror="this.parentElement.style.display='none'"></details>
+   </div>
+  </div>
+ </div>
+</div>
 
-        const lyricsContainer = document.getElementById('lyricsContainer');
-        const progressVal = document.getElementById('progressVal');
-        const wpmVal = document.getElementById('wpmVal');
-        const accVal = document.getElementById('accVal');
-        const timeVal = document.getElementById('timeVal');
-        const timeLabel = document.getElementById('timeLabel');
-        const modeSelect = document.getElementById('modeSelect');
-        const timeSelect = document.getElementById('timeSelect');
-        const timeLimitGroup = document.getElementById('timeLimitGroup');
+<!-- 帳戶：註冊／登入 -->
+<div id="authScreen" class="modal" style="z-index:2500" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="win" style="max-width:520px">
+  <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">WELCOME.EXE — 歡迎</span><span class="wb"></span></div>
+  <div class="win-body">
+   <h2 id="authTitle" style="margin-bottom:10px">TYPE95 英打練習室</h2>
+   <div class="tut-tabs"><button class="btn" id="authTabR" onclick="authTab('register')">註冊新帳戶</button><button class="btn" id="authTabL" onclick="authTab('login')">登入</button></div>
+   <div id="authRegister">
+    <div class="form-row"><label for="regId">帳戶名</label><input type="text" id="regId" maxlength="16" autocomplete="off" placeholder="3–16 碼英數或底線" style="flex:1"></div>
+    <div class="form-row"><label for="regNick">暱稱</label><input type="text" id="regNick" maxlength="16" autocomplete="off" placeholder="顯示用，可隨時修改" style="flex:1"></div>
+    <div class="dialog" style="border-color:var(--red)">⚠ <b>帳戶名是你的專屬 ID：不能與他人重複、一人一組、建立後無法更改</b>，也是之後登入的依據；你在這裡的練習與操作都會記錄在這個 ID 底下。</div>
+    <label style="display:block;margin:8px 0"><input type="checkbox" id="regAgree"> 我了解帳戶名建立後無法更改</label>
+    <button class="btn primary" onclick="doRegister()">建立帳戶並開始</button>
+   </div>
+   <div id="authLogin" style="display:none">
+    <div class="form-row"><label for="loginId">帳戶名</label><input type="text" id="loginId" autocomplete="off" placeholder="輸入你的帳戶名" style="flex:1" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn primary" onclick="doLogin()">登入</button>
+   </div>
+   <div class="note" id="knownAccts" style="margin-top:10px"></div>
+   <div class="notice warn" id="authMsg" role="alert"></div>
+   <p class="note">目前帳戶資料保存在這台裝置的瀏覽器中，同一台裝置內帳戶名不可重複；跨裝置的全站唯一，需要之後連接伺服器。</p>
+  </div>
+ </div>
+</div>
 
-        let audioCtx = null;
-        function playBeepSound() {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.08);
-                
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-                
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.08);
-            } catch(e) {}
-        }
+<!-- 英文輸入法確認 -->
+<div id="imeGate" class="modal ime-gate" role="dialog" aria-modal="true" aria-labelledby="imeGateTitle">
+ <div class="win" style="max-width:480px">
+  <div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">INPUT CHECK</span><span class="wb"></span></div>
+  <div class="win-body" style="text-align:center">
+   <h2 id="imeGateTitle">確認英文輸入法</h2>
+   <p style="text-align:left;margin-top:8px">請先切換成<b>英文（半形）輸入法</b>並確認 Caps Lock 關閉，再輸入 <b style="color:var(--amber)">typing</b> 驗證。<br><span class="note">Windows：Shift 或 Win＋空白鍵；Mac：Control＋空白鍵或 🌐 鍵。</span></p>
+   <input id="imeGateInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="typing" aria-label="輸入 typing 以驗證英文輸入法">
+   <div id="imeGateStatus" class="ime-status" role="status"></div>
+   <button class="btn" id="imeGateCancel" onclick="cancelImeGate()">← 返回</button>
+  </div>
+ </div>
+</div>
 
-        function toggleModeSettings() {
-            if (modeSelect.value === 'endless') {
-                timeLimitGroup.style.display = 'none';
-            } else {
-                timeLimitGroup.style.display = 'flex';
-            }
-        }
+<script>
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-        function pickNewSentences() {
-            let shuffled = [...masterLibrary].sort(() => Math.random() - 0.5);
-            let count = (modeSelect.value === 'endless') ? 10 : 5; // 限時抽取 5 句，耐力抽取 10 句
-            activeSentences = shuffled.slice(0, count);
-        }
+/* ================= 儲存／帳戶 ================= */
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const lsJson = (k, d) => { try { const v = JSON.parse(lsGet(k)); return v ?? d; } catch (e) { return d; } };
+const DEF_CATS = ['未分類', '文章', '歌詞', '名句收藏'];
+const REG_KEY = 'typing_accounts_v1';
+let reg = { accounts: {}, current: null }, acct = null;
+const KP = () => 'typing_acc_' + acct + '_';
+const K = { get profile() { return KP() + 'profile'; }, get hist() { return KP() + 'hist'; }, get lib() { return KP() + 'lib'; }, get tut() { return KP() + 'tut'; }, get act() { return KP() + 'act'; },
+  old: 'solo_typing_player_data', lp: 'typing_practice_player_data', lh: 'typing_history_v1', ll: 'typing_library_v1', lt: 'typing_tutorial_completed' };
+let playerData, history, library, activity;
+function freshState() {
+  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false };
+  history = []; library = { items: [], categories: [...DEF_CATS] }; activity = [];
+}
+freshState();
+const uid = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function loadAll() {
+  freshState();
+  const saved = lsJson(K.profile, null) || lsJson(K.old, null);
+  if (saved) playerData = { ...playerData, ...saved };
+  if (!playerData.keyErrors) playerData.keyErrors = {};
+  if (!playerData.bcount) playerData.bcount = {};
+  history = lsJson(K.hist, []); activity = lsJson(K.act, []);
+  const lib = lsJson(K.lib, null);
+  if (lib && Array.isArray(lib.items)) library = { items: lib.items, categories: lib.categories || library.categories };
+  DEF_CATS.forEach(c => { if (!library.categories.includes(c)) library.categories.push(c); });
+  if (playerData.customText && !playerData.libMigrated) {
+    library.items.push({ id: uid(), name: '先前匯入的文本', category: '文章', type: 'file', text: playerData.customText, created: Date.now(), updated: Date.now() });
+    playerData.customText = ''; saveLib();
+  }
+  playerData.libMigrated = true;
+}
+const saveProfile = () => acct && lsSet(K.profile, JSON.stringify(playerData));
+const saveHist = () => acct && lsSet(K.hist, JSON.stringify(history.slice(-500)));
+const saveLib = () => acct && lsSet(K.lib, JSON.stringify(library));
+const isTutorialCompleted = () => !!acct && (lsGet(K.tut) === 'true' || playerData.tutorialCompleted === true);
+function markTutorialCompleted() { lsSet(K.tut, 'true'); playerData.tutorialCompleted = true; saveProfile(); logAct('tutorial', '完成指法教學'); }
+function logAct(type, detail) { if (!acct) return; activity.push({ t: Date.now(), type, detail: detail || '' }); if (activity.length > 500) activity = activity.slice(-500); lsSet(K.act, JSON.stringify(activity)); }
+function getLevel() { const c = history.reduce((a, h) => a + h.chars, 0); return Math.floor(Math.sqrt(c / 200)) + 1; }
 
-        function startGame(reuseSame = false) {
-            gameMode = modeSelect.value;
-            if (!reuseSame) {
-                pickNewSentences();
-            }
+/* ---- 帳戶（目前存在這台裝置；之後可換成伺服器 API） ---- */
+const normId = s => String(s || '').trim().toLowerCase();
+const validId = s => /^[a-z0-9_]{3,16}$/.test(s);
+const saveReg = () => lsSet(REG_KEY, JSON.stringify(reg));
+function startAuth() {
+  reg = lsJson(REG_KEY, { accounts: {}, current: null });
+  if (reg.current && reg.accounts[reg.current]) bootAccount(reg.current, false); else showAuth();
+}
+function showAuth(tab) {
+  const has = Object.keys(reg.accounts).length > 0;
+  $('authScreen').style.display = 'flex'; authTab(tab || (has ? 'login' : 'register'));
+  const known = Object.keys(reg.accounts);
+  $('knownAccts').innerHTML = known.length ? '本機已有的帳戶：' + known.map(id => `<button class="btn sm" onclick="doLogin('${id}')">${esc(id)}</button>`).join(' ') : '';
+}
+function authTab(t) {
+  $('authRegister').style.display = t === 'register' ? 'block' : 'none'; $('authLogin').style.display = t === 'login' ? 'block' : 'none';
+  $('authTabR').classList.toggle('on', t === 'register'); $('authTabL').classList.toggle('on', t === 'login'); authMsg('');
+  setTimeout(() => $(t === 'register' ? 'regId' : 'loginId').focus(), 30);
+}
+function authMsg(m) { $('authMsg').textContent = m; }
+function doRegister() {
+  const id = normId($('regId').value), nick = $('regNick').value.trim();
+  if (!validId(id)) return authMsg('帳戶名需為 3–16 個英文字母、數字或底線。');
+  if (reg.accounts[id]) return authMsg('這個帳戶名已經被使用，請換一個。');
+  if (!nick) return authMsg('請輸入暱稱（之後可以隨時修改）。');
+  if (!$('regAgree').checked) return authMsg('請勾選確認：帳戶名建立後無法更改。');
+  const first = Object.keys(reg.accounts).length === 0;
+  acct = id;
+  if (first) { // 把舊版（尚未有帳戶時）的練習資料綁定到第一個帳戶
+    [[K.lp, K.profile], [K.lh, K.hist], [K.ll, K.lib], [K.lt, K.tut]].forEach(([f, t]) => { const v = lsGet(f); if (v !== null) lsSet(t, v); });
+    if (lsGet(K.profile) === null && lsGet(K.old)) lsSet(K.profile, lsGet(K.old));
+  }
+  reg.accounts[id] = { id, created: Date.now() }; saveReg();
+  bootAccount(id, true, nick);
+}
+function doLogin(idArg) {
+  const id = normId(idArg || $('loginId').value);
+  if (!reg.accounts[id]) return authMsg('找不到這個帳戶名。若是新玩家請先註冊。');
+  bootAccount(id, false);
+}
+function bootAccount(id, isNew, nick) {
+  acct = id; loadAll();
+  if (isNew && nick) playerData.name = nick;
+  playerData.loginCount = (playerData.loginCount || 0) + 1; saveProfile();
+  logAct(isNew ? 'register' : 'login', isNew ? '建立帳戶' : '登入');
+  reg.current = id; saveReg();
+  $('authScreen').style.display = 'none';
+  refreshProfileUI(); tutPage = null; switchTab(isTutorialCompleted() ? 'home' : 'tutorial');
+}
+function logout() {
+  if (isPlaying) return;
+  if (!confirm('確定要登出並切換帳戶嗎？')) return;
+  logAct('logout', ''); reg.current = null; saveReg(); location.reload();
+}
+const ACT_LABEL = { register:'建立帳戶', login:'登入', logout:'登出', nick:'修改暱稱', start:'開始挑戰', finish:'完成挑戰', unlock:'解鎖', tutorial:'教學', lib:'倉庫', equip:'裝備外觀' };
+function renderActivity() {
+  const el = $('actLog'); if (!el) return;
+  el.innerHTML = activity.length ? activity.slice(-30).reverse().map(a => `<div class="err-tag"><span>${esc(ACT_LABEL[a.type] || a.type)}${a.detail ? '：' + esc(a.detail) : ''}</span><span class="note">${new Date(a.t).toLocaleString('zh-TW', { hour12: false })}</span></div>`).join('') : '<div class="empty">還沒有紀錄。</div>';
+}
 
-            currentSentenceIdx = 0;
-            currentCharIdx = 0;
-            totalTyped = 0;
-            errors = 0;
-            isPlaying = true;
-            startTime = Date.now();
+/* ================= 個人頁面 ================= */
+const cosmeticsList = [
+  { id:'frame_default', name:'青藍微光頭框', icon:'🔷', border:'#2ee6ff', reqWpm:0 },
+  { id:'frame_purple', name:'紫色霓虹頭框', icon:'🔮', border:'#b07bff', reqWpm:25 },
+  { id:'frame_gold', name:'金色榮耀頭框', icon:'👑', border:'#ffd23f', reqWpm:45 },
+  { id:'avatar_star', name:'星光頭像', icon:'⚔️', border:'#ff3cac', reqWpm:35 }
+];
+function refreshProfileUI() {
+  $('inputPlayerName').value = playerData.name;
+  $('profileMaxWpm').textContent = playerData.maxWpm;
+  $('profileLoginCount').textContent = playerData.loginCount || 1;
+  $('optSkilled').disabled = playerData.maxWpm < 40;
+  $('optFast').disabled = playerData.maxWpm < 50;
+  $('selectTitle').value = playerData.title;
+  $('sidebarAvatar').textContent = playerData.avatar || '👤';
+  $('sidebarAvatar').style.setProperty('--avatar', playerData.avatarBorder);
+  $('sidebarPlayerName').textContent = playerData.name || '玩家';
+  $('sidebarTitle').textContent = playerData.title;
+  $('sidebarId').textContent = '@' + acct; $('profileAcctId').textContent = acct;
+  renderActivity();
+  let html = '';
+  cosmeticsList.forEach(it => {
+    const unlocked = playerData.maxWpm >= it.reqWpm, eq = playerData.avatarBorder === it.border;
+    html += `<div class="item-card ${eq ? 'equipped' : (unlocked ? '' : 'locked')}" onclick="equipCosmetic('${it.id}')"><div class="item-icon">${it.icon}</div><div>${it.name}</div><div class="note">${eq ? '已裝備' : (unlocked ? '點擊裝備' : '需 WPM ≥ ' + it.reqWpm)}</div></div>`;
+  });
+  $('cosmeticsGrid').innerHTML = html;
+}
+function saveProfileInputs() {
+  const oldName = playerData.name;
+  playerData.name = $('inputPlayerName').value.trim() || '玩家';
+  if (playerData.name !== oldName) logAct('nick', `${oldName} → ${playerData.name}`);
+  playerData.title = $('selectTitle').value;
+  saveProfile(); refreshProfileUI();
+}
+function equipCosmetic(id) {
+  const it = cosmeticsList.find(c => c.id === id);
+  if (!it || playerData.maxWpm < it.reqWpm) return;
+  playerData.avatarBorder = it.border; logAct('equip', it.name);
+  if (id === 'avatar_star') playerData.avatar = it.icon;
+  saveProfile(); refreshProfileUI();
+}
 
-            if (gameMode === 'timeAttack') {
-                timeLimit = parseInt(timeSelect.value);
-                timeLeft = timeLimit;
-                timeLabel.textContent = "Time Left";
-                timeVal.textContent = timeLeft + 's';
-            } else {
-                timeLabel.textContent = "Elapsed";
-                timeVal.textContent = "0s";
-            }
+/* ================= 鍵盤圖（配色對應參考圖） ================= */
+const FC = { LP:'#ff6b6b', RP:'#ff6b6b', LR:'#a38bff', RR:'#a38bff', LM:'#5ad0f0', RM:'#5ad0f0', LI:'#ff7be0', RI:'#ff7be0', TH:'#5b8cff' };
+const FNAME = { LP:'左手小指', LR:'左手無名指', LM:'左手中指', LI:'左手食指', RI:'右手食指', RM:'右手中指', RR:'右手無名指', RP:'右手小指', TH:'拇指' };
+const letters = (str, f) => str.split('').map((c, i) => [c, c.length === 1 && /[a-z]/.test(c) ? 'Key' + c.toUpperCase() : null, 1, Array.isArray(f) ? f[i] : f]);
+const KEYROWS = [
+  [['`','Backquote',1,'LP'],['1','Digit1',1,'LP'],['2','Digit2',1,'LR'],['3','Digit3',1,'LM'],['4','Digit4',1,'LI'],['5','Digit5',1,'LI'],['6','Digit6',1,'RI'],['7','Digit7',1,'RI'],['8','Digit8',1,'RM'],['9','Digit9',1,'RR'],['0','Digit0',1,'RP'],['-','Minus',1,'RP'],['=','Equal',1,'RP'],['⌫','Backspace',2,'RP']],
+  [['Tab','Tab',1.5,'LP'], ...letters('qwertyuiop',['LP','LR','LM','LI','LI','RI','RI','RM','RR','RP']), ['[','BracketLeft',1,'RP'],[']','BracketRight',1,'RP'],['\\','Backslash',1.5,'RP']],
+  [['Caps','CapsLock',1.75,'LP'], ...letters('asdfghjkl',['LP','LR','LM','LI','LI','RI','RI','RM','RR']), [';','Semicolon',1,'RP'],["'",'Quote',1,'RP'],['Enter','Enter',2.25,'RP']],
+  [['Shift','ShiftLeft',2.25,'LP'], ...letters('zxcvbnm',['LP','LR','LM','LI','LI','RI','RI']), [',','Comma',1,'RM'],['.','Period',1,'RR'],['/','Slash',1,'RP'],['Shift','ShiftRight',2.75,'RP']],
+  [['Ctrl','ControlLeft',1.25,'LP'],['Win','MetaLeft',1.25,'LP'],['Alt','AltLeft',1.25,'TH'],['Space','Space',6.25,'TH'],['Alt','AltRight',1.25,'TH'],['Win','MetaRight',1.25,'RP'],['Menu','ContextMenu',1.25,'RP'],['Ctrl','ControlRight',1.25,'RP']]
+];
+const CODE2F = {}, CHAR2CODE = {};
+KEYROWS.flat().forEach(([label, code, , f]) => { CODE2F[code] = f; if (label.length === 1 && label !== '⌫') CHAR2CODE[label] = code; });
+const SHIFTED = {'~':'Backquote','!':'Digit1','@':'Digit2','#':'Digit3','$':'Digit4','%':'Digit5','^':'Digit6','&':'Digit7','*':'Digit8','(':'Digit9',')':'Digit0','_':'Minus','+':'Equal','{':'BracketLeft','}':'BracketRight','|':'Backslash',':':'Semicolon','"':'Quote','<':'Comma','>':'Period','?':'Slash'};
+const oppShift = code => (CODE2F[code] || '')[0] === 'L' ? 'ShiftRight' : 'ShiftLeft';
+function codesForChar(ch) {
+  if (ch === '\b') return ['Backspace'];
+  if (ch === '\n') return ['Enter'];
+  if (ch === ' ') return ['Space'];
+  if (/[A-Z]/.test(ch)) { const c = 'Key' + ch; return [c, oppShift(c)]; }
+  if (SHIFTED[ch]) return [SHIFTED[ch], oppShift(SHIFTED[ch])];
+  const c = CHAR2CODE[ch.toLowerCase()];
+  return c ? [c] : [];
+}
+const fingerOfChar = ch => { const c = codesForChar(ch)[0]; return c ? FNAME[CODE2F[c]] : '特殊鍵'; };
 
-            startOverlay.classList.add('hidden');
-            renderLyrics();
+const kbds = [];
+function buildKeyboard(container) {
+  const U = 46; let svg = `<svg class="kbd" viewBox="0 0 ${15 * U} ${5 * U}" role="img" aria-label="鍵盤圖">`;
+  KEYROWS.forEach((row, r) => {
+    let x = 0;
+    row.forEach(([label, code, w, f]) => {
+      const shown = label.length === 1 && /[a-z]/.test(label) ? label.toUpperCase() : label;
+      const bump = (code === 'KeyF' || code === 'KeyJ') ? `<rect x="${x * U + w * U / 2 - 9}" y="${r * U + U - 12}" width="14" height="3" fill="#fff" stroke="none"/>` : '';
+      svg += `<g class="k" data-code="${code}" style="--c:${FC[f]}"><rect x="${x * U + 2}" y="${r * U + 2}" width="${w * U - 4}" height="${U - 4}"/>${bump}<text x="${x * U + w * U / 2}" y="${r * U + U / 2}">${code === 'Space' ? '' : esc(shown)}</text></g>`;
+      x += w;
+    });
+  });
+  svg += '</svg>';
+  const legend = [['LP','小指'],['LR','無名指'],['LM','中指'],['LI','食指'],['TH','拇指']].map(([f, n]) => `<span style="--c:${FC[f]}">${n}</span>`).join('') + '<span class="note">（左右手相同手指同色）</span>';
+  container.innerHTML = `<div class="inset kbd-wrap">${svg}<div class="legend">${legend}</div></div>`;
+  const inst = {
+    el: container,
+    press(code, on) { const g = container.querySelector(`[data-code="${code}"]`); if (g) g.classList.toggle('on', on); },
+    caps(on) { const g = container.querySelector('[data-code="CapsLock"]'); if (g) g.classList.toggle('lock', on); },
+    hint(codes) { container.querySelectorAll('.k.hint').forEach(g => g.classList.remove('hint')); codes.forEach(c => { const g = container.querySelector(`[data-code="${c}"]`); if (g) g.classList.add('hint'); }); },
+    clear() { container.querySelectorAll('.k.on').forEach(g => g.classList.remove('on')); }
+  };
+  kbds.push(inst);
+  return inst;
+}
 
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = setInterval(updateStats, 200);
-        }
+/* ================= 教學元件 ================= */
+const STAGES = [
+  { badge:'STAGE 1 · HOME ROW', title:'基準鍵定位與主排練習', desc:'左手食指放 F、右手食指放 J（鍵帽有凸線），其餘手指自然放在旁邊的鍵上。請依序輸入：', target:"asdfghjkl;'", tip:'小指＝A ;　無名指＝S L　中指＝D K　食指＝F G H J' },
+  { badge:'STAGE 2 · UPPER ROW', title:'上面一排按鍵', desc:'手指從基準鍵向上伸，打完要回到基準鍵：', target:'qwertyuiop[]', tip:'每根手指只負責自己那一條斜線上的鍵，對照上方色塊。' },
+  { badge:'STAGE 3 · LOWER ROW', title:'下面一排按鍵', desc:'手指向下收，打完回到基準鍵：', target:'zxcvbnm,./', tip:'逗號用右手中指、句號用右手無名指、斜線用右手小指。' },
+  { badge:'STAGE 4 · NUMBER ROW', title:'最上排數字與符號', desc:'練習最頂層的數字與符號：', target:'`1234567890-=', tip:'食指負責兩個數字（4 5／6 7），其餘手指各一個。' },
+  { badge:'STAGE 5 · SPECIAL KEYS', title:'特殊控制鍵', desc:'依序按：a → Backspace（刪除）→ Space（空白）→ 輸入 type → Enter（換行）。請完整打出以下序列：', target:'a\b type\n', tip:'空白鍵用拇指；Backspace、Enter 用右手小指。' },
+  { badge:'STAGE 6 · SHIFT', title:'大寫方法一：Shift 組合鍵', desc:'按住 Shift 不放，再按字母鍵。原則：用「對側手」的小指按 Shift。', target:'SHIFT', tip:'左手打的字用右 Shift，右手打的字用左 Shift。' },
+  { badge:'STAGE 7 · CAPS LOCK', title:'大寫方法二：Caps Lock', desc:'先按一下 Caps Lock 開啟大寫鎖定（打完要再按一下關閉），不要按 Shift：', target:'CAPS', tip:'Caps Lock 由左手小指按；大寫鎖定開啟時鍵盤圖上的 Caps 會亮白框。' }
+];
+let activeTutorial = null, capsOn = false;
 
-        function forceEndGame() {
-            if (!isPlaying) return;
-            endGame("已強制結束挑戰", true);
-        }
+function createTutorial(root, mandatory) {
+  root.innerHTML = `<div class="tut-tabs"></div><span class="badge"></span><h2 style="margin:8px 0"></h2><div class="dialog tut-desc"></div><div class="dialog tut-tip" style="border-color:var(--amber);background:rgba(255,210,63,.06)"></div>
+  <div class="inset tut-prompt"><div class="tut-target"></div><div class="tut-err"></div></div><div class="kbd-slot"></div>
+  <div class="tut-actions"><button class="btn tp">← 上一階段</button><button class="btn ts">跳過此階段 ⏭</button><button class="btn primary tn" style="display:none">進入下一階段 →</button></div>`;
+  const q = s => root.querySelector(s);
+  const kb = buildKeyboard(q('.kbd-slot'));
+  const T = { root, kb, step:0, idx:0, target:'', reached:0, done:false };
+  T.load = function (i) {
+    T.step = Math.max(0, Math.min(STAGES.length - 1, i)); T.idx = 0; T.done = false;
+    const st = STAGES[T.step]; T.target = st.target;
+    q('.badge').textContent = st.badge; q('h2').textContent = st.title;
+    q('.tut-desc').textContent = st.desc; q('.tut-tip').textContent = '👉 ' + st.tip;
+    q('.tut-err').textContent = ''; q('.tut-err').classList.remove('ok');
+    q('.tn').style.display = 'none';
+    T.render(); T.buttons(); kb.clear();
+  };
+  T.render = function () {
+    let h = '';
+    [...T.target].forEach((c, i) => { const d = c === '\b' ? '⌫' : c === '\n' ? '↵' : c === ' ' ? '␣' : c; h += `<span class="${i < T.idx ? 'char-done' : i === T.idx ? 'char-current' : 'char-todo'}">${esc(d)}</span>`; });
+    q('.tut-target').innerHTML = h;
+    const ch = T.target[T.idx];
+    let codes = ch === undefined ? [] : codesForChar(ch);
+    if (T.step === 6 && ch !== undefined) codes = [CHAR2CODE[ch.toLowerCase()], ...(capsOn ? [] : ['CapsLock'])];
+    kb.hint(codes.filter(Boolean));
+  };
+  T.buttons = function () {
+    const m = mandatory();
+    q('.tp').style.display = T.step > 0 ? 'inline-block' : 'none';
+    q('.ts').style.display = m ? 'none' : 'inline-block';
+    q('.tut-tabs').innerHTML = STAGES.map((s, i) => `<button class="btn ${i === T.step ? 'on' : ''}" ${m && i > T.reached ? 'disabled' : ''} data-i="${i}">${i + 1}</button>`).join('');
+    q('.tut-tabs').querySelectorAll('button').forEach(b => b.onclick = () => T.load(+b.dataset.i));
+  };
+  q('.tp').onclick = () => T.load(T.step - 1);
+  q('.ts').onclick = () => { if (T.step < STAGES.length - 1) T.load(T.step + 1); };
+  q('.tn').onclick = () => T.load(T.step + 1);
+  const err = (m) => { q('.tut-err').classList.remove('ok'); q('.tut-err').textContent = m; document.body.classList.remove('shake-error'); void document.body.offsetWidth; document.body.classList.add('shake-error'); setTimeout(() => document.body.classList.remove('shake-error'), 300); };
+  const advance = () => {
+    playBeep(); q('.tut-err').textContent = ''; T.idx++; T.render();
+    if (T.idx < T.target.length) return;
+    T.reached = Math.max(T.reached, T.step + 1);
+    if (T.step < STAGES.length - 1) { q('.tn').style.display = 'inline-block'; T.buttons(); }
+    else if (mandatory()) { markTutorialCompleted(); activeTutorial = null; setTimeout(() => switchTab('home'), 500); }
+    else { q('.tut-err').classList.add('ok'); q('.tut-err').textContent = '✔ 全部階段完成！'; T.buttons(); }
+  };
+  T.onKey = function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const ex = T.target[T.idx]; if (ex === undefined) return;
+    if (e.isComposing || e.keyCode === 229 || e.key === 'Process') { err('偵測到中文輸入法，請切換成英文輸入法！'); return; }
+    if (ex === '\b') { e.preventDefault(); if (e.key === 'Backspace') advance(); else if (e.key.length === 1 || e.key === 'Enter') err('請按下 [ Backspace ] 鍵！'); return; }
+    if (ex === '\n') { e.preventDefault(); if (e.key === 'Enter') advance(); else if (e.key.length === 1 || e.key === 'Backspace') err('請按下 [ Enter ] 鍵！'); return; }
+    if (e.key.length > 1) return;
+    e.preventDefault();
+    if (T.step === 5) {
+      if (e.getModifierState('CapsLock')) return err('這一關請先關閉 Caps Lock，改用按住 Shift 輸入大寫。');
+      if (!e.shiftKey) return err('請按住 [ Shift ] 再按字母鍵！');
+    } else if (T.step === 6) {
+      if (e.shiftKey) return err('這一關請不要按 Shift，先按一下 [ Caps Lock ] 開啟大寫鎖定。');
+      if (!e.getModifierState('CapsLock')) return err('請先按一下 [ Caps Lock ] 開啟大寫鎖定！');
+    }
+    if (e.key === ex) advance(); else err(`按鍵錯誤！期待輸入【 ${ex === ' ' ? 'Space' : ex} 】`);
+  };
+  T.load(0);
+  return T;
+}
 
-        function renderLyrics() {
-            progressVal.textContent = `${currentSentenceIdx + 1} / ${activeSentences.length}`;
-            let html = '';
+/* ================= 音效／輸入法確認 ================= */
+let audioCtx = null;
+function playBeep() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+    o.type = 'square'; o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(990, t + .04);
+    g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .09);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(t + .09);
+  } catch (e) {}
+}
+let imeGateOpen = false, imeOnPass = null, imeOnCancel = null, imeComposed = false;
+function setImeStatus(m, c) { const el = $('imeGateStatus'); el.textContent = m; el.className = 'ime-status' + (c ? ' ' + c : ''); }
+function requireEnglishIME(onPass, onCancel) {
+  imeGateOpen = true; imeOnPass = onPass; imeOnCancel = onCancel; imeComposed = false;
+  $('imeGateInput').value = ''; setImeStatus('', '');
+  $('imeGate').style.display = 'flex'; setTimeout(() => $('imeGateInput').focus(), 50);
+}
+function closeImeGate() { imeGateOpen = false; imeOnPass = imeOnCancel = null; $('imeGate').style.display = 'none'; }
+function cancelImeGate() { const cb = imeOnCancel; closeImeGate(); if (cb) cb(); }
+(function () {
+  const input = $('imeGateInput');
+  input.addEventListener('compositionstart', () => { imeComposed = true; setImeStatus('偵測到中文輸入法組字中，請切換成英文輸入法後再試。', 'err'); });
+  input.addEventListener('compositionend', () => { input.value = ''; });
+  input.addEventListener('input', e => {
+    const v = input.value;
+    if (imeComposed || e.isComposing || /[^\x20-\x7E]/.test(v)) { setImeStatus('目前不是英文輸入法，請切換後重新輸入。', 'err'); if (!e.isComposing) { input.value = ''; imeComposed = false; } return; }
+    if (v === 'typing') { setImeStatus('✔ 英文輸入法確認完成！', 'ok'); const cb = imeOnPass; input.blur(); setTimeout(() => { closeImeGate(); if (cb) cb(); }, 350); }
+    else if (v.toLowerCase() === 'typing') setImeStatus('偵測到大寫，請關閉 Caps Lock 並輸入小寫 typing。', 'err');
+    else if (v && !'typing'.startsWith(v)) setImeStatus('輸入內容不符，請輸入 typing（可按 Backspace 修正）。', 'err');
+    else setImeStatus('', '');
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') cancelImeGate(); });
+})();
 
-            activeSentences.forEach((item, idx) => {
-                let sentence = item.text;
-                let lineContent = '';
-                if (idx < currentSentenceIdx) {
-                    lineContent = `<span class="char-done">${sentence}</span>`;
-                } else if (idx === currentSentenceIdx) {
-                    for (let i = 0; i < sentence.length; i++) {
-                        if (i < currentCharIdx) {
-                            lineContent += `<span class="char-done">${sentence[i]}</span>`;
-                        } else if (i === currentCharIdx) {
-                            lineContent += `<span class="char-current">${sentence[i]}</span>`;
-                        } else {
-                            lineContent += `<span class="char-todo">${sentence[i]}</span>`;
-                        }
-                    }
-                } else {
-                    lineContent = `<span class="char-todo">${sentence}</span>`;
-                }
+/* ================= 分頁 ================= */
+let currentTab = 'home', tutPage = null, tutModal = null;
+const PAGES = { home:'pageHome', game:'pageGame', library:'pageLibrary', tutorial:'pageTutorial', profile:'pageProfile' };
+const TABS = { home:'tabHome', game:'tabGame', library:'tabLibrary', tutorial:'tabTutorial', profile:'tabProfile' };
+function applyShellLock(locked) { $('sidePanel').style.display = locked ? 'none' : ''; $('appShell').style.gridTemplateColumns = locked ? 'minmax(0,1fr)' : ''; }
+function switchTab(name) {
+  const done = isTutorialCompleted();
+  if (!done) name = 'tutorial';
+  if (isPlaying) return;
+  applyShellLock(!done); closeImeGate(); stopPreview(); activeTutorial = null;
+  currentTab = name;
+  Object.keys(PAGES).forEach(k => $(PAGES[k]).style.display = k === name ? 'block' : 'none');
+  Object.keys(TABS).forEach(k => $(TABS[k]).classList.toggle('active', k === name));
+  if (name === 'home') renderHome();
+  if (name === 'game') { refreshLibSelect(); toggleModeSettings(); }
+  if (name === 'library') renderLibrary();
+  if (name === 'profile') refreshProfileUI();
+  if (name === 'tutorial') {
+    if (!tutPage) tutPage = createTutorial($('tutPageRoot'), () => !isTutorialCompleted());
+    tutPage.reached = isTutorialCompleted() ? STAGES.length : tutPage.reached;
+    tutPage.load(isTutorialCompleted() ? 0 : tutPage.step);
+    requireEnglishIME(() => { activeTutorial = tutPage; }, () => switchTab('home'));
+    if (!done) $('imeGateCancel').style.display = 'none'; else $('imeGateCancel').style.display = '';
+  }
+  window.scrollTo(0, 0);
+}
 
-                const activeClass = (idx === currentSentenceIdx) ? 'active' : '';
-                html += `<div class="lyric-line ${activeClass}">${lineContent}</div>`;
-            });
+/* ================= 首頁：成長紀錄 ================= */
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fmtTime = s => s >= 3600 ? (s / 3600).toFixed(1) + ' 小時' : s >= 60 ? Math.round(s / 60) + ' 分鐘' : s + ' 秒';
+function calcStreak() {
+  const days = new Set(history.map(h => dayKey(h.t)));
+  let n = 0, d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function lineChart(vals) {
+  const W = 560, H = 190, L = 34, B = 22, T = 10;
+  if (vals.length < 1) return '<div class="empty">完成挑戰後，這裡會畫出你的 WPM 成長曲線。</div>';
+  const max = Math.max(10, ...vals) * 1.15, n = vals.length;
+  const X = i => L + (n === 1 ? (W - L - 10) / 2 : i * (W - L - 12) / (n - 1)), Y = v => T + (H - T - B) * (1 - v / max);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; g += `<line x1="${L}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="#2b2457" stroke-dasharray="3 3"/><text x="2" y="${y + 4}">${Math.round(max * (1 - i / 4))}</text>`; }
+  const pts = vals.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
+  const dots = vals.map((v, i) => `<rect x="${X(i) - 3}" y="${Y(v) - 3}" width="7" height="7" fill="#ff3cac"/>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${g}<polyline points="${pts}" fill="none" stroke="#2ee6ff" stroke-width="3"/>${dots}<text x="${L}" y="${H - 4}">最近 ${n} 場</text></svg>`;
+}
+function barChart() {
+  const W = 560, H = 190, L = 34, B = 22, T = 10, days = [];
+  for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ k: dayKey(d), l: (d.getMonth() + 1) + '/' + d.getDate(), v: 0 }); }
+  history.forEach(h => { const d = days.find(x => x.k === dayKey(h.t)); if (d) d.v += h.chars; });
+  const max = Math.max(50, ...days.map(d => d.v)) * 1.1, bw = (W - L - 8) / 14;
+  let s = '';
+  days.forEach((d, i) => { const h = (H - T - B) * d.v / max; s += `<rect x="${L + i * bw + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" fill="${d.v ? '#39ff88' : '#2b2457'}"/>${i % 2 === 0 ? `<text x="${L + i * bw}" y="${H - 6}">${d.l}</text>` : ''}`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges"><line x1="${L}" x2="${W - 6}" y1="${H - B}" y2="${H - B}" stroke="#6a60b8"/><text x="2" y="${T + 6}">${Math.round(max)}</text><text x="2" y="${H - B}">0</text>${s}</svg>`;
+}
+function renderHome() {
+  const n = history.length, totalChars = history.reduce((a, h) => a + h.chars, 0), totalSecs = history.reduce((a, h) => a + h.secs, 0);
+  const last10 = history.slice(-10), prev10 = history.slice(-20, -10);
+  const avg = a => a.length ? Math.round(a.reduce((x, h) => x + h.wpm, 0) / a.length) : 0;
+  const avgAcc = last10.length ? Math.round(last10.reduce((x, h) => x + h.acc, 0) / last10.length) : 0;
+  const level = Math.floor(Math.sqrt(totalChars / 200)) + 1, curBase = (level - 1) ** 2 * 200, nextBase = level ** 2 * 200;
+  const pct = Math.min(100, Math.round((totalChars - curBase) / (nextBase - curBase) * 100));
+  let trend = '';
+  if (prev10.length && last10.length) { const d = avg(last10) - avg(prev10); trend = `<p class="note" style="margin-top:6px">近 10 場平均比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '+' : ''}${d} WPM</b></p>`; }
+  const weak = Object.entries(playerData.keyErrors || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc(h.src || '')}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
+  const card = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  $('pageHome').innerHTML = `
+  <div class="win"><div class="win-title"><svg class="ico"><use href="#i-home"/></svg><span class="grow">DESKTOP — 首頁</span><span class="wb"></span><span class="wb"></span></div>
+   <div class="win-body"><div class="banner"><svg class="ico lg"><use href="#i-pyr"/></svg>
+    <div style="flex:1;min-width:220px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次　·　等級 ${level}</p>
+    <div class="inset xpbar" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div>
+    </div>
+    <div class="cards">${card('最高 WPM', playerData.maxWpm)}${card('近10場平均 WPM', avg(last10))}${card('近10場正確率', avgAcc + '%')}${card('練習場次', n)}${card('總打字數', totalChars)}${card('總練習時間', fmtTime(totalSecs))}${card('連續練習', calcStreak() + ' 天')}</div>
+   </div></div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">WPM 成長曲線</span></div><div class="win-body">${lineChart(history.slice(-20).map(h => h.wpm))}${trend}</div></div>
+   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">近 14 天打字量</span></div><div class="win-body">${barChart()}</div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">最常打錯的鍵</span></div><div class="win-body">
+    ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
+   </div></div>
+   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">最近紀錄</span></div><div class="win-body">
+    ${rows ? `<table class="tbl"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
+   </div></div>
+  </div>`;
+}
 
-            lyricsContainer.innerHTML = html;
+/* ================= 文本處理 ================= */
+function prepareText(raw, type) {
+  let t = String(raw || '').replace(/\r/g, '\n').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/[\u00A0\u3000\t]/g, ' ');
+  const removed = (t.match(/[^\x20-\x7E\n\s]/g) || []).length;
+  t = t.replace(/[^\x20-\x7E\n]/g, ' ');
+  const rawLines = t.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => /[A-Za-z0-9]/.test(l));
+  if (!rawLines.length || !/[A-Za-z]/.test(rawLines.join(' '))) return { lines: [], removed };
+  const med = [...rawLines.map(l => l.length)].sort((a, b) => a - b)[Math.floor(rawLines.length / 2)];
+  const lineMode = type === 'lyrics' || (rawLines.length >= 3 && med <= 90);
+  let units = lineMode ? rawLines : (rawLines.join(' ').match(/[^.!?]+(?:[.!?]+["')\]]*)?/g) || []).map(s => s.trim()).filter(Boolean);
+  const lines = [];
+  units.forEach(u => { while (u.length > 110) { let c = u.lastIndexOf(' ', 110); if (c < 40) c = 110; lines.push(u.slice(0, c).trim()); u = u.slice(c).trim(); } if (/[A-Za-z0-9]/.test(u)) lines.push(u); });
+  return { lines: lines.slice(0, 300), removed };
+}
 
-            const offsetTop = currentSentenceIdx * 50;
-            lyricsContainer.style.transform = `translateY(calc(50% - ${offsetTop + 25}px))`;
-        }
+/* ================= 倉庫 ================= */
+let libState = { cat:'__all', sel:null, q:'', sort:'updated', view:'files', songs:[], songSel:null, status:'' };
+const libItem = id => library.items.find(i => i.id === id);
+function renderLibrary() { libState.view === 'songs' ? renderSongs() : renderFiles(); }
+function renderFiles() {
+  const L = libState;
+  let items = library.items.filter(i => (L.cat === '__all' || i.category === L.cat) && (!L.q || (i.name + ' ' + i.text).toLowerCase().includes(L.q.toLowerCase())));
+  items.sort((a, b) => L.sort === 'name' ? a.name.localeCompare(b.name) : (b.updated || 0) - (a.updated || 0));
+  const cnt = c => library.items.filter(i => i.category === c).length;
+  const cur = L.sel === '__new' ? { id:null, name:'', category: L.cat === '__all' ? '未分類' : L.cat, text:'', type:'text' } : libItem(L.sel);
+  $('libRoot').innerHTML = `
+  <div class="lib-bar"><button class="btn primary" onclick="libNew()">＋ 貼上文字</button><button class="btn" onclick="$('libFile').click()">📂 匯入 .txt（可多選）</button><button class="btn" onclick="libState.view='songs';renderLibrary()">${getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 '}歌曲／歌詞</button>
+   <input type="search" id="libSearch" placeholder="搜尋名稱或內容…" value="${esc(L.q)}" oninput="libState.q=this.value;renderFilesKeepFocus()" style="flex:1;min-width:140px">
+   <select onchange="libState.sort=this.value;renderLibrary()"><option value="updated" ${L.sort === 'updated' ? 'selected' : ''}>最近更新</option><option value="name" ${L.sort === 'name' ? 'selected' : ''}>名稱</option></select>
+   <input type="file" id="libFile" accept=".txt,text/plain" multiple style="display:none" onchange="libImportFiles(event)"></div>
+  <div class="note" id="libStatus" style="margin-bottom:8px">${esc(L.status)}</div>
+  <div class="lib-grid">
+   <div class="inset" style="padding:6px"><h3 style="margin:4px 6px 8px">分類</h3><div class="lib-cats">
+    <button class="${L.cat === '__all' ? 'on' : ''}" onclick="libState.cat='__all';renderLibrary()">全部 (${library.items.length})</button>
+    ${library.categories.map((c, i) => `<button class="${L.cat === c ? 'on' : ''}" onclick="libState.cat=library.categories[${i}];renderLibrary()">${esc(c)} (${cnt(c)})</button>`).join('')}
+    <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" onclick="catAdd()">＋</button><button class="btn sm" style="width:auto" onclick="catRename()">改名</button><button class="btn sm danger" style="width:auto" onclick="catDelete()">刪除</button></div></div></div>
+   <div class="inset lib-list" style="padding:4px">${items.length ? items.map(i => `<button class="it ${L.sel === i.id ? 'on' : ''}" onclick="libSelect('${i.id}')"><b>${esc(i.name)}</b>${i.type === 'lyrics' ? '<span class="tag">歌詞</span>' : i.type === 'builtin' ? '<span class="tag">名句</span>' : ''}<small>${esc(i.category)}・${i.text.length} 字元・${dayKey(i.updated || i.created).slice(5)}</small></button>`).join('') : '<div class="empty">這裡還沒有文本。<br>貼上文字或匯入 .txt 吧！</div>'}</div>
+   <div>${cur && cur.type === 'builtin' ? builtinPanel(cur) : cur ? `
+    <div class="form-row" style="margin-top:0"><label for="edName">名稱</label><input type="text" id="edName" value="${esc(cur.name)}" style="flex:1" placeholder="為文本命名"></div>
+    <div class="form-row"><label for="edCat">分類</label><select id="edCat">${library.categories.map(c => `<option ${c === cur.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+    <textarea id="edText" rows="12" placeholder="在這裡貼上或輸入英文文本…" oninput="edInfo()">${esc(cur.text)}</textarea><div class="note" id="edInfo"></div>
+    <div class="row-actions"><button class="btn primary" onclick="libSave()">💾 儲存</button>${cur.id ? `<button class="btn" onclick="libChallenge('${cur.id}')">▶ 用此文本挑戰</button><button class="btn" onclick="libDup('${cur.id}')">複製一份</button><button class="btn danger" onclick="libDelete('${cur.id}')">刪除</button>` : ''}</div>` : '<div class="empty">選擇左側文本進行編輯，<br>或按「＋ 貼上文字」新增。</div>'}</div>
+  </div>
+  <p class="note" style="margin-top:12px">🎁 名句收藏：內建名句每練習完成 ${UNLOCK_AFTER} 次，就會永久收進這裡，之後可無限次閱讀出處介紹與中文翻譯、隨時挑戰。目前已收藏 ${library.items.filter(i => i.type === 'builtin').length} / ${masterLibrary.length} 句。</p>`;
+  edInfo();
+}
+function builtinPanel(c) {
+  return `<h3 style="margin-bottom:8px">${esc(c.name)}</h3>
+  <div class="inset" style="padding:12px;font-size:1.5rem;color:var(--cyan);line-height:1.4">${esc(c.text)}</div>
+  <div class="dialog"><b style="color:var(--amber)">中文翻譯</b>　${esc(c.zh)}</div>
+  <div class="dialog" style="border-color:var(--mag)"><b style="color:var(--amber)">出處</b>　${esc(c.source)}<br><b style="color:var(--amber)">介紹與學習重點</b>　${esc(c.intro)}</div>
+  <div class="form-row"><label for="edCat">分類</label><select id="edCat">${library.categories.map(x => `<option ${x === c.category ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+  <div class="row-actions"><button class="btn" onclick="libSaveCat('${c.id}')">💾 儲存分類</button><button class="btn primary" onclick="libChallenge('${c.id}')">▶ 用此名句挑戰</button></div>
+  <p class="note" style="margin-top:8px">解鎖的名句不能刪除，但可以自由整理分類。</p>`;
+}
+function libSaveCat(id) { const it = libItem(id); if (!it) return; it.category = $('edCat').value; it.updated = Date.now(); saveLib(); libState.status = '已更新分類'; renderFiles(); }
+function renderFilesKeepFocus() { const pos = $('libSearch').selectionStart; renderFiles(); const el = $('libSearch'); el.focus(); el.setSelectionRange(pos, pos); }
+function edInfo() {
+  const t = $('edText'); if (!t) return;
+  const cur = libItem(libState.sel); const p = prepareText(t.value, cur && cur.type);
+  $('edInfo').textContent = `可練習 ${p.lines.length} 行${p.removed ? `（將略過 ${p.removed} 個無法用英文鍵盤輸入的字元）` : ''}`;
+}
+function libNew() { libState.sel = '__new'; renderFiles(); $('edName').focus(); }
+function libSelect(id) { libState.sel = id; renderFiles(); }
+function libSave() {
+  const name = $('edName').value.trim(), text = $('edText').value, cat = $('edCat').value;
+  if (!name) { alert('請先為文本命名。'); return; }
+  if (!prepareText(text).lines.length) { alert('文本中找不到可練習的英文內容。'); return; }
+  let it = libItem(libState.sel);
+  if (!it) { it = { id: uid(), type: 'text', created: Date.now() }; library.items.push(it); }
+  Object.assign(it, { name, category: cat, text, updated: Date.now() });
+  libState.sel = it.id; libState.status = `已儲存「${name}」`; logAct('lib', '儲存 ' + name); saveLib(); renderFiles();
+}
+function libDelete(id) { const it = libItem(id); if (!it || !confirm(`確定刪除「${it.name}」？`)) return; library.items = library.items.filter(i => i.id !== id); libState.sel = null; libState.status = '已刪除'; logAct('lib', '刪除 ' + it.name); saveLib(); renderFiles(); }
+function libDup(id) { const it = libItem(id); if (!it) return; const c = { ...it, id: uid(), name: it.name + '（複本）', created: Date.now(), updated: Date.now() }; library.items.push(c); libState.sel = c.id; saveLib(); renderFiles(); }
+function libChallenge(id) {
+  const t = libItem(id); if (t && t.type === 'lyrics' && getLevel() < SONG_LEVEL) { alert(`自選歌曲需要等級 ${SONG_LEVEL} 才能挑戰（目前 Lv.${getLevel()}）。`); return; }
+  libState.pick = id; switchTab('game'); $('modeSelect').value = 'custom'; $('libSelect').value = id; toggleModeSettings(); }
+function libImportFiles(ev) {
+  const files = [...ev.target.files]; ev.target.value = ''; if (!files.length) return;
+  let ok = 0, bad = [], pending = files.length;
+  files.forEach(f => {
+    if (!/\.txt$/i.test(f.name) && f.type !== 'text/plain') { bad.push(f.name); if (!--pending) fin(); return; }
+    if (f.size > 2 * 1024 * 1024) { bad.push(f.name + '（超過 2MB）'); if (!--pending) fin(); return; }
+    const r = new FileReader();
+    r.onload = () => {
+      const text = String(r.result || '').replace(/^\uFEFF/, '');
+      if (prepareText(text).lines.length) { library.items.push({ id: uid(), name: f.name.replace(/\.txt$/i, ''), category: libState.cat === '__all' ? '未分類' : libState.cat, type: 'file', text: text.slice(0, 200000), created: Date.now(), updated: Date.now() }); ok++; } else bad.push(f.name + '（沒有英文內容）');
+      if (!--pending) fin();
+    };
+    r.onerror = () => { bad.push(f.name); if (!--pending) fin(); };
+    r.readAsText(f, 'UTF-8');
+  });
+  function fin() { saveLib(); libState.status = `匯入 ${ok} 個檔案` + (bad.length ? `；略過：${bad.join('、')}` : ''); renderFiles(); }
+}
+function catAdd() { const n = (prompt('新分類名稱：') || '').trim(); if (!n) return; if (library.categories.includes(n)) { alert('已有同名分類。'); return; } library.categories.push(n); libState.cat = n; saveLib(); renderFiles(); }
+function catRename() {
+  const c = libState.cat; if (c === '__all' || DEF_CATS.includes(c)) { alert('請先選擇自訂分類（預設分類不能改名）。'); return; }
+  const n = (prompt('新名稱：', c) || '').trim(); if (!n || n === c) return; if (library.categories.includes(n)) { alert('已有同名分類。'); return; }
+  library.categories[library.categories.indexOf(c)] = n; library.items.forEach(i => { if (i.category === c) i.category = n; }); libState.cat = n; saveLib(); renderFiles();
+}
+function catDelete() {
+  const c = libState.cat; if (c === '__all' || DEF_CATS.includes(c)) { alert('請先選擇自訂分類（預設分類不能刪除）。'); return; }
+  if (!confirm(`刪除分類「${c}」？其中的文本會移到「未分類」。`)) return;
+  library.items.forEach(i => { if (i.category === c) i.category = '未分類'; }); library.categories = library.categories.filter(x => x !== c); libState.cat = '__all'; saveLib(); renderFiles();
+}
 
-        function updateStats() {
-            if (!isPlaying) return;
+/* ---- 歌曲搜尋與試聽（歌詞由玩家自行貼上） ---- */
+let previewAudio = null, previewIdx = -1;
+function stopPreview() { if (previewAudio) { previewAudio.pause(); previewAudio = null; } previewIdx = -1; document.querySelectorAll('.pv-btn').forEach(b => b.textContent = '▶ 試聽'); }
+function togglePreview(i) {
+  const s = libState.songs[i]; if (!s || !s.previewUrl) return;
+  if (previewIdx === i) { stopPreview(); return; }
+  stopPreview(); previewAudio = new Audio(s.previewUrl); previewIdx = i;
+  previewAudio.play().catch(() => { libState.status = '無法播放試聽（瀏覽器可能阻擋了音訊）'; });
+  previewAudio.onended = stopPreview;
+  document.querySelectorAll('.pv-btn').forEach(b => b.textContent = +b.dataset.i === i ? '⏹ 停止' : '▶ 試聽');
+}
+function jsonp(url) {
+  return new Promise((res, rej) => { const cb = 'itcb' + Date.now(); const sc = document.createElement('script'); const t = setTimeout(() => { sc.remove(); rej(new Error('timeout')); }, 8000);
+    window[cb] = d => { clearTimeout(t); sc.remove(); delete window[cb]; res(d); }; sc.onerror = () => { clearTimeout(t); rej(new Error('network')); }; sc.src = url + '&callback=' + cb; document.head.appendChild(sc); });
+}
+async function songSearch() {
+  const q = $('songQ').value.trim(); if (!q) return;
+  libState.songQ = q; $('songList').innerHTML = '<div class="empty">搜尋中…</div>'; stopPreview();
+  const url = 'https://itunes.apple.com/search?' + new URLSearchParams({ term: q, media: 'music', entity: 'song', limit: '20' });
+  try {
+    let data; try { data = await (await fetch(url)).json(); } catch (e) { data = await jsonp(url); }
+    libState.songs = data.results || []; libState.songSel = null; renderSongList();
+  } catch (e) { $('songList').innerHTML = '<div class="empty">無法連線到音樂搜尋服務，請檢查網路後再試。</div>'; }
+}
+function renderSongs() {
+  const L = libState, lv = getLevel(), locked = lv < SONG_LEVEL;
+  const need = Math.max(0, (SONG_LEVEL - 1) ** 2 * 200 - history.reduce((a, h) => a + h.chars, 0));
+  const back = `<div class="lib-bar"><button class="btn" onclick="stopPreview();libState.view='files';renderLibrary()">← 回到倉庫</button><b style="color:var(--amber)">🎵 歌曲／歌詞挑戰</b></div>`;
+  const lyricsNote = `<div class="dialog" style="border-color:var(--amber)"><b style="color:var(--amber)">關於歌詞</b>　歌詞受著作權保護，所以本遊戲<b>不提供、也不自動下載歌詞</b>。請自行貼上你有權使用的歌詞，內容只會存在你的瀏覽器裡，僅供個人打字練習。</div>`;
+  if (locked) {
+    $('libRoot').innerHTML = back + `<div class="dialog" style="border-color:var(--red)"><h3 style="color:var(--red);margin-bottom:6px">🔒 自選歌曲尚未解鎖</h3>
+      需要 <b>等級 ${SONG_LEVEL}</b>（目前 <b>Lv.${lv}</b>，還需要再打約 <b>${need}</b> 個字元）。<br><br>
+      <b style="color:var(--amber)">為什麼要等級解鎖？</b><br>歌詞的節奏快、有縮寫與口語，對還不熟悉鍵盤的人來說很容易挫折。先用內建名句與限時挑戰把基礎指法練穩，再來挑戰歌曲，不只打字更順，也能真正把歌詞裡的英文學進去。<br><br>
+      小提醒：完成內建挑戰會累積等級，也會把名句收進倉庫，一起加油！</div>` + lyricsNote;
+    return;
+  }
+  $('libRoot').innerHTML = back + `<div class="dialog" style="border-color:var(--green)"><b style="color:var(--green)">🎉 已解鎖</b>　建議先選<b>節奏慢、歌詞簡單</b>的歌曲，並把「歌曲速度」設成 0.6×～0.8× 開始，比較容易跟上，也更有成就感。</div>` + lyricsNote +
+  `<p class="note" style="margin-bottom:8px">搜尋歌名或歌手、試聽 30 秒片段，再把歌詞貼上存進倉庫。挑戰時音樂會一句一句播放：你打得比音樂快或一樣快，音樂就持續播放；比音樂慢，音樂會停下來等你打完。</p>
+  <form class="lib-bar" onsubmit="event.preventDefault();songSearch()"><input type="search" id="songQ" placeholder="輸入歌名、歌手…" value="${esc(L.songQ || '')}" style="flex:1;min-width:160px"><button class="btn primary" type="submit">🔍 搜尋</button></form>
+  <div class="lib-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="inset lib-list" id="songList" style="padding:4px"></div><div id="songPanel"></div></div>`;
+  renderSongList(); renderSongPanel();
+}
+function renderSongList() {
+  const L = libState; if (!$('songList')) return;
+  $('songList').innerHTML = L.songs.length ? L.songs.map((s, i) => `<div class="song ${L.songSel === i ? 'on' : ''}"><img src="${esc((s.artworkUrl100 || '').replace(/^http:/, 'https:'))}" alt=""><div class="meta"><b>${esc(s.trackName)}</b><small>${esc(s.artistName)}・${esc(s.collectionName || '')}</small></div>
+    ${s.previewUrl ? `<button class="btn sm pv-btn" data-i="${i}" onclick="togglePreview(${i})">▶ 試聽</button>` : ''}<button class="btn sm" onclick="songPick(${i})">選擇</button></div>`).join('') : '<div class="empty">輸入關鍵字後按搜尋。</div>';
+}
+function songPick(i) { libState.songSel = i; renderSongList(); renderSongPanel(); }
+function renderSongPanel() {
+  const s = libState.songs[libState.songSel]; const p = $('songPanel'); if (!p) return;
+  if (!s) { p.innerHTML = '<div class="empty">選擇一首歌曲，<br>即可建立歌詞文本。</div>'; return; }
+  const q = encodeURIComponent(`${s.artistName} ${s.trackName} lyrics`);
+  p.innerHTML = `<div class="form-row" style="margin-top:0"><label>歌曲</label><b style="color:var(--cyan)">${esc(s.artistName)} - ${esc(s.trackName)}</b></div>
+   <div class="row-actions" style="margin:0 0 8px"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">🔎 在網路上搜尋歌詞</a></div>
+   <textarea id="lyricText" rows="12" placeholder="把你取得的英文歌詞貼在這裡（每行一句，打字時會逐行出現）"></textarea>
+   <div class="row-actions"><button class="btn primary" onclick="songSave(false)">💾 存進倉庫</button><button class="btn" onclick="songSave(true)">▶ 存檔並挑戰</button></div>`;
+}
+function songSave(go) {
+  const s = libState.songs[libState.songSel], text = $('lyricText').value;
+  if (!prepareText(text, 'lyrics').lines.length) { alert('請先貼上英文歌詞。'); return; }
+  const it = { id: uid(), name: `${s.artistName} - ${s.trackName}`, category: '歌詞', type: 'lyrics', text: text.slice(0, 200000), meta: { artist: s.artistName, title: s.trackName, previewUrl: s.previewUrl || '', artwork: s.artworkUrl100 || '' }, created: Date.now(), updated: Date.now() };
+  library.items.push(it); saveLib(); logAct('lib', '新增歌詞 ' + it.name); stopPreview(); libState.status = `已存入「${it.name}」`;
+  if (go) libChallenge(it.id); else { libState.view = 'files'; libState.cat = '歌詞'; libState.sel = it.id; renderLibrary(); }
+}
+function refreshLibSelect() {
+  const sel = $('libSelect'), prev = sel.value;
+  sel.innerHTML = library.items.length ? library.categories.map(c => { const its = library.items.filter(i => i.category === c); return its.length ? `<optgroup label="${esc(c)}">${its.map(i => `<option value="${i.id}">${i.type === 'lyrics' ? (getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 ') : ''}${esc(i.name)}</option>`).join('')}</optgroup>` : ''; }).join('') : '<option value="">（倉庫是空的）</option>';
+  if (prev && libItem(prev)) sel.value = prev;
+  $('libSelectHint').innerHTML = library.items.length ? '' : '<a href="#" style="color:var(--cyan)" onclick="switchTab(\'library\');return false">前往倉庫新增</a>';
+}
 
-            const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-            const elapsedMinutes = (Date.now() - startTime) / 60000;
+/* ================= 內建名句（練習 3 次後永久收進倉庫） ================= */
+const UNLOCK_AFTER = 3, SONG_LEVEL = 5;
+const masterLibrary = [
+  { id:'b01', title:'選擇比能力重要', text:"It is our choices, Harry, that show what we truly are, far more than our abilities.", source:"《哈利波特：消失的密室》 J.K. Rowling", zh:"真正顯示我們是怎樣的人，是我們的選擇，遠比我們的能力更重要。", intro:"鄧不利多對哈利說的話，主題是「人的價值來自選擇而不是天賦」。學習重點：far more than 表示「遠比……更」，常用來加強比較。" },
+  { id:'b02', title:'如何運用時間', text:"All we have to decide is what to do with the time that is given to us.", source:"《魔戒首部曲》 J.R.R. Tolkien", zh:"我們唯一能決定的，是要如何運用被給予的時間。", intro:"巫師甘道夫安慰憂心的佛羅多時所說。學習重點：what to do with ... 是「該怎麼處理／運用……」的常見句型。" },
+  { id:'b03', title:'舉世公認的真理', text:"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.", source:"《傲慢與偏見》 Jane Austen", zh:"凡是有錢的單身漢，必定需要一位太太，這是舉世公認的真理。", intro:"英國文學最著名的開場白之一，帶著作者幽默的諷刺。學習重點：in possession of 是「擁有」，in want of 是「需要」。" },
+  { id:'b04', title:'逆流而上的小船', text:"So we beat on, boats against the current, borne back ceaselessly into the past.", source:"《大亨小傳》 F. Scott Fitzgerald", zh:"於是我們奮力前行，像逆流而上的小船，卻不斷被浪潮推回過去。", intro:"小說的結尾，象徵人無法擺脫過去。學習重點：borne 是 bear 的過去分詞，ceaselessly 意思是「不停地」。" },
+  { id:'b05', title:'艱難的時刻', text:"Dark and difficult times lie ahead. Soon we must all face the choice between what is right and what is easy.", source:"《哈利波特：火盃的考驗》 J.K. Rowling", zh:"黑暗而艱難的時刻就在前方，很快我們都得在「正確的事」與「容易的事」之間做選擇。", intro:"鄧不利多在學期末的演說，提醒大家面對選擇。學習重點：what is right 是名詞子句，意思是「正確的事」。" },
+  { id:'b06', title:'活著與存在', text:"To live is the rarest thing in the world. Most people exist, that is all.", source:"《社會主義下人的靈魂》 Oscar Wilde", zh:"真正活著是世上最稀有的事，大多數人只是存在而已。", intro:"王爾德用 live 與 exist 的對比，說明「過生活」和「度日」的差別。學習重點：rarest 是 rare 的最高級。" },
+  { id:'b07', title:'漂泊不等於迷路', text:"Not all those who wander are lost.", source:"《魔戒首部曲》 J.R.R. Tolkien", zh:"並非所有漂泊的人都迷失了方向。", intro:"出自書中描述遊俠亞拉岡的詩句。學習重點：not all 是部分否定，表示「不是全部都……」。" },
+  { id:'b08', title:'最好與最壞的時代', text:"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.", source:"《雙城記》 Charles Dickens", zh:"那是最美好的時代，也是最糟糕的時代；是智慧的年代，也是愚昧的年代。", intro:"狄更斯描寫法國大革命前後的名句，用對比呈現矛盾的社會。學習重點：重複句型「it was the ...」製造節奏感。" },
+  { id:'b09', title:'相同的靈魂', text:"Whatever our souls are made of, his and mine are the same.", source:"《咆哮山莊》 Emily Brontë", zh:"不論我們的靈魂是什麼做的，他的和我的是一樣的。", intro:"女主角凱瑟琳談她與希斯克里夫的羈絆。學習重點：whatever 引導讓步子句，意思是「不論……」。" },
+  { id:'b10', title:'願原力與你同在', text:"May the Force be with you.", source:"《星際大戰》系列電影", zh:"願原力與你同在。", intro:"系列中最知名的祝福語。學習重點：May + 主詞 + 原形動詞，是表示祝願的正式句型。" },
+  { id:'b11', title:'做，或不做', text:"Do, or do not. There is no try.", source:"《星際大戰：帝國大反擊》 尤達大師", zh:"做，或者不做，沒有「試試看」這回事。", intro:"尤達教導天行者路克時所說，強調全心投入。學習重點：There is no ... 表示「沒有……」。" },
+  { id:'b12', title:'為什麼會跌倒', text:"Why do we fall? So that we might learn to pick ourselves up.", source:"《蝙蝠俠：開戰時刻》電影", zh:"我們為什麼會跌倒？為了學會如何再站起來。", intro:"電影中父親對年幼的布魯斯所說。學習重點：so that + might 表示目的；pick up 是「撿起、扶起」。" },
+  { id:'b13', title:'明天的極限', text:"The only limit to our realization of tomorrow will be our doubts of today.", source:"Franklin D. Roosevelt（美國前總統）", zh:"實現明天的唯一限制，就是我們今天的懷疑。", intro:"羅斯福準備的最後一篇演講稿中的句子，鼓勵人們不被疑慮困住。學習重點：realization 是 realize 的名詞形式。" },
+  { id:'b14', title:'相信夢想的美', text:"The future belongs to those who believe in the beauty of their dreams.", source:"常被歸於 Eleanor Roosevelt", zh:"未來屬於相信自己夢想之美的人。", intro:"這句話廣為流傳，常被引用為羅斯福夫人所說。學習重點：those who ... 表示「那些……的人」。" },
+  { id:'b15', title:'保持飢渴與愚直', text:"Stay hungry. Stay foolish.", source:"Steve Jobs 史丹佛畢業演說（2005）", zh:"保持飢渴，保持愚直。", intro:"賈伯斯引用自一本雜誌封底的告別語，鼓勵人保持求知與敢冒險的心。學習重點：stay 後面可接形容詞，表示「保持某種狀態」。" },
+  { id:'b16', title:'少說，給我程式碼', text:"Talk is cheap. Show me the code.", source:"Linus Torvalds（Linux 創始人）", zh:"空談不值錢，把程式碼拿給我看。", intro:"在程式社群中廣為流傳，意思是用成果說話。學習重點：cheap 在這裡指「不費力、不值錢」。" },
+  { id:'b17', title:'預測未來的方法', text:"The best way to predict the future is to invent it.", source:"Alan Kay（電腦科學家）", zh:"預測未來最好的方法，就是親手創造它。", intro:"電腦科學家艾倫·凱的名言，常被科技圈引用。學習重點：the best way to + 動詞 表示「最好的方法是……」。" },
+  { id:'b18', title:'每天練一點', text:"Practice a little every day, and your skills will grow over time.", source:"英打練習室｜原創練習句", zh:"每天練習一點點，你的技巧會隨著時間成長。", intro:"原創練習句。學習重點：over time 是「隨著時間」；祈使句 + and + 未來式表示「如果……就會……」。" },
+  { id:'b19', title:'錯誤是機會', text:"Every mistake is a chance to learn something new.", source:"英打練習室｜原創練習句", zh:"每一個錯誤，都是學習新事物的機會。", intro:"原創練習句。學習重點：a chance to + 動詞 表示「做某事的機會」。" },
+  { id:'b20', title:'小步也是進步', text:"Small steps can lead to great progress.", source:"英打練習室｜原創練習句", zh:"小小的步伐也能帶來大大的進步。", intro:"原創練習句。學習重點：lead to 是「導致、帶來」，progress 是不可數名詞。" }
+];
 
-            if (gameMode === 'timeAttack') {
-                timeLeft = Math.max(0, timeLimit - elapsedSeconds);
-                timeVal.textContent = timeLeft + 's';
-                if (timeLeft <= 0) {
-                    endGame("限時到！挑戰結算");
-                    return;
-                }
-            } else {
-                timeVal.textContent = elapsedSeconds + 's';
-            }
+let activeSentences = [], currentSentenceIdx = 0, currentCharIdx = 0, isPlaying = false, paused = false, pauseStart = 0;
+let hasStartedTyping = false, startTime = null, timerInterval = null, totalTyped = 0, errors = 0, errorLogList = [];
+let gameMode = 'timeAttack', timeLimit = 60, gameSource = '', completedBids = [], lastKeyAt = 0, idleTimer = null;
+const IDLE_START_MS = 60000, IDLE_PLAY_MS = 30000;
 
-            if (elapsedMinutes > 0) {
-                const wpm = Math.round((totalTyped / 5) / elapsedMinutes);
-                wpmVal.textContent = wpm;
-            }
+/* ---- 設定畫面 ---- */
+function toggleModeSettings() {
+  const m = $('modeSelect').value;
+  $('timeLimitGroup').style.display = m === 'timeAttack' ? 'flex' : 'none';
+  $('textPickGroup').style.display = m === 'custom' ? 'flex' : 'none';
+  songInfo();
+}
+function songItemSelected() { const it = $('modeSelect').value === 'custom' ? libItem($('libSelect').value) : null; return it && it.type === 'lyrics' ? it : null; }
+function songInfo() {
+  const it = songItemSelected(), box = $('songOpts');
+  if (!it) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  const lines = prepareText(it.text, 'lyrics').lines;
+  if (!(it.meta && it.meta.previewUrl)) { $('songInfoTxt').textContent = '這首歌沒有試聽音檔，將以一般文本方式挑戰。'; $('songSync').style.display = 'none'; return; }
+  $('songSync').style.display = 'block';
+  const start = Math.max(0, (+$('songStart').value || 1) - 1), n = +$('songLines').value, rate = +$('songRate').value;
+  const seg = lines.slice(start, start + n), chars = seg.reduce((a, l) => a + l.length, 0), dur = 30;
+  const wpm = Math.round((chars / 5) / ((dur / rate) / 60));
+  $('songInfoTxt').innerHTML = `本次共 ${seg.length} 句、${chars} 個字元，歌曲約 ${Math.round(dur / rate)} 秒。要讓音樂不停下來，大約需要 <b style="color:var(--amber)">${wpm} WPM</b>。` + (!seg.length ? '<br><span style="color:var(--red)">起始行超過歌詞長度。</span>' : '');
+}
+function pickSentences() {
+  const m = $('modeSelect').value;
+  songStop();
+  if (m === 'custom') {
+    const it = libItem($('libSelect').value); if (!it) return false;
+    let lines = prepareText(it.text, it.type).lines; if (!lines.length) return false;
+    gameSource = it.name;
+    if (it.type === 'lyrics' && it.meta && it.meta.previewUrl) {
+      const start = Math.max(0, (+$('songStart').value || 1) - 1), n = +$('songLines').value, seg = lines.slice(start, start + n);
+      if (!seg.length) { alert('起始行超過歌詞長度，請調整。'); return false; }
+      lines = seg; songPrepare(it, +$('songRate').value);
+    }
+    activeSentences = lines.map(text => ({ text, source: it.name }));
+  } else {
+    activeSentences = [...masterLibrary].sort(() => Math.random() - .5).slice(0, m === 'endless' ? 10 : 5).map(b => ({ text: b.text, source: b.source, bid: b.id }));
+    gameSource = m === 'endless' ? '耐力通關' : '限時挑戰';
+  }
+  return true;
+}
+function startGame(reuse = false) {
+  if (!reuse && $('modeSelect').value === 'custom') {
+    const it = libItem($('libSelect').value);
+    if (!it) { alert('請先在倉庫新增文本，並選擇一個練習文本。'); return; }
+    if (it.type === 'lyrics' && getLevel() < SONG_LEVEL) { alert(`自選歌曲需要等級 ${SONG_LEVEL} 才能挑戰，請先到倉庫的「歌曲／歌詞」查看解鎖說明。`); return; }
+  }
+  $('resultModal').style.display = 'none';
+  requireEnglishIME(() => beginGame(reuse), () => {});
+}
+function beginGame(reuse) {
+  if (!reuse && !pickSentences()) { alert('這份文本沒有可練習的英文內容。'); return; }
+  if (reuse && songMeta) songPrepare(songMeta.item, songMeta.rate);
+  gameMode = $('modeSelect').value; completedBids = [];
+  currentSentenceIdx = 0; currentCharIdx = 0; totalTyped = 0; errors = 0; errorLogList = [];
+  isPlaying = true; paused = false; hasStartedTyping = false; startTime = null; stopTimer();
+  lastKeyAt = Date.now(); clearInterval(idleTimer); idleTimer = setInterval(idleCheck, 1000);
+  $('wpmVal').textContent = '0'; $('accVal').textContent = '100%';
+  if (gameMode === 'timeAttack') { timeLimit = parseInt($('timeSelect').value, 10) || 60; $('timeLabel').textContent = '剩餘時間'; $('timeVal').textContent = timeLimit + 's'; }
+  else { $('timeLabel').textContent = '已用時間'; $('timeVal').textContent = '0s'; }
+  $('playTitle').textContent = 'TYPING.EXE — ' + gameSource;
+  $('playScreen').style.display = 'block'; $('pauseModal').style.display = 'none';
+  setNotice(songAudio ? '按下第一個按鍵後，音樂與計時才會開始。' : '英文輸入法已確認；按下第一個按鍵後才開始計時。', false);
+  logAct('start', gameSource);
+  renderLines(); updateStats();
+}
+function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
+function setNotice(m, w) { $('inputMethodNotice').textContent = m; $('inputMethodNotice').classList.toggle('warn', !!w); }
+function idleCheck() {
+  if (!isPlaying || paused) return;
+  const lim = hasStartedTyping ? IDLE_PLAY_MS : IDLE_START_MS, idle = Date.now() - lastKeyAt;
+  if (idle >= lim) { endGame('停留太久，本次不計入成績', true, true); return; }
+  if (idle >= lim - 10000) setNotice(`已停留 ${Math.floor(idle / 1000)} 秒，再 ${Math.ceil((lim - idle) / 1000)} 秒沒有輸入將不記錄本次成績！`, true);
+}
+function renderLines() {
+  $('progressVal').textContent = `${Math.min(currentSentenceIdx + 1, activeSentences.length)} / ${activeSentences.length}`;
+  let h = '';
+  activeSentences.forEach((it, idx) => {
+    let c = '';
+    if (idx < currentSentenceIdx) c = `<span class="char-done">${esc(it.text)}</span>`;
+    else if (idx === currentSentenceIdx) [...it.text].forEach((ch, i) => { c += `<span class="${i < currentCharIdx ? 'char-done' : i === currentCharIdx ? 'char-current' : 'char-todo'}">${esc(ch)}</span>`; });
+    else c = `<span class="char-todo">${esc(it.text)}</span>`;
+    h += `<div class="lyric-line ${idx === currentSentenceIdx ? 'active' : ''}">${c}</div>`;
+  });
+  $('lyricsContainer').innerHTML = h; centerActive(); setTimeout(centerActive, 320);
+}
+function centerActive() {
+  const box = $('lyricsContainer'), a = box.querySelector('.lyric-line.active'); if (!a) return;
+  box.style.transform = `translateY(${box.parentElement.clientHeight / 2 - (a.offsetTop + a.offsetHeight / 2)}px)`;
+}
+function updateStats() {
+  if (!isPlaying || !hasStartedTyping || startTime === null || paused) return;
+  const ms = Date.now() - startTime, sec = Math.floor(ms / 1000);
+  if (gameMode === 'timeAttack') { const left = Math.max(0, timeLimit - sec); $('timeVal').textContent = left + 's'; if (left <= 0) { endGame('限時到！挑戰結算'); return; } }
+  else $('timeVal').textContent = sec + 's';
+  if (ms > 0) $('wpmVal').textContent = Math.round((totalTyped / 5) / (ms / 60000));
+  if (totalTyped + errors > 0) $('accVal').textContent = Math.round(totalTyped / (totalTyped + errors) * 100) + '%';
+}
+function wordAt(text, i) { let s = i, e = i; while (s > 0 && text[s - 1] !== ' ') s--; while (e < text.length && text[e] !== ' ') e++; return text.slice(s, e).replace(/[.,!?;:'"()]/g, ''); }
+function forceEndGame() { if (isPlaying) endGame('已強制結束挑戰', true); }
+function cleanupGame() { isPlaying = false; paused = false; stopTimer(); clearInterval(idleTimer); idleTimer = null; songStop(); $('pauseModal').style.display = 'none'; }
+function leaveGameToHome() {
+  if (isPlaying && !confirm('確定要結束目前挑戰並返回首頁嗎？（本次不計入紀錄）')) return;
+  cleanupGame(); $('playScreen').style.display = 'none'; $('resultModal').style.display = 'none'; switchTab('home');
+}
+function returnHomeAfterResult() { $('playScreen').style.display = 'none'; $('resultModal').style.display = 'none'; switchTab('home'); }
 
-            let totalAttempts = totalTyped + errors;
-            if (totalAttempts > 0) {
-                let acc = Math.round((totalTyped / totalAttempts) * 100);
-                accVal.textContent = acc + '%';
-            }
-        }
+/* ---- 歌曲同步：音樂跟著歌詞一句一句播放 ---- */
+let songAudio = null, songWin = [], songWaiting = false, songTimer = null, songMeta = null;
+function songPrepare(item, rate) {
+  songStop(); songMeta = { item, rate };
+  songAudio = new Audio(item.meta.previewUrl); songAudio.preload = 'auto';
+  songAudio.playbackRate = rate; songAudio.preservesPitch = true;
+  songAudio.addEventListener('loadedmetadata', songWindows); songAudio.addEventListener('error', () => { setNotice('歌曲載入失敗，改為一般文本挑戰。', true); songStop(); });
+  songWaiting = false;
+}
+function songWindows() {
+  if (!songAudio) return;
+  const dur = songAudio.duration && isFinite(songAudio.duration) ? songAudio.duration : 30;
+  const lens = activeSentences.map(s => s.text.length), sum = lens.reduce((a, b) => a + b, 0) || 1;
+  let acc = 0; songWin = lens.map(l => (acc += dur * l / sum));
+}
+function songStop() { if (songAudio) { songAudio.pause(); songAudio = null; } clearInterval(songTimer); songTimer = null; songWaiting = false; songWin = [];}
+function songStart() {
+  if (!songAudio) return;
+  songWindows(); songAudio.play().catch(() => setNotice('瀏覽器阻擋了音訊播放，請按任意鍵再試。', true));
+  clearInterval(songTimer); songTimer = setInterval(songTick, 40);
+}
+function songTick() {
+  if (!songAudio || paused || !isPlaying || songWaiting || songAudio.paused) return;
+  const i = currentSentenceIdx; if (i >= activeSentences.length) return;
+  if (songAudio.currentTime >= (songWin[i] ?? 1e9) - 0.03 || songAudio.ended) { songAudio.pause(); songWaiting = true; setNotice('🎵 音樂停下來了，打完這句歌詞就會繼續播放！', true); }
+}
+function songResume() {
+  if (!songAudio || !songWaiting) return;
+  songWaiting = false; songAudio.play().catch(() => {}); setNotice('🎵 繼續播放！', false);
+}
 
-        function endGame(title = "試煉圓滿完成！", isForced = false) {
-            isPlaying = false;
-            if (timerInterval) clearInterval(timerInterval);
+/* ---- 暫停（小視窗＋旁邊的指法速查） ---- */
+let miniKbd = null;
+function pauseGame() {
+  if (!isPlaying || paused) return;
+  paused = true; pauseStart = Date.now(); stopTimer(); if (songAudio) songAudio.pause();
+  if (!miniKbd) miniKbd = buildKeyboard($('miniKbd'));
+  miniKbd.clear();
+  $('pauseModal').style.display = 'flex';
+}
+function toggleFinder() { const b = $('finderBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; }
+function resumeGame() {
+  if (!paused) return;
+  const gap = Date.now() - pauseStart;
+  if (hasStartedTyping && startTime !== null) { startTime += gap; timerInterval = setInterval(updateStats, 100); }
+  lastKeyAt = Date.now();
+  if (songAudio && hasStartedTyping && !songWaiting) songAudio.play().catch(() => {});
+  paused = false; $('pauseModal').style.display = 'none';
+  setNotice(hasStartedTyping ? '已繼續挑戰，計時繼續。' : '按下第一個按鍵後才開始計時。', false);
+}
+function restartFromPause() {
+  if (!confirm('確定要重新挑戰嗎？目前進度不會保存。')) return;
+  paused = false; $('pauseModal').style.display = 'none'; beginGame(true);
+}
 
-            const elapsedMinutes = (Date.now() - startTime) / 60000;
-            const finalWpm = Math.round((totalTyped / 5) / (elapsedMinutes || 1));
-            const totalSeconds = Math.floor((Date.now() - startTime) / 1000);
+/* ---- 結算 ---- */
+function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
+  const levelBefore = getLevel();
+  cleanupGame();
+  const ms = startTime ? Date.now() - startTime : 0, secs = Math.round(ms / 1000);
+  const wpm = ms > 0 ? Math.round((totalTyped / 5) / (ms / 60000)) : 0;
+  const acc = totalTyped + errors > 0 ? Math.round(totalTyped / (totalTyped + errors) * 100) : 100;
+  let record = '', extra = '';
+  if (noRecord) record = '⏱ 停留過久，本次不記錄';
+  else if (totalTyped >= 5) {
+    history.push({ t: Date.now(), mode: gameMode, wpm, acc, chars: totalTyped, errors, secs, src: gameSource, forced }); saveHist();
+    errorLogList.forEach(e => { const k = e.targetChar; playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 1; });
+    if (!forced && wpm > playerData.maxWpm) { playerData.maxWpm = wpm; record = '🎉 新的最高紀錄！'; }
+    // 內建名句計次與解鎖
+    playerData.bcount = playerData.bcount || {};
+    completedBids.forEach(bid => {
+      playerData.bcount[bid] = (playerData.bcount[bid] || 0) + 1;
+      if (playerData.bcount[bid] >= UNLOCK_AFTER && !library.items.some(i => i.bid === bid)) {
+        const b = masterLibrary.find(x => x.id === bid);
+        library.items.push({ id: 'b_' + bid, bid, type: 'builtin', name: b.title, category: '名句收藏', text: b.text, source: b.source, zh: b.zh, intro: b.intro, created: Date.now(), updated: Date.now() });
+        extra += `<div style="color:var(--green)">🎁 解鎖名句「${esc(b.title)}」，已收進倉庫！</div>`; logAct('unlock', b.title);
+      }
+    });
+    saveLib();
+    const levelAfter = getLevel();
+    if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！</div>`;
+    if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始，比較容易跟上，也更有成就感。</div>`; logAct('unlock', '自選歌曲'); }
+    saveProfile(); refreshProfileUI();
+    logAct('finish', `${gameSource}｜${wpm} WPM｜${acc}%`);
+  } else if (!forced) record = '打字數太少，未計入紀錄';
+  const cell = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  $('resultTitle').textContent = title;
+  $('resultGrid').innerHTML = cell('WPM', wpm) + cell('正確率', acc + '%') + cell('打字數', totalTyped) + cell('誤按', errors) + cell('用時', secs + ' 秒') + cell('', record);
+  $('resultSource').textContent = '文本：' + gameSource;
+  $('resultExtra').innerHTML = extra;
+  const agg = {};
+  errorLogList.forEach(e => { const k = e.word + '|' + e.targetChar + '|' + e.wrongChar; (agg[k] = agg[k] || { ...e, n: 0 }).n++; });
+  const list = Object.values(agg);
+  $('errorStatsBox').style.display = list.length ? 'block' : 'none';
+  $('errorTagList').innerHTML = list.slice(0, 30).map(i => `<div class="err-tag"><span>「${esc(i.word)}」應打 <b style="color:var(--green)">${esc(i.targetChar === ' ' ? 'Space' : i.targetChar)}</b> 誤按 <b style="color:var(--red)">${esc(i.wrongChar === ' ' ? 'Space' : i.wrongChar)}</b>${i.n > 1 ? ` ×${i.n}` : ''}</span><span style="color:var(--cyan)">${fingerOfChar(i.targetChar)}</span></div>`).join('');
+  $('resultModal').style.display = 'flex';
+}
+function gameKey(e) {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.isComposing || e.keyCode === 229 || e.key === 'Process' || e.key === 'Unidentified') { e.preventDefault(); setNotice('偵測到中文輸入法，請切換成英文輸入法後再打字（本次輸入未計入）。', true); return; }
+  if (e.key.length > 1) return;
+  e.preventDefault();
+  if (!/^[\x20-\x7E]$/.test(e.key)) { setNotice('目前輸入的不是英文／半形符號，請切換成英文輸入法。', true); return; }
+  lastKeyAt = Date.now();
+  if (!hasStartedTyping) { hasStartedTyping = true; startTime = Date.now(); setNotice('計時開始！', false); stopTimer(); timerInterval = setInterval(updateStats, 100); songStart(); }
+  const it = activeSentences[currentSentenceIdx]; if (!it) { endGame(); return; }
+  const ex = it.text[currentCharIdx];
+  if (e.key === ex) {
+    playBeep(); currentCharIdx++; totalTyped++; renderLines();
+    if (currentCharIdx >= it.text.length) {
+      if (it.bid && !completedBids.includes(it.bid)) completedBids.push(it.bid);
+      currentSentenceIdx++; currentCharIdx = 0; songResume();
+      if (currentSentenceIdx >= activeSentences.length) setTimeout(() => { if (isPlaying) endGame(gameMode === 'timeAttack' ? '挑戰完成！' : '恭喜完成全部文本！'); }, 150);
+      else setTimeout(() => { if (isPlaying) renderLines(); }, 100);
+    }
+  } else {
+    errors++; errorLogList.push({ word: wordAt(it.text, currentCharIdx) || '標點', targetChar: ex, wrongChar: e.key });
+    document.body.classList.remove('shake-error'); void document.body.offsetWidth; document.body.classList.add('shake-error'); setTimeout(() => document.body.classList.remove('shake-error'), 300);
+  }
+}
 
-            let lastItem = activeSentences[Math.min(currentSentenceIdx, activeSentences.length - 1)];
-            sourceTitle.textContent = "📖 當前閱讀文章出處：";
-            sourceTextContent.innerHTML = `<strong>${lastItem.source}</strong><br>"${lastItem.text}"`;
-            resultSourceBox.style.display = 'block';
+/* ================= 全域鍵盤 ================= */
+window.addEventListener('keydown', e => {
+  if (e.code) kbds.forEach(k => k.press(e.code, true));
+  if (e.getModifierState) { capsOn = e.getModifierState('CapsLock'); kbds.forEach(k => k.caps(capsOn)); if (activeTutorial) activeTutorial.render(); }
+  if (imeGateOpen || $('authScreen').style.display === 'flex') return;
+  if (paused) { if (e.key === 'Escape') { e.preventDefault(); resumeGame(); } return; }
+  if (activeTutorial) { activeTutorial.onKey(e); return; }
+  if (isPlaying && $('resultModal').style.display !== 'flex') {
+    if (e.key === 'Escape') { e.preventDefault(); pauseGame(); return; }
+    gameKey(e);
+  }
+});
+window.addEventListener('keyup', e => { if (e.code) kbds.forEach(k => k.press(e.code, false)); });
+window.addEventListener('blur', () => kbds.forEach(k => k.clear()));
 
-            let resultHtml = `最終 WPM：<strong>${finalWpm}</strong> | 正確率：<strong>${accVal.textContent}</strong><br>總打字數：<strong>${totalTyped}</strong> 字元`;
-            if (gameMode === 'endless' && !isForced) {
-                resultHtml += `<br>通關總耗時：<strong>${totalSeconds} 秒</strong>`;
-            }
+/* ================= 啟動 ================= */
+function tickClock() { $('clock').textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' }); }
+setInterval(tickClock, 15000); tickClock();
+function initApp() { startAuth(); }
 
-            overlayTitle.textContent = title;
-            overlayDesc.innerHTML = resultHtml;
-            settingsContainer.style.display = 'none';
-
-            actionBtnGroup.innerHTML = `
-                <button class="btn" onclick="startGame(true)">再挑戰一次剛剛的文本</button>
-                <button class="btn btn-secondary" onclick="resetToHome()">挑選新文本 / 返回主頁</button>
-            `;
-
-            startOverlay.classList.remove('hidden');
-        }
-
-        function resetToHome() {
-            overlayTitle.textContent = "影之君王：模式選擇";
-            overlayDesc.textContent = "含 20 篇文學名著、影視經典、科技哲學與暗黑題材！隨機抽取不重複。";
-            settingsContainer.style.display = 'block';
-            resultSourceBox.style.display = 'none';
-            actionBtnGroup.innerHTML = `<button class="btn" onclick="startGame()">開始挑戰</button>`;
-            startOverlay.classList.remove('hidden');
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (!isPlaying) return;
-
-            const currentTargetText = activeSentences[currentSentenceIdx].text;
-            const expectedChar = currentTargetText[currentCharIdx];
-
-            if (e.key.length > 1 && e.key !== ' ') return;
-
-            if (e.key === expectedChar) {
-                playBeepSound();
-                currentCharIdx++;
-                totalTyped++;
-                renderLyrics();
-
-                if (currentCharIdx >= currentTargetText.length) {
-                    currentSentenceIdx++;
-                    currentCharIdx = 0;
-                    if (currentSentenceIdx >= activeSentences.length) {
-                        setTimeout(() => endGame(gameMode === 'endless' ? "恭喜完賽！全段落通關" : "限時內全數通關！"), 400);
-                    } else {
-                        setTimeout(renderLyrics, 200);
-                    }
-                }
-            } else {
-                errors++;
-            }
-        });
-    </script>
+</script>
 </body>
 </html>
