@@ -173,11 +173,16 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
 .set-sec{margin-top:18px}.set-sec label.chk{display:block;margin:6px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .lyric-line{white-space:pre-wrap}
+.nav-group{font-family:var(--px2);font-size:9px;color:var(--amber);margin:8px 2px 0;letter-spacing:1px}
+.nav-sub{margin-left:8px}
+.kbd .k.ok rect{fill:#39ff88;fill-opacity:.95;stroke:#fff}
+.kbd .k.bad rect{fill:#ff4d5e;fill-opacity:.95;stroke:#fff}
+.kbd .k.ok text,.kbd .k.bad text{fill:#000;font-weight:bold}
 .kbd-plain .k{--c:#9a94c8 !important}
 .kbd-plain .legend{display:none}
-#labKbd .legend{font-size:15px}
-.goal-opt{text-align:left;padding:8px 12px;line-height:1.35}
-.goal-opt.on,.btn.sm.on{background:#0b0820;border-color:var(--cyan) var(--hi) var(--hi) var(--cyan);color:var(--cyan)}
+.kp-kbd{max-width:1000px;margin:0 auto}
+.kp-kbd .k.hint rect{stroke-width:4;fill-opacity:.55}
+.kp-kbd .kbd-wrap{padding:14px}
 </style>
 </head>
 <body onload="initApp()">
@@ -209,10 +214,11 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
    </button>
    <nav class="side-nav" aria-label="主選單">
     <button class="nav-btn active" id="tabHome" onclick="switchTab('home')"><svg class="ico"><use href="#i-home"/></svg>首頁</button>
-    <button class="nav-btn" id="tabGame" onclick="switchTab('game')"><svg class="ico"><use href="#i-kbd"/></svg>英打挑戰</button>
+    <div class="nav-group">英打練習</div>
+    <button class="nav-btn nav-sub" id="tabGame" onclick="switchTab('game')"><svg class="ico"><use href="#i-kbd"/></svg>文章打字</button>
+    <button class="nav-btn nav-sub" id="tabKeys" onclick="switchTab('keys')"><svg class="ico"><use href="#i-sq"/></svg>看鍵盤打字</button>
     <button class="nav-btn" id="tabLibrary" onclick="switchTab('library')"><svg class="ico"><use href="#i-dir"/></svg>倉庫</button>
     <button class="nav-btn" id="tabTutorial" onclick="switchTab('tutorial')"><svg class="ico"><use href="#i-eye"/></svg>指法教學</button>
-    <button class="nav-btn" id="tabLab" onclick="switchTab('lab')"><svg class="ico"><use href="#i-pyr"/></svg>實驗室</button>
     <button class="nav-btn" id="tabSettings" onclick="switchTab('settings')"><svg class="ico"><use href="#i-cube"/></svg>設定</button>
    </nav>
    <div class="side-foot"><svg class="ico"><use href="#i-sq"/></svg><span id="clock">--:--</span></div>
@@ -262,6 +268,26 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
    </div>
   </section>
 
+  <!-- 看鍵盤打字 -->
+  <section class="page" id="pageKeys">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">KEYPAD.CFG — 看鍵盤打字（盲打練習）</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body">
+     <h2>只看螢幕，找到並按出正確的鍵</h2>
+     <p class="note" style="margin:6px 0 10px">畫面只會顯示一個大鍵盤，<b>框起來的就是要按的鍵</b>，沒有文章或文字。請看著螢幕、不要看實體鍵盤，直接按出對應的鍵；你按下哪個鍵，螢幕上的鍵盤也會同步亮起來。練習量和文章打字共用同一份等級。</p>
+     <div class="form-row"><label for="kpRange">練習範圍</label><select id="kpRange">
+      <option value="home">基準列（asdfghjkl;）</option><option value="top">上排（qwertyuiop）</option><option value="bottom">下排（zxcvbnm,./）</option>
+      <option value="letters">全部字母</option><option value="numbers">數字列</option><option value="symbols">符號</option>
+      <option value="shift">大寫與 Shift 符號</option><option value="all">全部混合</option></select></div>
+     <div class="form-row"><label for="kpCount">題數</label><select id="kpCount"><option value="20">20 個鍵</option><option value="40" selected>40 個鍵</option><option value="80">80 個鍵</option></select></div>
+     <label style="display:block;margin:6px 0"><input type="checkbox" id="kpWeak" checked> 多出現我的弱鍵（依你的錯誤紀錄）</label>
+     <label style="display:block;margin:6px 0"><input type="checkbox" id="kpColor" checked> 顯示手指顏色（取消後鍵盤變單色，難度更高）</label>
+     <div class="row-actions"><button class="btn primary" onclick="kpStart()">▶ 開始練習</button></div>
+     <div id="kpStatsBox" style="margin-top:16px"></div>
+    </div>
+   </div>
+  </section>
+
   <!-- 倉庫 -->
   <section class="page" id="pageLibrary">
    <div class="win">
@@ -301,14 +327,6 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
     </div>
    </div>
   </section>
-  <!-- 學習心理學實驗室 -->
-  <section class="page" id="pageLab">
-   <div class="win">
-    <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">LAB.EXE — 學習心理學實驗室（先試驗，再決定是否納入）</span><span class="wb"></span><span class="wb"></span></div>
-    <div class="win-body" id="labRoot"></div>
-   </div>
-  </section>
-
   <!-- 設定 -->
   <section class="page" id="pageSettings">
    <div class="win">
@@ -348,10 +366,8 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
     <div class="inset stat-box"><div class="stat-label">正確率</div><div class="stat-value" id="accVal">100%</div></div>
     <div class="inset stat-box"><div class="stat-label" id="timeLabel">剩餘時間</div><div class="stat-value" id="timeVal">60s</div></div>
    </div>
-   <div class="note" id="labGoalChip" style="display:none;text-align:center;margin-bottom:6px"></div>
    <div class="arena"><div class="lyrics-container" id="lyricsContainer"></div></div>
    <div class="notice" id="inputMethodNotice" role="status"></div>
-   <div id="labKbdWrap" style="display:none;max-width:640px;margin:0 auto 10px"><div id="labKbd"></div></div>
    <div class="row-actions" style="justify-content:space-between">
     <button class="btn" onclick="pauseGame()">⏸ 暫停・指法教學</button>
     <span><button class="btn danger" onclick="forceEndGame()">■ 強制結束</button> <button class="btn" onclick="leaveGameToHome()">← 離開</button></span>
@@ -366,7 +382,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
    <div class="win-body">
     <h2 id="resultTitle">挑戰完成！</h2>
     <div class="result-grid" id="resultGrid"></div>
-    <div class="note" id="resultSource"></div><div id="resultExtra" style="margin-top:8px"></div><div id="labReflect"></div><div id="labReviewWrap"></div>
+    <div class="note" id="resultSource"></div><div id="resultExtra" style="margin-top:8px"></div>
     <div id="errorStatsBox" style="display:none;margin-top:10px"><h3>失誤分析</h3><div id="errorTagList"></div></div>
     <div class="row-actions"><button class="btn primary" onclick="startGame(true)">↻ 再挑戰一次</button><button class="btn" onclick="returnHomeAfterResult()">返回首頁</button></div>
    </div>
@@ -394,14 +410,45 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
  </div>
 </div>
 
-<!-- 實驗：目標設定 -->
-<div id="goalModal" class="modal" style="z-index:2100" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
- <div class="win" style="max-width:560px">
-  <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">GOAL.SET — 這一場的目標（實驗）</span></div>
+<!-- 看鍵盤打字：全螢幕 -->
+<div class="play-screen" id="kpScreen">
+ <div class="win play-win">
+  <div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow" id="kpTitle">KEYPAD.EXE</span><span class="wb"></span></div>
   <div class="win-body">
-   <h2 id="goalTitle" style="margin-bottom:8px">設定這一場的目標</h2>
-   <div id="goalBody" style="display:flex;flex-direction:column;gap:8px"></div>
-   <div class="row-actions"><button class="btn primary" onclick="labGoalGo(true)">▶ 照這個目標開始</button><button class="btn" onclick="labGoalGo(false)">不設目標，直接開始</button></div>
+   <div class="stats-bar">
+    <div class="inset stat-box"><div class="stat-label">進度</div><div class="stat-value" id="kpProgress">1 / 40</div></div>
+    <div class="inset stat-box"><div class="stat-label">WPM 換算</div><div class="stat-value" id="kpWpm">0</div></div>
+    <div class="inset stat-box"><div class="stat-label">正確率</div><div class="stat-value" id="kpAcc">100%</div></div>
+    <div class="inset stat-box"><div class="stat-label">已用時間</div><div class="stat-value" id="kpTime">0s</div></div>
+   </div>
+   <div class="kp-kbd" id="kpKbd"></div>
+   <div class="notice" id="kpNotice" role="status"></div>
+   <div class="row-actions" style="justify-content:space-between">
+    <button class="btn" onclick="kpPauseToggle()">⏸ 暫停</button>
+    <span><button class="btn danger" onclick="kpForceEnd()">■ 結束</button> <button class="btn" onclick="kpLeave()">← 離開</button></span>
+   </div>
+  </div>
+ </div>
+ <div class="modal" id="kpPauseModal">
+  <div class="win" style="max-width:320px">
+   <div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">PAUSED — 計時已暫停</span></div>
+   <div class="win-body" style="display:flex;flex-direction:column;gap:10px">
+    <p class="note">休息一下，按 Esc 也可以繼續。</p>
+    <button class="btn primary" onclick="kpResume()">▶ 繼續練習</button>
+    <button class="btn danger" onclick="kpLeave()">← 離開（不計入紀錄）</button>
+   </div>
+  </div>
+ </div>
+ <div class="modal" id="kpResultModal">
+  <div class="win" style="max-width:640px">
+   <div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">RESULT.TXT</span><span class="wb"></span></div>
+   <div class="win-body">
+    <h2 id="kpResultTitle">練習完成！</h2>
+    <div class="result-grid" id="kpResultGrid"></div>
+    <div id="kpResultExtra" style="margin-top:8px"></div>
+    <div id="kpResultDetail"></div>
+    <div class="row-actions"><button class="btn primary" onclick="kpAgain()">↻ 再練一次</button><button class="btn" onclick="kpLeave()">返回</button></div>
+   </div>
   </div>
  </div>
 </div>
@@ -481,7 +528,7 @@ const K = { get profile() { return KP() + 'profile'; }, get hist() { return KP()
   old: 'solo_typing_player_data', lp: 'typing_practice_player_data', lh: 'typing_history_v1', ll: 'typing_library_v1', lt: 'typing_tutorial_completed' };
 let playerData, history, library, activity;
 function freshState() {
-  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false, lab: { flags: {}, hint: 2, box: {}, grad: 0, adj: 0, goalLog: [], plan: null } };
+  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false, kpStats: {} };
   history = []; library = { items: [], categories: [...DEF_CATS] }; activity = [];
 }
 freshState();
@@ -492,7 +539,7 @@ function loadAll() {
   if (saved) playerData = { ...playerData, ...saved };
   if (!playerData.keyErrors) playerData.keyErrors = {};
   if (!playerData.bcount) playerData.bcount = {};
-  playerData.lab = { flags: {}, hint: 2, box: {}, grad: 0, adj: 0, goalLog: [], plan: null, ...(playerData.lab || {}) };
+  if (!playerData.kpStats) playerData.kpStats = {};
   history = lsJson(K.hist, []); activity = lsJson(K.act, []);
   const lib = lsJson(K.lib, null);
   if (lib && Array.isArray(lib.items)) library = { items: lib.items, categories: lib.categories || library.categories };
@@ -718,7 +765,8 @@ function buildKeyboard(container) {
     press(code, on) { const g = container.querySelector(`[data-code="${code}"]`); if (g) g.classList.toggle('on', on); },
     caps(on) { const g = container.querySelector('[data-code="CapsLock"]'); if (g) g.classList.toggle('lock', on); },
     hint(codes) { container.querySelectorAll('.k.hint').forEach(g => g.classList.remove('hint')); codes.forEach(c => { const g = container.querySelector(`[data-code="${c}"]`); if (g) g.classList.add('hint'); }); },
-    clear() { container.querySelectorAll('.k.on').forEach(g => g.classList.remove('on')); }
+    clear() { container.querySelectorAll('.k.on').forEach(g => g.classList.remove('on')); },
+    mark(code, cls, ms = 300) { const g = container.querySelector(`[data-code="${code}"]`); if (!g) return; g.classList.add(cls); setTimeout(() => g.classList.remove(cls), ms); }
   };
   kbds.push(inst);
   return inst;
@@ -839,23 +887,23 @@ function cancelImeGate() { const cb = imeOnCancel; closeImeGate(); if (cb) cb();
 
 /* ================= 分頁 ================= */
 let currentTab = 'home', tutPage = null, tutModal = null;
-const PAGES = { home:'pageHome', game:'pageGame', library:'pageLibrary', tutorial:'pageTutorial', profile:'pageProfile', settings:'pageSettings', lab:'pageLab' };
-const TABS = { home:'tabHome', game:'tabGame', library:'tabLibrary', tutorial:'tabTutorial', profile:'tabProfile', settings:'tabSettings', lab:'tabLab' };
+const PAGES = { home:'pageHome', game:'pageGame', library:'pageLibrary', tutorial:'pageTutorial', profile:'pageProfile', settings:'pageSettings', keys:'pageKeys' };
+const TABS = { home:'tabHome', game:'tabGame', library:'tabLibrary', tutorial:'tabTutorial', profile:'tabProfile', settings:'tabSettings', keys:'tabKeys' };
 function applyShellLock(locked) { $('sidePanel').style.display = locked ? 'none' : ''; $('appShell').style.gridTemplateColumns = locked ? 'minmax(0,1fr)' : ''; }
 function switchTab(name) {
   const done = isTutorialCompleted();
   if (!done) name = 'tutorial';
-  if (isPlaying) return;
+  if (isPlaying || kpActive) return;
   applyShellLock(!done); closeImeGate(); stopPreview(); activeTutorial = null;
   currentTab = name;
   Object.keys(PAGES).forEach(k => $(PAGES[k]).style.display = k === name ? 'block' : 'none');
   Object.keys(TABS).forEach(k => $(TABS[k]).classList.toggle('active', k === name));
   if (name === 'home') renderHome();
   if (name === 'game') { refreshLibSelect(); toggleModeSettings(); }
+  if (name === 'keys') kpRenderSetup();
   if (name === 'library') renderLibrary();
   if (name === 'profile') refreshProfileUI();
   if (name === 'settings') renderSettings();
-  if (name === 'lab') renderLab();
   if (name === 'tutorial') {
     if (!tutPage) tutPage = createTutorial($('tutPageRoot'), () => !isTutorialCompleted());
     tutPage.reached = isTutorialCompleted() ? STAGES.length : tutPage.reached;
@@ -896,7 +944,7 @@ function barChart() {
   days.forEach((d, i) => { const h = (H - T - B) * d.v / max; s += `<rect x="${L + i * bw + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" fill="${d.v ? '#39ff88' : '#2b2457'}"/>${i % 2 === 0 ? `<text x="${L + i * bw}" y="${H - 6}">${d.l}</text>` : ''}`; });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges"><line x1="${L}" x2="${W - 6}" y1="${H - B}" y2="${H - B}" stroke="#6a60b8"/><text x="2" y="${T + 6}">${Math.round(max)}</text><text x="2" y="${H - B}">0</text>${s}</svg>`;
 }
-function renderHomeBase() {
+function renderHome() {
   const n = history.length, totalChars = history.reduce((a, h) => a + h.chars, 0), totalSecs = history.reduce((a, h) => a + h.secs, 0);
   const last10 = history.slice(-10), prev10 = history.slice(-20, -10);
   const avg = a => a.length ? Math.round(a.reduce((x, h) => x + h.wpm, 0) / a.length) : 0;
@@ -1318,13 +1366,12 @@ async function startGame(reuse = false) {
     if (it.type === 'lyrics') await resolveSongSource(it); else songSrc = null;
   }
   $('resultModal').style.display = 'none';
-  if (!reuse) { forcedMode = null; labTag = null; }
-  requireEnglishIME(() => labGoalThen(reuse, () => beginGame(reuse)), () => {});
+  requireEnglishIME(() => beginGame(reuse), () => {});
 }
 function beginGame(reuse) {
   if (!reuse && !pickSentences()) { alert('這份文本沒有可練習的英文內容。'); return; }
   if (reuse && songMeta && songSrc) songPrepare(songMeta.item, songMeta.rate);
-  gameMode = forcedMode || $('modeSelect').value; completedBids = [];
+  gameMode = $('modeSelect').value; completedBids = [];
   currentSentenceIdx = 0; currentCharIdx = 0; totalTyped = 0; errors = 0; errorLogList = []; hitCount = {}; errWeighted = 0; errTypeCounts = {}; lastErr = null; errNotice = false;
   isPlaying = true; paused = false; hasStartedTyping = false; startTime = null; stopTimer();
   lastKeyAt = Date.now(); clearInterval(idleTimer); idleTimer = setInterval(idleCheck, 1000);
@@ -1335,7 +1382,6 @@ function beginGame(reuse) {
   $('playScreen').style.display = 'block'; $('pauseModal').style.display = 'none';
   setNotice(songAudio ? '按下第一個按鍵後，音樂與計時才會開始。' : '英文輸入法已確認；按下第一個按鍵後才開始計時。', false);
   logAct('start', gameSource);
-  labBegin();
   renderLines(); updateStats();
 }
 function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
@@ -1356,7 +1402,7 @@ function renderLines() {
     else c = `<span class="char-todo">${esc(it.text)}</span>`;
     h += `<div class="lyric-line ${idx === currentSentenceIdx ? 'active' : ''}">${c}</div>`;
   });
-  $('lyricsContainer').innerHTML = h; centerActive(); setTimeout(centerActive, 320); labHint();
+  $('lyricsContainer').innerHTML = h; centerActive(); setTimeout(centerActive, 320);
 }
 function centerActive() {
   const box = $('lyricsContainer'), a = box.querySelector('.lyric-line.active'); if (!a) return;
@@ -1445,7 +1491,7 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
   let record = '', extra = '';
   if (noRecord) record = '⏱ 停留過久，本次不記錄';
   else if (totalTyped >= 5) {
-    history.push({ t: Date.now(), mode: gameMode, wpm, acc, chars: totalTyped, errors, secs, src: gameSource, forced, types: { ...errTypeCounts }, lab: labSessionInfo() }); saveHist(); labLastRec = history[history.length - 1];
+    history.push({ t: Date.now(), mode: gameMode, wpm, acc, chars: totalTyped, errors, secs, src: gameSource, forced, types: { ...errTypeCounts } }); saveHist();
     errorLogList.filter(e => ERR_TYPES[e.type] && ERR_TYPES[e.type].weak).forEach(e => { const k = e.targetChar; playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 1; });
     Object.keys(hitCount).forEach(k => { if (playerData.keyErrors[k]) { const v = playerData.keyErrors[k] - Math.floor(hitCount[k] / 10); if (v > 0) playerData.keyErrors[k] = v; else delete playerData.keyErrors[k]; } });
     if (!forced && wpm > playerData.maxWpm) { playerData.maxWpm = wpm; record = '🎉 新的最高紀錄！'; }
@@ -1461,7 +1507,6 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
       } else if (!got) extra += `<div class="note">這次打了文章的 ${pct}%，需要達到 ${Math.round(ARTICLE_RATIO * 100)}% 才算一次練習。</div>`;
     }
     saveLib();
-    extra += labAfterSession(acc, wpm, forced);
     const levelAfter = getLevel();
     if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！</div>`;
     if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始，比較容易跟上，也更有成就感。</div>`; logAct('unlock', '自選歌曲'); }
@@ -1473,8 +1518,6 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
   $('resultGrid').innerHTML = cell('WPM', wpm) + cell('正確率', acc + '%') + cell('打字數', totalTyped) + cell('誤按', errors) + cell('用時', secs + ' 秒') + cell('', record);
   $('resultSource').textContent = '文本：' + gameSource;
   $('resultExtra').innerHTML = extra;
-  $('labReflect').innerHTML = ''; $('labReviewWrap').innerHTML = '';
-  if (totalTyped >= 5 && !noRecord) labRenderResult(acc, wpm, forced);
   const agg = {};
   errorLogList.forEach(e => { const k = e.word + '|' + e.targetChar + '|' + e.wrongChar + '|' + e.type; (agg[k] = agg[k] || { ...e, n: 0 }).n++; });
   const list = Object.values(agg), tsum = Object.entries(errTypeCounts).sort((x, y) => y[1] - x[1]);
@@ -1528,6 +1571,7 @@ window.addEventListener('keydown', e => {
   if (e.code) kbds.forEach(k => k.press(e.code, true));
   if (e.getModifierState) { capsOn = e.getModifierState('CapsLock'); kbds.forEach(k => k.caps(capsOn)); if (activeTutorial) activeTutorial.render(); }
   if (imeGateOpen || $('authScreen').style.display === 'flex') return;
+  if (kpActive) { kpKey(e); return; }
   if (paused) { if (e.key === 'Escape') { e.preventDefault(); resumeGame(); } return; }
   if (activeTutorial) { activeTutorial.onKey(e); return; }
   if (isPlaying && $('resultModal').style.display !== 'flex') {
@@ -1541,290 +1585,158 @@ window.addEventListener('blur', () => kbds.forEach(k => k.clear()));
 /* ================= 啟動 ================= */
 function tickClock() { $('clock').textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' }); }
 setInterval(tickClock, 15000); tickClock();
-/* ================= 學習心理學實驗室 =================
-   依據《學習心理學》教材轉成可試驗的設計。每個實驗預設關閉、可單獨開關；
-   開啟狀態會記在每場成績裡，用來做「關閉 vs 開啟」的前後比較。
-   正式上線若不想保留，把 LAB_ENABLED 改成 false 即可完全隱藏。 */
-const LAB_ENABLED = true;
-const LAB_EXPS = {
-  scaffold: { icon: '🪜', title: '指法提示鷹架（自動淡出）',
-    basis: '第 7 章「提示與淡出」、第 10 章「鷹架：依表現調整並逐步淡出」、第 8 章「程序知識：認知→聯結→自動化」',
-    idea: '挑戰時在下方顯示鍵盤並標出下一個要按的鍵。準確率穩定後，提示自動減少（彩色手指提示 → 只標下一鍵 → 不提示）；並且每 5 場安排一場「無提示檢核」，確認你能獨立完成，而不是只會跟著提示打。',
-    hypo: '提示逐步淡出，比一直依賴提示更能讓你在「無提示」時維持準確率。',
-    metric: '「無提示檢核場」的準確率與 WPM（對照沒開實驗時的場次）；提示等級下降的速度。' },
-  goals: { icon: '🎯', title: '目標與反思循環',
-    basis: '第 11 章「自我調整：前思考→表現→反思」、第 12 章「目標要具體、適度困難、近期有回饋」「歸因與回饋」、第 12 章「精熟目標」',
-    idea: '每場開始前，依你最近的表現提出略高於現況的具體目標（準確率、速度或某個弱鍵）並選一個策略；結束後對照目標、自評難度，未達成時選擇原因，系統會給可以調整的下一步。只和自己過去比，沒有排行榜。',
-    hypo: '有具體、略有挑戰的目標與反思，會讓準確率或進步幅度比單純練習更好。',
-    metric: '目標達成率、有／無目標場次的準確率差異、自評難度分布。' },
-  review: { icon: '🔁', title: '失誤複盤小練習',
-    basis: '第 15 章「錯誤分析把答案轉為學習材料」、第 8 章「提取練習：失敗後立即取得回饋可校正」、第 7 章「新策略初期給頻繁、具資訊的回饋」',
-    idea: '結算後可立刻做約 30 秒的「複盤小練習」：把剛剛打錯的單字、弱鍵重新打對，趁還記得的時候修正。',
-    hypo: '立刻補救剛才的錯，比直接開始下一場更能減少同樣的失誤再出現。',
-    metric: '複盤練習的準確率、完成率，以及之後場次的失誤是否減少。' },
-  spaced: { icon: '📅', title: '間隔複習「今日練習」',
-    basis: '第 8 章「提取練習、分散練習、交錯練習」「有效練習要集中改善弱點」',
-    idea: '把你的弱鍵放進「間隔複習箱」：答對就把下次複習拉長（1→3→7→14 天），答錯就回到明天。首頁顯示「今日練習」，把到期的弱鍵和已解鎖文章的重點單字交錯出題。',
-    hypo: '分散、交錯的複習，比一次練很多更能讓弱鍵長期保持正確。',
-    metric: '弱鍵「畢業」數量、到期弱鍵的準確率、弱鍵清單縮短的速度。' }
+/* ================= 看鍵盤打字（盲打練習） =================
+   畫面只顯示鍵盤圖；框起來的是要按的鍵。目標：看著螢幕、不看實體鍵盤，找到並按出正確的鍵。
+   與「文章打字」共用等級（練習量計入同一份紀錄）、失誤分類與弱鍵統計。 */
+const KP_RANGES = {
+  home:    { label: '基準列', keys: "asdfghjkl;" },
+  top:     { label: '上排', keys: "qwertyuiop" },
+  bottom:  { label: '下排', keys: "zxcvbnm,./" },
+  letters: { label: '全部字母', keys: "abcdefghijklmnopqrstuvwxyz" },
+  numbers: { label: '數字列', keys: "1234567890" },
+  symbols: { label: '符號', keys: "`-=[]\\;',./" },
+  shift:   { label: '大寫與 Shift 符號', keys: "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}|:\"<>?" },
+  all:     { label: '全部混合', keys: "abcdefghijklmnopqrstuvwxyz1234567890`-=[]\\;',./ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}|:\"<>?" }
 };
-let labSess = null, labTag = null, forcedMode = null, labKb = null, labGoal = null, labLastRec = null, labGoalCb = null, labGoalSel = -1, labStratSel = '';
-const labL = () => playerData.lab;
-const labOn = id => LAB_ENABLED && !!(labL() && labL().flags[id]);
-const mean = (a, k) => a.length ? a.reduce((s, h) => s + (+h[k] || 0), 0) / a.length : 0;
-function labSetFlag(id, v) { labL().flags[id] = !!v; if (!v && labL().plan && labL().plan.id === id) labL().plan = null; saveProfile(); renderLab(); }
+const KP_TYPE_LABEL = { spelling: '不熟鍵位（按到無關的鍵）' };
+const KP_TYPE_TIP = { spelling: '先在腦中想這根手指負責哪個鍵再按；不確定時回到「指法教學」複習。' };
+let kpActive = false, kpPaused = false, kpPauseAt = 0, kpSeq = [], kpIdx = 0, kpTyped = 0, kpErr = 0, kpWeighted = 0, kpTypes = {}, kpLog = [], kpHit = {}, kpTimes = {};
+let kpStartT = null, kpShownAt = 0, kpLastErr = null, kpKb = null, kpTimer = null, kpIdleTimer = null, kpLastKey = 0, kpRange = 'home';
+const kpTypeLabel = t => KP_TYPE_LABEL[t] || ERR_TYPES[t].label;
+const kpTypeTip = t => KP_TYPE_TIP[t] || ERR_TYPES[t].tip;
 
-/* ---- 每場開始 ---- */
-function labBegin() {
-  const L = labL(), on = LAB_ENABLED ? Object.keys(L.flags).filter(k => L.flags[k]) : [];
-  labSess = { on, hint: 0, check: false, drill: !!(labTag && labTag.drill), today: !!(labTag && labTag.today), goal: labGoal };
-  const wrap = $('labKbdWrap'), chip = $('labGoalChip');
-  if (labOn('scaffold')) {
-    const n = history.filter(h => h.lab && h.lab.on && h.lab.on.includes('scaffold') && !h.forced).length;
-    labSess.check = n > 0 && (n + 1) % 5 === 0;
-    labSess.hint = labSess.check ? 0 : L.hint;
+function kpBuildSeq(range, n, weak) {
+  const pool = [...KP_RANGES[range].keys], wk = weak ? weakKeys(8).filter(k => pool.includes(k)) : [], seq = []; let prev = '';
+  while (seq.length < n) {
+    const k = (wk.length && Math.random() < 0.4) ? wk[Math.floor(Math.random() * wk.length)] : pool[Math.floor(Math.random() * pool.length)];
+    if (k === prev && pool.length > 1) continue;
+    seq.push(k); prev = k;
   }
-  if (labSess.hint > 0) {
-    if (!labKb) labKb = buildKeyboard($('labKbd'));
-    $('labKbd').classList.toggle('kbd-plain', labSess.hint === 1);
-    wrap.style.display = 'block'; labKb.clear();
-  } else wrap.style.display = 'none';
-  if (labSess.check) setNotice('🔎 這場是「無提示檢核」：不顯示提示，看看你能不能獨立完成。', false);
-  if (labGoal) { chip.style.display = 'block'; chip.textContent = `🎯 目標：${labGoal.label}${labGoal.strategy ? '　｜　策略：' + labGoal.strategy : ''}`; } else chip.style.display = 'none';
+  return seq;
 }
-function labHint() {
-  if (!labSess || !labSess.hint || !labKb) return;
-  const it = activeSentences[currentSentenceIdx], ch = it && it.text[currentCharIdx];
-  labKb.hint(ch ? codesForChar(ch) : []);
+function kpNotice(m, warn) { const el = $('kpNotice'); el.textContent = m; el.classList.toggle('warn', !!warn); }
+function kpStart() { requireEnglishIME(() => kpBegin(), () => {}); }
+function kpBegin() {
+  kpRange = $('kpRange').value;
+  kpSeq = kpBuildSeq(kpRange, +$('kpCount').value, $('kpWeak').checked);
+  kpIdx = 0; kpTyped = 0; kpErr = 0; kpWeighted = 0; kpTypes = {}; kpLog = []; kpHit = {}; kpTimes = {}; kpStartT = null; kpLastErr = null; kpPaused = false;
+  kpActive = true; kpLastKey = Date.now();
+  if (!kpKb) kpKb = buildKeyboard($('kpKbd'));
+  $('kpKbd').classList.toggle('kbd-plain', !$('kpColor').checked); kpKb.clear();
+  $('kpTitle').textContent = 'KEYPAD.EXE — 看鍵盤打字・' + KP_RANGES[kpRange].label;
+  $('kpScreen').style.display = 'block'; $('kpResultModal').style.display = 'none'; $('kpPauseModal').style.display = 'none';
+  kpNotice('請看螢幕、不要看實體鍵盤：框起來的就是要按的鍵。按下第一個鍵後才開始計時。', false);
+  clearInterval(kpTimer); clearInterval(kpIdleTimer); kpTimer = setInterval(kpTick, 100); kpIdleTimer = setInterval(kpIdle, 1000);
+  kpRender(); kpTick();
 }
-function labSessionInfo() { return labSess ? { on: labSess.on, hint: labSess.hint, check: labSess.check, drill: labSess.drill, today: labSess.today, goal: labSess.goal ? { type: labSess.goal.type, target: labSess.goal.target, key: labSess.goal.key || null, strategy: labSess.goal.strategy || '' } : null } : null; }
-
-/* ---- 目標（前思考） ---- */
-function labSuggestGoals() {
-  const rec = history.filter(h => !h.forced && h.chars >= 20).slice(-5), adj = labL().adj || 0;
-  const avgAcc = rec.length ? Math.round(mean(rec, 'acc')) : 88, avgW = rec.length ? Math.round(mean(rec, 'wpm')) : 15;
-  const out = [
-    { type: 'acc', target: Math.max(80, Math.min(99, avgAcc + 2 + adj)), why: `近 ${rec.length || 0} 場平均 ${avgAcc}%。目標只比現況高一點，才摸得到。` },
-    { type: 'wpm', target: Math.max(8, avgW + 2 + adj), why: `近 ${rec.length || 0} 場平均 ${avgW} WPM。為了不犧牲準確度，準確率也要 ≥ 85% 才算達成。` }
-  ];
-  out[0].label = `準確率 ≥ ${out[0].target}%`; out[1].label = `速度 ≥ ${out[1].target} WPM（且準確率 ≥ 85%）`;
-  const wk = weakKeys(1)[0];
-  if (wk) out.push({ type: 'key', key: wk, target: 1, label: `弱鍵「${wk === ' ' ? 'Space' : wk}」失誤 ≤ 1 次`, why: '把注意力集中在你最常錯的一個鍵。' });
-  return out;
+function kpRender() {
+  $('kpProgress').textContent = `${Math.min(kpIdx + 1, kpSeq.length)} / ${kpSeq.length}`;
+  const t = kpSeq[kpIdx]; kpKb.hint(t ? codesForChar(t) : []);
 }
-const LAB_STRATS = ['看準再打（放慢一點）', '手指打完回基準位', '專注在弱鍵', '先求準，再求快'];
-function labGoalThen(reuse, cb) {
-  labGoal = null;
-  if (!labOn('goals') || (labTag && labTag.drill)) { cb(); return; }
-  labGoalCb = cb; labGoalSel = -1; labStratSel = ''; labGoalRender(); $('goalModal').style.display = 'flex';
+function kpTick() {
+  if (!kpActive || kpPaused) return;
+  const ms = kpStartT ? Date.now() - kpStartT : 0;
+  $('kpTime').textContent = Math.floor(ms / 1000) + 's';
+  if (ms > 0) $('kpWpm').textContent = Math.round((kpTyped / 5) / (ms / 60000));
+  $('kpAcc').textContent = (kpTyped + kpWeighted > 0 ? Math.round(kpTyped / (kpTyped + kpWeighted) * 100) : 100) + '%';
 }
-function labGoalRender() {
-  const gs = labSuggestGoals();
-  $('goalBody').innerHTML = `<p class="note">開始前先想一下：這一場你想做到什麼？（只和你自己的過去比）</p>` +
-    gs.map((g, i) => `<button class="btn goal-opt ${labGoalSel === i ? 'on' : ''}" onclick="labGoalSel=${i};labGoalRender()"><b>${esc(g.label)}</b><br><span class="note">${esc(g.why)}</span></button>`).join('') +
-    `<p class="note" style="margin-top:10px">選一個策略（選填）：</p><div class="row-actions" style="margin:4px 0">${LAB_STRATS.map((s, i) => `<button class="btn sm ${labStratSel === s ? 'on' : ''}" onclick="labStratSel=LAB_STRATS[${i}];labGoalRender()">${esc(s)}</button>`).join('')}</div>`;
+function kpIdle() {
+  if (!kpActive || kpPaused) return;
+  const lim = kpStartT ? IDLE_PLAY_MS : IDLE_START_MS, idle = Date.now() - kpLastKey;
+  if (idle >= lim) { kpEnd('停留太久，本次不計入成績', true, true); return; }
+  if (idle >= lim - 10000) kpNotice(`已停留 ${Math.floor(idle / 1000)} 秒，再 ${Math.ceil((lim - idle) / 1000)} 秒沒有輸入將不記錄本次成績！`, true);
 }
-function labGoalGo(useGoal) {
-  const gs = labSuggestGoals();
-  labGoal = useGoal && labGoalSel >= 0 ? { ...gs[labGoalSel], strategy: labStratSel } : null;
-  $('goalModal').style.display = 'none';
-  const cb = labGoalCb; labGoalCb = null; if (cb) cb();
+function kpMsg(type, ex, ty, e) {
+  const nm = c => c === ' ' ? 'Space' : c;
+  if (type === 'case') { const caps = e.getModifierState && e.getModifierState('CapsLock'); return caps ? `⚠ Caps Lock 開著了！按一下關閉，再按「${ex}」。` : (/[A-Z]/.test(ex) ? `這裡要大寫「${ex}」：請按住 Shift 再按。` : `這裡是小寫「${ex}」：請確認 Shift 已放開、Caps Lock 是關的。`); }
+  if (type === 'shift') return `符號「${ex}」要搭配 Shift（或多按了 Shift）。`;
+  if (type === 'space') return ex === ' ' ? '這裡要按空白鍵（Space）。' : `這裡不用按空白，目標是「${ex}」。`;
+  if (type === 'double') return `連按了同一個鍵「${nm(ty)}」，目標是「${ex}」。`;
+  if (type === 'skip') return `你按了下一個目標「${nm(ty)}」，現在要先按「${ex}」。`;
+  if (type === 'neighbor') return `按到旁邊的「${nm(ty)}」，目標是「${ex}」。`;
+  return `按錯了：目標是「${ex}」，你按了「${nm(ty)}」。`;
 }
-function labGoalEval(g, acc, wpm) {
-  if (!g) return null;
-  if (g.type === 'acc') return { ok: acc >= g.target, value: acc + '%' };
-  if (g.type === 'wpm') return { ok: wpm >= g.target && acc >= 85, value: `${wpm} WPM／${acc}%` };
-  const n = errorLogList.filter(e => e.targetChar === g.key).length, hit = hitCount[g.key] || 0;
-  if (hit + n < 3) return { ok: null, value: '本場很少遇到這個鍵' };
-  return { ok: n <= g.target, value: n + ' 次' };
-}
-
-/* ---- 每場結束 ---- */
-function labAfterSession(acc, wpm, forced) {
-  let html = ''; if (!labSess || !labLastRec) return html;
-  const L = labL(), rec = labLastRec, S = labSess, sc = h => h.lab && h.lab.on && h.lab.on.includes('scaffold') && !h.forced && h !== rec;
-  if (labOn('scaffold') && !forced) {
-    if (S.check) {
-      const hinted = history.filter(h => sc(h) && !h.lab.check && h.lab.hint > 0).slice(-3), avg = hinted.length ? Math.round(mean(hinted, 'acc')) : null;
-      html += `<div style="color:var(--cyan)">🔎 無提示檢核：準確率 ${acc}%、${wpm} WPM${avg !== null ? `（有提示時平均 ${avg}%）` : ''}。${avg !== null && acc < avg - 5 ? ' 沒提示時明顯下降，提示等級先維持不變。' : ' 看起來你已經能獨立完成。'}</div>`;
-    } else if (S.hint > 0) {
-      const recent = history.filter(h => sc(h) && !h.lab.check && h.lab.hint === S.hint).slice(-1);
-      if (recent.length === 1 && recent[0].acc >= 95 && acc >= 95) { L.hint = S.hint - 1; html += `<div style="color:var(--green)">🪜 連續兩場準確率 ≥ 95%：提示等級 ${S.hint} → ${L.hint}${L.hint === 0 ? '（提示已全部淡出！之後每 5 場仍會做一次獨立檢核）' : ''}。</div>`; }
-      else if (acc < 88 && S.hint < 2) { L.hint = S.hint + 1; html += `<div style="color:var(--amber)">🪜 準確率 ${acc}%：提示等級 ${S.hint} → ${L.hint}，先多一點支持。</div>`; }
-    } else if (acc < 88) { L.hint = 1; html += `<div style="color:var(--amber)">🪜 沒有提示時準確率 ${acc}%：先恢復「只標下一鍵」的提示。</div>`; }
+function kpKey(e) {
+  if (e.key === 'Escape') { e.preventDefault(); kpPauseToggle(); return; }
+  if (kpPaused || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.isComposing || e.keyCode === 229 || e.key === 'Process' || e.key === 'Unidentified') { e.preventDefault(); kpNotice('偵測到中文輸入法，請切換成英文輸入法（本次輸入未計入）。', true); return; }
+  if (e.key.length > 1) return;
+  e.preventDefault();
+  if (!/^[\x20-\x7E]$/.test(e.key)) { kpNotice('目前輸入的不是英文／半形符號，請切換成英文輸入法。', true); return; }
+  kpLastKey = Date.now();
+  if (!kpStartT) { kpStartT = Date.now(); kpShownAt = Date.now(); kpNotice('計時開始！', false); }
+  const ex = kpSeq[kpIdx];
+  if (e.key === ex) {
+    if (kpIdx > 0) (kpTimes[ex] = kpTimes[ex] || []).push(Date.now() - kpShownAt);
+    kpHit[ex] = (kpHit[ex] || 0) + 1; kpTyped++; kpLastErr = null; playBeep(); kpNotice('', false);
+    kpKb.mark(e.code, 'ok'); kpIdx++;
+    if (kpIdx >= kpSeq.length) { kpEnd('練習完成！'); return; }
+    kpShownAt = Date.now(); kpRender(); return;
   }
-  if (S.goal) {
-    const r = labGoalEval(S.goal, acc, wpm); rec.lab.goalResult = r;
-    if (r && r.ok !== null) {
-      L.goalLog = (L.goalLog || []).concat(r.ok).slice(-10);
-      const last2 = L.goalLog.slice(-2);
-      if (last2.length === 2 && last2.every(x => x === true)) L.adj = Math.min(4, (L.adj || 0) + 1);
-      if (last2.length === 2 && last2.every(x => x === false)) L.adj = Math.max(-4, (L.adj || 0) - 1);
-    }
-  }
-  if (labOn('spaced')) html += labBoxUpdate();
-  html += labPlanTick(rec);
-  saveProfile(); saveHist();
-  return html;
+  const type = classifyError(ex, e.key, kpSeq.join(''), kpIdx);
+  const repeat = kpLastErr && kpLastErr.i === kpIdx && kpLastErr.k === e.key;
+  kpLastErr = { i: kpIdx, k: e.key };
+  if (!repeat) { kpErr++; kpWeighted += ERR_TYPES[type].weight; kpTypes[type] = (kpTypes[type] || 0) + 1; kpLog.push({ ex, typed: e.key, type }); shakeScreen(); }
+  kpKb.mark(e.code, 'bad', 450); kpNotice(kpMsg(type, ex, e.key, e), true);
 }
-function labRenderResult(acc, wpm, forced) {
-  const reflect = $('labReflect'), rv = $('labReviewWrap'); reflect.innerHTML = ''; rv.innerHTML = '';
-  if (!labSess || !labLastRec || forced) return;
-  const rec = labLastRec;
-  if (labOn('goals')) {
-    let h = '<div class="dialog" style="border-color:var(--green)"><b style="color:var(--amber)">🎯 反思</b><br>';
-    const r = rec.lab.goalResult;
-    if (labSess.goal) h += r ? `目標「${esc(labSess.goal.label)}」：${r.ok === null ? '這場沒機會判斷（' + esc(r.value) + '）' : r.ok ? '<b style="color:var(--green)">✔ 達成</b>' : '<b style="color:var(--red)">✘ 未達成</b>'}　本場結果：${esc(r.value)}<br>` : '';
-    h += `<span class="note">這場的難度對你來說：</span> <span id="labRate"><button class="btn sm" onclick="labRate('easy')">太簡單</button> <button class="btn sm" onclick="labRate('ok')">剛剛好</button> <button class="btn sm" onclick="labRate('hard')">太難</button></span>`;
-    if (r && r.ok === false) h += `<br><span class="note">沒達成的主要原因是？</span> <span id="labAttr"><button class="btn sm" onclick="labAttr('strategy')">方法／策略</button> <button class="btn sm" onclick="labAttr('focus')">專注度</button> <button class="btn sm" onclick="labAttr('difficulty')">目標太難</button> <button class="btn sm" onclick="labAttr('luck')">運氣</button></span>`;
-    h += '<div id="labReflectMsg" class="note" style="margin-top:6px"></div></div>';
-    reflect.innerHTML = h;
-  }
-  if (labOn('review') && errorLogList.length) {
-    const lines = labReviewLines();
-    if (lines.length) rv.innerHTML = `<div class="row-actions" style="margin:8px 0"><button class="btn" onclick="labReviewStart()">🔁 複盤小練習（把剛剛打錯的立刻打對）</button></div>`;
-  }
+function kpPauseToggle() {
+  if (!kpActive || $('kpResultModal').style.display === 'flex') return;
+  if (!kpPaused) { kpPaused = true; kpPauseAt = Date.now(); $('kpPauseModal').style.display = 'flex'; }
+  else kpResume();
 }
-function labRate(v) {
-  const rec = labLastRec; if (!rec) return; rec.lab.rating = v; const L = labL();
-  if (v === 'easy') L.adj = Math.min(4, (L.adj || 0) + 1); if (v === 'hard') L.adj = Math.max(-4, (L.adj || 0) - 1);
-  $('labRate').innerHTML = `<b style="color:var(--cyan)">${{ easy: '太簡單 → 下次目標會高一點', ok: '剛剛好 → 目標維持', hard: '太難 → 下次目標會低一點' }[v]}</b>`;
-  saveProfile(); saveHist();
+function kpResume() {
+  if (!kpPaused) return;
+  const gap = Date.now() - kpPauseAt; if (kpStartT) kpStartT += gap; kpShownAt += gap;
+  kpLastKey = Date.now(); kpPaused = false; $('kpPauseModal').style.display = 'none';
 }
-function labAttr(v) {
-  const rec = labLastRec; if (!rec) return; rec.lab.attr = v;
-  const top = Object.entries(errTypeCounts).sort((a, b) => b[1] - a[1])[0], T = top && ERR_TYPES[top[0]];
-  const msg = {
-    strategy: `好，從方法下手最有用。${T ? `這場最多的是「${T.label}」：${T.tip}` : '下次試著把一個策略（例如先看準再打）貫徹整場。'}`,
-    focus: '專注可以用做法來支撐：把目標縮小，只在每一個字按下前看準它；覺得分心時，暫停一下再繼續也沒關係。',
-    difficulty: '目標有可能設太高了，已記錄，下次會調低一些。' ,
-    luck: `運氣也許有一點影響，但這場${T ? `有 ${top[1]} 次「${T.label}」，那是可以調整的：${T.tip}` : '你還是有可以調整的地方：試著放慢一點、看準再打。'}`
-  }[v];
-  if (v === 'difficulty') labL().adj = Math.max(-4, (labL().adj || 0) - 1);
-  $('labAttr').innerHTML = `<b style="color:var(--cyan)">${{ strategy: '方法／策略', focus: '專注度', difficulty: '目標太難', luck: '運氣' }[v]}</b>`;
-  $('labReflectMsg').textContent = msg; saveProfile(); saveHist();
+function kpForceEnd() { if (kpActive) kpEnd('已結束練習', true); }
+function kpEnd(title, forced = false, noRecord = false) {
+  const levelBefore = getLevel();
+  kpActive = false; kpPaused = false; clearInterval(kpTimer); clearInterval(kpIdleTimer); $('kpPauseModal').style.display = 'none';
+  const ms = kpStartT ? Date.now() - kpStartT : 0, secs = Math.round(ms / 1000);
+  const wpm = ms > 0 ? Math.round((kpTyped / 5) / (ms / 60000)) : 0;
+  const acc = kpTyped + kpWeighted > 0 ? Math.round(kpTyped / (kpTyped + kpWeighted) * 100) : 100;
+  let extra = '', record = '';
+  if (noRecord) record = '⏱ 停留過久，本次不記錄';
+  else if (kpTyped >= 5) {
+    history.push({ t: Date.now(), mode: 'keys', wpm, acc, chars: kpTyped, errors: kpErr, secs, src: '看鍵盤練習・' + KP_RANGES[kpRange].label, forced, types: { ...kpTypes } }); saveHist();
+    kpLog.filter(x => ERR_TYPES[x.type].weak).forEach(x => { playerData.keyErrors[x.ex] = (playerData.keyErrors[x.ex] || 0) + 1; });
+    Object.keys(kpHit).forEach(k => { if (playerData.keyErrors[k]) { const v = playerData.keyErrors[k] - Math.floor(kpHit[k] / 10); if (v > 0) playerData.keyErrors[k] = v; else delete playerData.keyErrors[k]; } });
+    playerData.kpStats = playerData.kpStats || {};
+    Object.entries(kpTimes).forEach(([k, arr]) => { const st = playerData.kpStats[k] || { n: 0, avg: 0 }, sum = arr.reduce((a, b) => a + b, 0), n = st.n + arr.length; st.avg = (st.avg * st.n + sum) / n; st.n = Math.min(n, 60); playerData.kpStats[k] = st; });
+    const levelAfter = getLevel();
+    if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！（和文章打字共用等級）</div>`;
+    if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始。</div>`; }
+    saveProfile(); refreshProfileUI(); logAct('finish', `看鍵盤練習｜${KP_RANGES[kpRange].label}｜${acc}%`);
+  } else if (!forced) record = '打對的鍵太少，未計入紀錄';
+  const cell = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  $('kpResultTitle').textContent = title;
+  $('kpResultGrid').innerHTML = cell('速度（字/分換算 WPM）', wpm) + cell('正確率', acc + '%') + cell('按對', kpTyped) + cell('誤按', kpErr) + cell('用時', secs + ' 秒') + cell('', record);
+  $('kpResultExtra').innerHTML = extra;
+  // 反應最慢的鍵、最常按錯的鍵、失誤類型
+  const slow = Object.entries(kpTimes).map(([k, a]) => [k, a.reduce((x, y) => x + y, 0) / a.length, a.length]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const missed = {}; kpLog.forEach(x => { missed[x.ex] = (missed[x.ex] || 0) + 1; });
+  const miss = Object.entries(missed).sort((a, b) => b[1] - a[1]).slice(0, 5), nm = c => esc(c === ' ' ? 'Space' : c);
+  const tsum = Object.entries(kpTypes).sort((a, b) => b[1] - a[1]);
+  let h = '';
+  if (slow.length) h += `<h3 style="margin:8px 0 4px">反應最慢的鍵（找到鍵並按下的平均時間）</h3>` + slow.map(([k, ms2, n]) => `<div class="err-tag"><span><b style="color:var(--amber)">${nm(k)}</b>　${Math.round(ms2)} 毫秒（${n} 次）</span><span style="color:var(--cyan)">${fingerOfChar(k)}</span></div>`).join('');
+  if (miss.length) h += `<h3 style="margin:8px 0 4px">最常按錯的鍵</h3>` + miss.map(([k, n]) => `<div class="err-tag"><span><b style="color:var(--red)">${nm(k)}</b>　${n} 次</span><span style="color:var(--cyan)">${fingerOfChar(k)}</span></div>`).join('');
+  if (tsum.length) h += `<h3 style="margin:8px 0 4px">失誤類型</h3>` + tsum.map(([k, n]) => `<div class="err-tag"><span><b style="color:var(--amber)">${kpTypeLabel(k)}</b> ×${n}</span><span class="note">${kpTypeTip(k)}</span></div>`).join('') + `<p class="note" style="margin-top:6px">正確率依失誤類型計算（手滑、連按、漏打、符號 Shift 算半個失誤）。</p>`;
+  $('kpResultDetail').innerHTML = h;
+  $('kpResultModal').style.display = 'flex';
 }
-
-/* ---- 失誤複盤 ---- */
-function labReviewLines() {
-  const words = [...new Set(errorLogList.filter(e => ['spelling', 'neighbor', 'skip', 'double'].includes(e.type) && e.word && /^[A-Za-z']+$/.test(e.word)).map(e => e.word.toLowerCase()))].slice(0, 6);
-  const lines = words.map(w => `${w} ${w} ${w}`);
-  const chars = [...new Set(errorLogList.filter(e => ERR_TYPES[e.type] && ERR_TYPES[e.type].weak).map(e => e.targetChar))].slice(0, 3);
-  if (chars.length) buildWeakDrill(chars, chars.length).forEach(l => lines.push(l));
-  return lines.length ? shuffle(lines) : [];
+function kpAgain() { $('kpResultModal').style.display = 'none'; kpBegin(); }
+function kpLeave() {
+  if (kpActive && !confirm('確定要離開並結束這次練習嗎？（本次不計入紀錄）')) return;
+  kpActive = false; kpPaused = false; clearInterval(kpTimer); clearInterval(kpIdleTimer);
+  $('kpScreen').style.display = 'none'; $('kpResultModal').style.display = 'none'; $('kpPauseModal').style.display = 'none';
+  switchTab('keys');
 }
-function labReviewStart() { const lines = labReviewLines(); if (!lines.length) return; requireEnglishIME(() => labStartLines(lines, '失誤複盤', { drill: true }), () => {}); }
-
-/* ---- 間隔複習 ---- */
-const BOX_DAYS = [1, 3, 7, 14];
-function labRegisterWeak() { const L = labL(), now = Date.now(); Object.entries(playerData.keyErrors || {}).forEach(([k, v]) => { if (k !== ' ' && v >= 2 && !L.box[k]) L.box[k] = { box: 1, due: now }; }); }
-function labDueKeys() { labRegisterWeak(); const now = Date.now(); return Object.entries(labL().box).filter(([k, b]) => b.due <= now).sort((a, b) => a[1].box - b[1].box).map(e => e[0]); }
-function labBoxUpdate() {
-  const L = labL(), now = Date.now(), errCnt = {}; let html = '';
-  errorLogList.forEach(e => { errCnt[e.targetChar] = (errCnt[e.targetChar] || 0) + 1; });
-  labRegisterWeak();
-  Object.keys(L.box).forEach(k => {
-    const hit = hitCount[k] || 0, err = errCnt[k] || 0, n = hit + err; if (n < 5) return;
-    const b = L.box[k], acc = hit / n;
-    if (acc >= 0.9) {
-      if (now >= b.due) { b.box++; if (b.box > BOX_DAYS.length) { delete L.box[k]; L.grad = (L.grad || 0) + 1; html += `<div style="color:var(--green)">🎓 弱鍵「${esc(k === ' ' ? 'Space' : k)}」已畢業！</div>`; return; } b.due = now + BOX_DAYS[b.box - 1] * 864e5; html += `<div style="color:var(--cyan)">📅 「${esc(k)}」答對了，下次複習拉長到 ${BOX_DAYS[b.box - 1]} 天後。</div>`; }
-    } else { b.box = 1; b.due = now + 864e5; html += `<div style="color:var(--amber)">📅 「${esc(k)}」這場正確率 ${Math.round(acc * 100)}%，明天再複習一次。</div>`; }
-  });
-  return html;
-}
-function labTodayLines(keys) {
-  const lines = []; keys.slice(0, 4).forEach(k => buildWeakDrill([k], 2).forEach(l => lines.push(l)));
-  const vocab = []; library.items.filter(i => i.type === 'builtin' && i.bid).forEach(i => { const m = masterLibrary.find(x => x.id === i.bid); if (m && m.vocab) m.vocab.forEach(v => vocab.push(v[0])); });
-  if (vocab.length >= 4) for (let i = 0; i < 2; i++) lines.push(shuffle([...vocab]).slice(0, 6).join(' '));
-  return shuffle(lines);
-}
-function labTodayStart() {
-  const keys = labDueKeys(); if (!keys.length) { alert('今天沒有到期的複習，明天再來！'); return; }
-  requireEnglishIME(() => labStartLines(labTodayLines(keys), '今日練習（間隔複習）', { today: true }), () => {});
-}
-function labRenderHome() {
-  if (!labOn('spaced')) return;
-  const L = labL(), due = labDueKeys(), now = Date.now(), nm = k => k === ' ' ? 'Space' : k;
-  const chips = Object.entries(L.box).map(([k, b]) => `<span class="tag" style="background:${b.due <= now ? 'var(--amber)' : 'var(--hi)'};color:${b.due <= now ? '#000' : '#fff'};margin:2px">${esc(nm(k))}・第 ${b.box} 箱${b.due <= now ? '・到期' : ''}</span>`).join('') || '<span class="note">目前沒有需要複習的弱鍵。多打幾場，系統會自動把常錯的鍵放進來。</span>';
-  const html = `<div class="win" style="margin-top:16px"><div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">TODAY.PLN — 今日練習（實驗：間隔複習）</span></div><div class="win-body">
-    <div style="margin-bottom:8px">${chips}</div>
-    <p class="note">已畢業的弱鍵：${L.grad || 0} 個。今天到期：${due.length ? due.map(k => esc(nm(k))).join('、') : '沒有'}。</p>
-    <div class="row-actions"><button class="btn primary" onclick="labTodayStart()" ${due.length ? '' : 'disabled'}>▶ 開始今日練習（交錯出題）</button></div></div></div>`;
-  const first = $('pageHome').firstElementChild; if (first) first.insertAdjacentHTML('afterend', html);
-}
-function renderHome() { renderHomeBase(); labRenderHome(); }
-
-/* ---- 以自訂行數開始一場 ---- */
-function labStartLines(lines, source, tag) {
-  if (isPlaying) return;
-  songStop(); songMeta = null; songSrc = null; songKind = null; songTimes = null; sessionBid = null;
-  forcedMode = 'weak'; labTag = tag; labGoal = null; activeSentences = lines.map(text => ({ text, source })); gameSource = source;
-  $('resultModal').style.display = 'none';
-  beginGame(true);
-}
-
-/* ---- ABA 式試驗：先基線 5 場（關閉），再開啟 5 場 ---- */
-function labPlanStart(id) { const L = labL(); L.flags[id] = false; L.plan = { id, phase: 'A', done: 0 }; saveProfile(); renderLab(); }
-function labPlanStop() { labL().plan = null; saveProfile(); renderLab(); }
-function labPlanTick(rec) {
-  const L = labL(), p = L.plan; if (!p || rec.lab.drill || rec.forced) return '';
-  rec.lab.plan = { id: p.id, phase: p.phase }; p.done++;
-  if (p.phase === 'A' && p.done >= 5) { p.phase = 'B'; p.done = 0; L.flags[p.id] = true; return `<div style="color:var(--cyan)">🧪 基線 5 場完成！接下來 5 場會自動開啟「${esc(LAB_EXPS[p.id].title)}」。</div>`; }
-  if (p.phase === 'B' && p.done >= 5) { p.phase = 'done'; return `<div style="color:var(--green)">🧪 試驗完成！到「實驗室」看前後比較，再決定要不要納入。</div>`; }
-  return `<div class="note">🧪 試驗進度：${p.phase === 'A' ? '基線（關閉）' : '開啟'} ${p.done} / 5</div>`;
-}
-
-/* ---- 報告 ---- */
-function labGroups(id) {
-  const rec = history.filter(h => !h.forced && h.chars >= 20 && !(h.lab && h.lab.drill)).slice(-60);
-  const isOn = h => h.lab && h.lab.on && h.lab.on.includes(id);
-  return { on: rec.filter(h => isOn(h) && !(h.lab && h.lab.check)), off: rec.filter(h => !isOn(h)), chk: rec.filter(h => h.lab && h.lab.check) };
-}
-function labVerdict(a, b, minA, minB) {
-  if (a.length < minA || b.length < minB) return { tag: '樣本不足', color: 'var(--dim)', txt: `需要「開啟」至少 ${minA} 場、「對照」至少 ${minB} 場才有參考價值（目前 ${a.length} / ${b.length}）。` };
-  const dAcc = mean(a, 'acc') - mean(b, 'acc'), dW = mean(a, 'wpm') - mean(b, 'wpm');
-  if (dAcc >= 2 && dW >= -2) return { tag: '傾向有效', color: 'var(--green)', txt: `準確率 +${dAcc.toFixed(1)} 點，速度 ${dW >= 0 ? '+' : ''}${dW.toFixed(1)} WPM。可以考慮納入，並再多觀察幾場。` };
-  if (dAcc <= -2 || dW <= -4) return { tag: '可能有負面影響', color: 'var(--red)', txt: `準確率 ${dAcc.toFixed(1)} 點，速度 ${dW.toFixed(1)} WPM。建議先不納入，或調整設計後再試。` };
-  return { tag: '無明顯差異', color: 'var(--amber)', txt: `準確率 ${dAcc >= 0 ? '+' : ''}${dAcc.toFixed(1)} 點，速度 ${dW >= 0 ? '+' : ''}${dW.toFixed(1)} WPM。可保留為「選用功能」，不必強制。` };
-}
-function labReport(id) {
-  const g = labGroups(id), L = labL(); let h = '';
-  const row = (name, a) => `<div class="err-tag"><span>${name}</span><span>${a.length} 場｜準確率 ${a.length ? Math.round(mean(a, 'acc')) : '–'}%｜${a.length ? Math.round(mean(a, 'wpm')) : '–'} WPM</span></div>`;
-  h += row('開啟時', g.on) + row('對照（沒開）', g.off);
-  let v;
-  if (id === 'scaffold') { h += row('無提示檢核場', g.chk); v = labVerdict(g.chk, g.off, 3, 8); }
-  else if (id === 'goals') {
-    const gl = history.filter(x => x.lab && x.lab.goalResult && x.lab.goalResult.ok !== null), ok = gl.filter(x => x.lab.goalResult.ok).length;
-    h += `<div class="err-tag"><span>目標達成率</span><span>${gl.length ? Math.round(ok / gl.length * 100) + '%（' + ok + ' / ' + gl.length + '）' : '–'}</span></div>`;
-    const rs = { easy: 0, ok: 0, hard: 0 }; history.forEach(x => x.lab && x.lab.rating && rs[x.lab.rating]++);
-    h += `<div class="err-tag"><span>自評難度</span><span>太簡單 ${rs.easy}｜剛好 ${rs.ok}｜太難 ${rs.hard}</span></div>`; v = labVerdict(g.on, g.off, 8, 8);
-  } else if (id === 'review') {
-    const dr = history.filter(x => x.lab && x.lab.drill); h += row('複盤小練習', dr); v = labVerdict(g.on, g.off, 8, 8);
-  } else {
-    const td = history.filter(x => x.lab && x.lab.today); h += row('今日練習', td);
-    h += `<div class="err-tag"><span>已畢業的弱鍵</span><span>${L.grad || 0} 個（目前在箱中 ${Object.keys(L.box).length} 個）</span></div>`; v = labVerdict(g.on, g.off, 8, 8);
-  }
-  h += `<div class="dialog" style="border-color:${v.color};margin-top:8px"><b style="color:${v.color}">初步結論：${v.tag}</b><br>${v.txt}</div>`;
-  return h;
-}
-function renderLab() {
-  const L = labL();
-  let h = `<div class="dialog"><b style="color:var(--amber)">這裡是什麼？</b><br>把《學習心理學》教材裡的原理，做成可以「先試再決定」的小實驗。每個實驗<b>預設關閉</b>，原本的遊戲不受影響；開啟後，系統會把「開啟／沒開」記在每一場成績裡，幫你比較前後差異。</div>
-  <details class="ref" style="margin:8px 0"><summary>設計原則（來自教材的提醒）</summary><div class="note" style="margin-top:6px;line-height:1.7">
-    <b style="color:var(--green)">採用</b>：具體、有資訊的回饋；只和自己比（精熟目標）；近期、略有挑戰的子目標；提示要逐步淡出並做獨立檢核；提取、分散、交錯練習；規劃→表現→反思的循環。<br>
-    <b style="color:var(--red)">避免</b>：抽獎式、不可預測的獎勵；連續打卡的壓力；公開排名；只用單一行為推論動機（所以用「自評」補足）；永遠不消失的提示。<br>
-    <b style="color:var(--amber)">解讀要小心</b>：這是你自己的前後比較，場次少、狀態會變，不能證明因果；教材也提醒不要把相關或小樣本當成因果。</div></details>`;
-  Object.entries(LAB_EXPS).forEach(([id, e]) => {
-    const on = !!L.flags[id], p = L.plan && L.plan.id === id ? L.plan : null;
-    h += `<div class="win" style="margin-top:14px"><div class="win-title"><span class="grow">${e.icon} ${esc(e.title)}</span></div><div class="win-body">
-      <label style="display:block;margin-bottom:6px"><input type="checkbox" ${on ? 'checked' : ''} onchange="labSetFlag('${id}',this.checked)"> <b>${on ? '已開啟' : '關閉中'}</b></label>
-      <p class="note"><b style="color:var(--amber)">依據</b>　${esc(e.basis)}</p>
-      <p style="margin:6px 0">${esc(e.idea)}</p>
-      <p class="note"><b style="color:var(--amber)">假設</b>　${esc(e.hypo)}<br><b style="color:var(--amber)">看什麼指標</b>　${esc(e.metric)}</p>
-      <div class="row-actions" style="margin:8px 0">${p ? `<span class="note">🧪 試驗中：${p.phase === 'A' ? '基線（關閉）' : p.phase === 'B' ? '開啟' : '已完成'} ${p.phase === 'done' ? '' : p.done + ' / 5'}</span><button class="btn sm" onclick="labPlanStop()">結束試驗</button>` : `<button class="btn sm" onclick="labPlanStart('${id}')">🧪 開始試驗（先 5 場關閉當基線 → 再 5 場開啟）</button>`}</div>
-      <div class="inset" style="padding:8px">${labReport(id)}</div></div></div>`;
-  });
-  $('labRoot').innerHTML = h;
+function kpRenderSetup() {
+  const st = Object.entries(playerData.kpStats || {}).filter(([k, v]) => v.n >= 3).sort((a, b) => b[1].avg - a[1].avg).slice(0, 8);
+  const recent = history.filter(h => h.mode === 'keys').slice(-5).reverse();
+  $('kpStatsBox').innerHTML = (st.length ? `<h3 style="margin-bottom:6px">反應最慢的鍵（近期平均）</h3><div class="weak">${st.map(([k, v]) => `<div class="inset k"><b style="color:var(--amber)">${esc(k === ' ' ? 'Space' : k)}</b><div class="note">${Math.round(v.avg)} 毫秒・${fingerOfChar(k)}</div></div>`).join('')}</div>` : '<div class="empty">完成幾次練習後，這裡會顯示你反應最慢的鍵，方便針對性練習。</div>') +
+    (recent.length ? `<h3 style="margin:14px 0 6px">最近 5 次</h3><table class="tbl"><tr><th>日期</th><th>範圍</th><th>速度</th><th>正確率</th></tr>${recent.map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc((h.src || '').replace('看鍵盤練習・', ''))}</td><td>${h.wpm}</td><td>${h.acc}%</td></tr>`).join('')}</table>` : '');
 }
 
 function initApp() { applySettings(); document.body.classList.toggle('no-acct', !ACCOUNTS_ENABLED); startAuth(); if (DEV_ENABLED && /#dev$/i.test(location.hash)) devToggle(); }
