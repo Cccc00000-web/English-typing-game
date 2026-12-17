@@ -44,7 +44,7 @@ button{cursor:pointer}
 .btn.primary{background:linear-gradient(180deg,#8a2fd0,#4a1a9a);color:#fff;font-weight:bold}
 .btn.danger{color:var(--red)}
 .btn.sm{padding:1px 10px;font-size:18px}
-select,input[type=text],input[type=search],textarea{background:#0b0820;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:3px 8px;outline:none;color:var(--cyan)}
+select,input[type=text],input[type=search],input[type=number],textarea{background:#0b0820;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:3px 8px;outline:none;color:var(--cyan)}
 textarea{width:100%;resize:vertical;line-height:1.3}
 select:focus,input:focus,textarea:focus{outline:1px dotted var(--amber);outline-offset:1px}
 .note{color:var(--dim);font-size:18px}
@@ -161,6 +161,23 @@ h3{font-size:10px;color:var(--amber)}
 #pauseModal .win{width:auto;max-width:none}
 .pause-win{flex:0 0 300px}
 .finder-win{flex:0 1 460px;min-width:280px}
+
+.dev-badge{position:fixed;top:8px;right:10px;z-index:2900;font-family:var(--px2);font-size:10px;background:var(--red);color:#000;padding:4px 8px;border:2px solid #fff;cursor:pointer;box-shadow:3px 3px 0 #000}
+.dev-panel{position:fixed;right:10px;bottom:10px;z-index:2800;width:340px;max-width:calc(100vw - 20px);max-height:90vh;overflow:auto}
+
+body.no-scan::after{display:none}
+body.no-deco #deco{display:none}
+body.fs-s{font-size:18px}body.fs-l{font-size:24px}
+.no-acct .acct-only{display:none!important}
+input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
+.set-sec{margin-top:18px}.set-sec label.chk{display:block;margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lyric-line{white-space:pre-wrap}
+.kbd-plain .k{--c:#9a94c8 !important}
+.kbd-plain .legend{display:none}
+#labKbd .legend{font-size:15px}
+.goal-opt{text-align:left;padding:8px 12px;line-height:1.35}
+.goal-opt.on,.btn.sm.on{background:#0b0820;border-color:var(--cyan) var(--hi) var(--hi) var(--cyan);color:var(--cyan)}
 </style>
 </head>
 <body onload="initApp()">
@@ -184,17 +201,19 @@ h3{font-size:10px;color:var(--amber)}
 
 <div class="app-shell" id="appShell">
  <aside class="win sidebar" id="sidePanel">
-  <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">TYPE95.EXE</span><span class="wb"></span></div>
+  <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow" id="sidebarLogo">TYPE95.EXE</span><span class="wb"></span></div>
   <div class="win-body">
    <button class="avatar-btn" id="tabProfile" onclick="switchTab('profile')" aria-label="開啟個人頁面">
     <span class="avatar-square" id="sidebarAvatar">👤</span>
-    <b id="sidebarPlayerName">玩家</b><small id="sidebarTitle">BEGINNER TYPIST</small><small id="sidebarId" style="color:var(--cyan)"></small>
+    <b id="sidebarPlayerName">玩家</b><small id="sidebarTitle">BEGINNER TYPIST</small><small id="sidebarId" class="acct-only" style="color:var(--cyan)"></small>
    </button>
    <nav class="side-nav" aria-label="主選單">
     <button class="nav-btn active" id="tabHome" onclick="switchTab('home')"><svg class="ico"><use href="#i-home"/></svg>首頁</button>
     <button class="nav-btn" id="tabGame" onclick="switchTab('game')"><svg class="ico"><use href="#i-kbd"/></svg>英打挑戰</button>
     <button class="nav-btn" id="tabLibrary" onclick="switchTab('library')"><svg class="ico"><use href="#i-dir"/></svg>倉庫</button>
     <button class="nav-btn" id="tabTutorial" onclick="switchTab('tutorial')"><svg class="ico"><use href="#i-eye"/></svg>指法教學</button>
+    <button class="nav-btn" id="tabLab" onclick="switchTab('lab')"><svg class="ico"><use href="#i-pyr"/></svg>實驗室</button>
+    <button class="nav-btn" id="tabSettings" onclick="switchTab('settings')"><svg class="ico"><use href="#i-cube"/></svg>設定</button>
    </nav>
    <div class="side-foot"><svg class="ico"><use href="#i-sq"/></svg><span id="clock">--:--</span></div>
   </div>
@@ -214,20 +233,27 @@ h3{font-size:10px;color:var(--amber)}
       <select id="modeSelect" onchange="toggleModeSettings()">
        <option value="timeAttack">限時挑戰（時間內打多少）</option>
        <option value="endless">耐力通關（不限時，記錄花費時間）</option>
+       <option value="weak">弱鍵專練（針對你常打錯的鍵）</option>
        <option value="custom">倉庫文本（不限時）</option>
       </select></div>
      <div class="form-row" id="timeLimitGroup"><label for="timeSelect">限時秒數</label>
       <select id="timeSelect"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></div>
+     <div class="form-row" id="articlePickGroup"><label for="articleSelect">內建文章</label><select id="articleSelect"></select></div>
+     <p class="note" id="articleNote">每次挑戰會打一整篇英文文章。完成 40% 以上算練習一次，同一篇練習 3 次就永久收進倉庫，之後可閱讀全文、中文摘要與重點詞彙。</p>
+     <p class="note" id="weakNote" style="display:none"></p>
      <div class="form-row" id="textPickGroup" style="display:none"><label for="libSelect">練習文本</label>
       <select id="libSelect" onchange="songInfo()"></select><span class="note" id="libSelectHint"></span></div>
      <div id="songOpts" class="inset" style="display:none;padding:12px;margin:10px 0">
       <h3 style="margin-bottom:6px">🎵 歌曲同步設定</h3>
-      <div id="songSync">
-       <div class="form-row"><label for="songStart">從第幾行開始</label><input type="number" id="songStart" min="1" value="1" style="width:90px" onchange="songInfo()"></div>
+      <div id="songPreviewBlk" style="display:none">
+       <div class="form-row"><label for="songFrom">從第幾行開始</label><input type="number" id="songFrom" min="1" value="1" style="width:90px" onchange="songInfo()"></div>
        <div class="form-row"><label for="songLines">挑戰行數</label><select id="songLines" onchange="songInfo()"><option value="3">3 句</option><option value="4" selected>4 句</option><option value="6">6 句</option><option value="8">8 句</option></select></div>
-       <div class="form-row"><label for="songRate">歌曲速度</label><select id="songRate" onchange="songInfo()"><option value="0.6">0.6×（慢，建議新手）</option><option value="0.8" selected>0.8×</option><option value="1">1.0×（原速）</option></select></div>
-       <p class="note">音樂會一句一句播放：你打得比音樂快或一樣快，音樂持續播放；比音樂慢，音樂會停在該句結尾，等你打完再繼續。因為沒有歌詞時間軸，每句的長度依字數分配 30 秒試聽。</p>
       </div>
+      <div id="songFullBlk" style="display:none">
+       <div class="form-row" id="songIntroRow"><label for="songIntro">前奏秒數</label><input type="number" id="songIntro" min="0" max="120" value="0" style="width:90px" onchange="songInfo()"></div>
+      </div>
+      <div class="form-row" id="songRateRow"><label for="songRate">歌曲速度</label><select id="songRate" onchange="songInfo()"><option value="0.6">0.6×（慢，建議新手）</option><option value="0.8" selected>0.8×</option><option value="1">1.0×（原速）</option></select></div>
+      <p class="note">音樂會依歌詞一句一句往下播：你打得比音樂快或一樣快，音樂持續播放；比音樂慢，音樂會停在該句結尾，等你打完再繼續。</p>
       <p class="note" id="songInfoTxt"></p>
      </div>
      <p class="note">進入前會先確認英文輸入法；按下第一個按鍵後才開始計時。挑戰中可隨時暫停並開啟指法教學複習。</p>
@@ -260,7 +286,7 @@ h3{font-size:10px;color:var(--amber)}
    <div class="win">
     <div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">PLAYER.INI — 個人頁面</span><span class="wb"></span><span class="wb"></span></div>
     <div class="win-body">
-     <div class="form-row"><label>帳戶名</label><b id="profileAcctId" style="color:var(--cyan)"></b><span class="note">🔒 建立後無法更改，是你的專屬 ID</span><button class="btn sm" onclick="logout()">登出／切換帳戶</button></div>
+     <div class="form-row acct-only"><label>帳戶名</label><b id="profileAcctId" style="color:var(--cyan)"></b><span class="note">🔒 建立後無法更改，是你的專屬 ID</span><button class="btn sm" onclick="logout()">登出／切換帳戶</button></div>
      <div class="form-row"><label for="inputPlayerName">暱稱</label><input type="text" id="inputPlayerName" maxlength="16" onchange="saveProfileInputs()"></div>
      <div class="form-row"><label for="selectTitle">稱號</label>
       <select id="selectTitle" onchange="saveProfileInputs()">
@@ -272,6 +298,39 @@ h3{font-size:10px;color:var(--amber)}
      <div class="items-grid" id="cosmeticsGrid"></div>
      <h3 style="margin:18px 0 8px">活動紀錄（最近 30 筆）</h3>
      <div class="inset" style="padding:8px;max-height:260px;overflow:auto" id="actLog"></div>
+    </div>
+   </div>
+  </section>
+  <!-- 學習心理學實驗室 -->
+  <section class="page" id="pageLab">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">LAB.EXE — 學習心理學實驗室（先試驗，再決定是否納入）</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body" id="labRoot"></div>
+   </div>
+  </section>
+
+  <!-- 設定 -->
+  <section class="page" id="pageSettings">
+   <div class="win">
+    <div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">SETTINGS.CFG — 設定</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-body">
+     <div class="set-sec" style="margin-top:0"><h3>聲音</h3>
+      <label class="chk"><input type="checkbox" id="setSound" onchange="setSetting('sound',this.checked)"> 打字音效</label>
+      <div class="form-row"><label for="setVolume">音量</label><input type="range" id="setVolume" min="0" max="100" step="5" oninput="setSetting('volume',+this.value)"><b id="setVolumeVal" style="color:var(--cyan)"></b><button class="btn sm" onclick="playBeep()">試聽</button></div></div>
+     <div class="set-sec"><h3>顯示</h3>
+      <label class="chk"><input type="checkbox" id="setScan" onchange="setSetting('scanlines',this.checked)"> CRT 掃描線效果（關閉可讓畫面更清爽）</label>
+      <label class="chk"><input type="checkbox" id="setDeco" onchange="setSetting('deco',this.checked)"> 背景裝飾圖案（金字塔、眼睛…）</label>
+      <label class="chk"><input type="checkbox" id="setShake" onchange="setSetting('shake',this.checked)"> 打錯時畫面震動</label>
+      <div class="form-row"><label for="setFont">字體大小</label><select id="setFont" onchange="setSetting('font',this.value)"><option value="s">小</option><option value="m">中（預設）</option><option value="l">大</option></select></div>
+      <p class="note">系統若開啟「減少動態效果」，動畫會自動停用。</p></div>
+     <div class="set-sec"><h3>資料備份</h3>
+      <p class="note">所有進度（練習紀錄、倉庫文本、解鎖、個人資料、設定）都存在這台裝置的瀏覽器裡。清除瀏覽資料會讓它們消失，建議定期匯出備份。歌曲音檔檔案較大，<b>不包含在備份內</b>，匯入後需要重新附上。</p>
+      <div class="row-actions" style="margin:8px 0"><button class="btn primary" onclick="exportBackup()">⬇ 匯出備份檔（.json）</button><button class="btn" onclick="$('backupFile').click()">⬆ 匯入備份檔</button><input type="file" id="backupFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div>
+      <div class="note" id="backupMsg" role="status" style="min-height:24px"></div></div>
+     <div class="set-sec"><h3 style="color:var(--red)">危險區</h3>
+      <button class="btn danger" onclick="resetAllData()">重設所有資料…</button></div>
+     <div class="set-sec"><h3>關於</h3>
+      <p class="note">TYPE95 英打練習室。帳戶與密碼功能暫時停用，之後會再加入；目前所有資料只保存在這台裝置。</p></div>
     </div>
    </div>
   </section>
@@ -289,8 +348,10 @@ h3{font-size:10px;color:var(--amber)}
     <div class="inset stat-box"><div class="stat-label">正確率</div><div class="stat-value" id="accVal">100%</div></div>
     <div class="inset stat-box"><div class="stat-label" id="timeLabel">剩餘時間</div><div class="stat-value" id="timeVal">60s</div></div>
    </div>
+   <div class="note" id="labGoalChip" style="display:none;text-align:center;margin-bottom:6px"></div>
    <div class="arena"><div class="lyrics-container" id="lyricsContainer"></div></div>
    <div class="notice" id="inputMethodNotice" role="status"></div>
+   <div id="labKbdWrap" style="display:none;max-width:640px;margin:0 auto 10px"><div id="labKbd"></div></div>
    <div class="row-actions" style="justify-content:space-between">
     <button class="btn" onclick="pauseGame()">⏸ 暫停・指法教學</button>
     <span><button class="btn danger" onclick="forceEndGame()">■ 強制結束</button> <button class="btn" onclick="leaveGameToHome()">← 離開</button></span>
@@ -305,8 +366,8 @@ h3{font-size:10px;color:var(--amber)}
    <div class="win-body">
     <h2 id="resultTitle">挑戰完成！</h2>
     <div class="result-grid" id="resultGrid"></div>
-    <div class="note" id="resultSource"></div><div id="resultExtra" style="margin-top:8px"></div>
-    <div id="errorStatsBox" style="display:none;margin-top:10px"><h3>錯字分析</h3><div id="errorTagList"></div></div>
+    <div class="note" id="resultSource"></div><div id="resultExtra" style="margin-top:8px"></div><div id="labReflect"></div><div id="labReviewWrap"></div>
+    <div id="errorStatsBox" style="display:none;margin-top:10px"><h3>失誤分析</h3><div id="errorTagList"></div></div>
     <div class="row-actions"><button class="btn primary" onclick="startGame(true)">↻ 再挑戰一次</button><button class="btn" onclick="returnHomeAfterResult()">返回首頁</button></div>
    </div>
   </div>
@@ -330,6 +391,34 @@ h3{font-size:10px;color:var(--amber)}
     <details class="ref" style="margin-top:8px"><summary>手指對應圖</summary><img alt="鍵盤與手指對應圖" src="assets/keyboard.jpg" onerror="this.parentElement.style.display='none'"></details>
    </div>
   </div>
+ </div>
+</div>
+
+<!-- 實驗：目標設定 -->
+<div id="goalModal" class="modal" style="z-index:2100" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+ <div class="win" style="max-width:560px">
+  <div class="win-title"><svg class="ico"><use href="#i-pyr"/></svg><span class="grow">GOAL.SET — 這一場的目標（實驗）</span></div>
+  <div class="win-body">
+   <h2 id="goalTitle" style="margin-bottom:8px">設定這一場的目標</h2>
+   <div id="goalBody" style="display:flex;flex-direction:column;gap:8px"></div>
+   <div class="row-actions"><button class="btn primary" onclick="labGoalGo(true)">▶ 照這個目標開始</button><button class="btn" onclick="labGoalGo(false)">不設目標，直接開始</button></div>
+  </div>
+ </div>
+</div>
+
+<!-- 開發者模式 -->
+<div id="devBadge" class="dev-badge" style="display:none" onclick="devToggle()" title="開發者模式中：點擊開關面板">DEV</div>
+<div id="devPanel" class="win dev-panel" style="display:none">
+ <div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">DEV.CONSOLE — 開發者模式</span><button class="wb" onclick="devToggle()" aria-label="收起面板"></button></div>
+ <div class="win-body">
+  <p class="note">沙盒模式：改動只存在記憶體，不會寫進存檔。</p>
+  <div class="form-row"><label for="devLevel">等級</label><input type="number" id="devLevel" min="1" max="99" value="1" style="width:80px"><button class="btn sm" onclick="devSetLevel($('devLevel').value)">套用</button><b id="devLevelNow" style="color:var(--cyan)"></b></div>
+  <div class="row-actions" style="margin:4px 0 10px"><button class="btn sm" onclick="devSetLevel(1)">Lv.1</button><button class="btn sm" onclick="devSetLevel(5)">Lv.5</button><button class="btn sm" onclick="devSetLevel(10)">Lv.10</button><button class="btn sm" onclick="devSetLevel(30)">Lv.30</button></div>
+  <div class="row-actions" style="margin:0 0 8px"><button class="btn sm" onclick="devUnlockQuotes()">解鎖全部文章</button><button class="btn sm" onclick="devFakeHistory()">產生模擬紀錄</button><button class="btn sm" onclick="devFirstRun()">測試首次教學</button></div>
+  <div class="row-actions" style="margin:0 0 8px"><button class="btn sm" onclick="devAddSampleSong()">新增範例歌曲（含測試音檔）</button></div>
+  <label style="display:block;margin:6px 0"><input type="checkbox" id="devNoIdle" onchange="dev.noIdle=this.checked"> 停用「停留過久」判定</label>
+  <div class="note" id="devStatus" style="min-height:40px"></div>
+  <div class="row-actions" style="margin-top:6px"><button class="btn sm danger" onclick="devExit()">結束開發者模式（還原存檔）</button></div>
  </div>
 </div>
 
@@ -380,7 +469,11 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const lsJson = (k, d) => { try { const v = JSON.parse(lsGet(k)); return v ?? d; } catch (e) { return d; } };
-const DEF_CATS = ['未分類', '文章', '歌詞', '名句收藏'];
+// ===== 開發者模式：正式上線前把 DEV_ENABLED 改成 false，暗號就會完全失效 =====
+const DEV_ENABLED = true;
+const ACCOUNTS_ENABLED = false; // 帳戶／登入系統暫時停用（程式保留，之後再處理）
+const dev = { on: false, level: null, noIdle: false, forceFirstRun: false };
+const DEF_CATS = ['未分類', '文章', '歌詞', '文章收藏'];
 const REG_KEY = 'typing_accounts_v1';
 let reg = { accounts: {}, current: null }, acct = null;
 const KP = () => 'typing_acc_' + acct + '_';
@@ -388,7 +481,7 @@ const K = { get profile() { return KP() + 'profile'; }, get hist() { return KP()
   old: 'solo_typing_player_data', lp: 'typing_practice_player_data', lh: 'typing_history_v1', ll: 'typing_library_v1', lt: 'typing_tutorial_completed' };
 let playerData, history, library, activity;
 function freshState() {
-  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false };
+  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false, lab: { flags: {}, hint: 2, box: {}, grad: 0, adj: 0, goalLog: [], plan: null } };
   history = []; library = { items: [], categories: [...DEF_CATS] }; activity = [];
 }
 freshState();
@@ -399,6 +492,7 @@ function loadAll() {
   if (saved) playerData = { ...playerData, ...saved };
   if (!playerData.keyErrors) playerData.keyErrors = {};
   if (!playerData.bcount) playerData.bcount = {};
+  playerData.lab = { flags: {}, hint: 2, box: {}, grad: 0, adj: 0, goalLog: [], plan: null, ...(playerData.lab || {}) };
   history = lsJson(K.hist, []); activity = lsJson(K.act, []);
   const lib = lsJson(K.lib, null);
   if (lib && Array.isArray(lib.items)) library = { items: lib.items, categories: lib.categories || library.categories };
@@ -409,20 +503,53 @@ function loadAll() {
   }
   playerData.libMigrated = true;
 }
-const saveProfile = () => acct && lsSet(K.profile, JSON.stringify(playerData));
-const saveHist = () => acct && lsSet(K.hist, JSON.stringify(history.slice(-500)));
-const saveLib = () => acct && lsSet(K.lib, JSON.stringify(library));
-const isTutorialCompleted = () => !!acct && (lsGet(K.tut) === 'true' || playerData.tutorialCompleted === true);
-function markTutorialCompleted() { lsSet(K.tut, 'true'); playerData.tutorialCompleted = true; saveProfile(); logAct('tutorial', '完成指法教學'); }
-function logAct(type, detail) { if (!acct) return; activity.push({ t: Date.now(), type, detail: detail || '' }); if (activity.length > 500) activity = activity.slice(-500); lsSet(K.act, JSON.stringify(activity)); }
-function getLevel() { const c = history.reduce((a, h) => a + h.chars, 0); return Math.floor(Math.sqrt(c / 200)) + 1; }
+const saveProfile = () => acct && !dev.on && lsSet(K.profile, JSON.stringify(playerData));
+const saveHist = () => acct && !dev.on && lsSet(K.hist, JSON.stringify(history.slice(-500)));
+const saveLib = () => acct && !dev.on && lsSet(K.lib, JSON.stringify(library));
+const isTutorialCompleted = () => dev.on ? !dev.forceFirstRun : (!!acct && (lsGet(K.tut) === 'true' || playerData.tutorialCompleted === true));
+function markTutorialCompleted() { if (dev.on) { dev.forceFirstRun = false; return; } lsSet(K.tut, 'true'); playerData.tutorialCompleted = true; saveProfile(); logAct('tutorial', '完成指法教學'); }
+function logAct(type, detail) { if (!acct || dev.on) return; activity.push({ t: Date.now(), type, detail: detail || '' }); if (activity.length > 500) activity = activity.slice(-500); lsSet(K.act, JSON.stringify(activity)); }
+function getLevel() { if (dev.on && dev.level) return dev.level; const c = history.reduce((a, h) => a + h.chars, 0); return Math.floor(Math.sqrt(c / 200)) + 1; }
 
 /* ---- 帳戶（目前存在這台裝置；之後可換成伺服器 API） ---- */
 const normId = s => String(s || '').trim().toLowerCase();
 const validId = s => /^[a-z0-9_]{3,16}$/.test(s);
+/* 設定（存在這台裝置，與帳戶無關） */
+const SET_KEY = 'typing_settings_v1';
+let settings = { sound: true, volume: 60, scanlines: true, font: 'm', deco: true, shake: true, ...lsJson(SET_KEY, {}) };
+const saveSettings = () => lsSet(SET_KEY, JSON.stringify(settings));
+function applySettings() {
+  const c = document.body.classList;
+  c.toggle('no-scan', !settings.scanlines); c.toggle('no-deco', !settings.deco);
+  c.toggle('fs-s', settings.font === 's'); c.toggle('fs-l', settings.font === 'l');
+}
+function shakeScreen() {
+  if (!settings.shake) return;
+  document.body.classList.remove('shake-error'); void document.body.offsetWidth; document.body.classList.add('shake-error');
+  setTimeout(() => document.body.classList.remove('shake-error'), 300);
+}
+/* 音檔存放（IndexedDB；開發者模式只存在記憶體） */
+const AudioStore = {
+  db: null, mem: new Map(), key: id => acct + '|' + id,
+  open() { return new Promise((res, rej) => { if (this.db) return res(this.db); try { const r = indexedDB.open('typing_audio_v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('blobs'); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
+  async tx(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('blobs', mode), rq = fn(t.objectStore('blobs')); t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); }); },
+  put(id, blob) { if (dev.on) { this.mem.set(this.key(id), blob); return Promise.resolve(); } return this.tx('readwrite', s => s.put(blob, this.key(id))); },
+  get(id) { const k = this.key(id); if (this.mem.has(k)) return Promise.resolve(this.mem.get(k)); return this.tx('readonly', s => s.get(k)); },
+  del(id) { this.mem.delete(this.key(id)); return dev.on ? Promise.resolve() : this.tx('readwrite', s => s.delete(this.key(id))); }
+};
 const saveReg = () => lsSet(REG_KEY, JSON.stringify(reg));
 function startAuth() {
   reg = lsJson(REG_KEY, { accounts: {}, current: null });
+  if (!ACCOUNTS_ENABLED) { // 單人本機模式：沿用先前建立過的帳戶資料，沒有就建立「local」
+    let id = reg.current && reg.accounts[reg.current] ? reg.current : Object.keys(reg.accounts)[0];
+    if (!id) {
+      id = 'local'; acct = id;
+      [[K.lp, K.profile], [K.lh, K.hist], [K.ll, K.lib], [K.lt, K.tut]].forEach(([f, t]) => { const v = lsGet(f); if (v !== null && lsGet(t) === null) lsSet(t, v); });
+      if (lsGet(K.profile) === null && lsGet(K.old)) lsSet(K.profile, lsGet(K.old));
+      reg.accounts[id] = { id, created: Date.now() }; saveReg();
+    }
+    bootAccount(id, false); return;
+  }
   if (reg.current && reg.accounts[reg.current]) bootAccount(reg.current, false); else showAuth();
 }
 function showAuth(tab) {
@@ -460,8 +587,10 @@ function doLogin(idArg) {
 function bootAccount(id, isNew, nick) {
   acct = id; loadAll();
   if (isNew && nick) playerData.name = nick;
+  const wasDev = dev.on; dev.on = false;
   playerData.loginCount = (playerData.loginCount || 0) + 1; saveProfile();
   logAct(isNew ? 'register' : 'login', isNew ? '建立帳戶' : '登入');
+  dev.on = wasDev;
   reg.current = id; saveReg();
   $('authScreen').style.display = 'none';
   refreshProfileUI(); tutPage = null; switchTab(isTutorialCompleted() ? 'home' : 'tutorial');
@@ -471,7 +600,7 @@ function logout() {
   if (!confirm('確定要登出並切換帳戶嗎？')) return;
   logAct('logout', ''); reg.current = null; saveReg(); location.reload();
 }
-const ACT_LABEL = { register:'建立帳戶', login:'登入', logout:'登出', nick:'修改暱稱', start:'開始挑戰', finish:'完成挑戰', unlock:'解鎖', tutorial:'教學', lib:'倉庫', equip:'裝備外觀' };
+const ACT_LABEL = { register:'建立帳戶', login:'開啟遊戲', logout:'登出', nick:'修改暱稱', start:'開始挑戰', finish:'完成挑戰', unlock:'解鎖', tutorial:'教學', lib:'倉庫', equip:'裝備外觀' };
 function renderActivity() {
   const el = $('actLog'); if (!el) return;
   el.innerHTML = activity.length ? activity.slice(-30).reverse().map(a => `<div class="err-tag"><span>${esc(ACT_LABEL[a.type] || a.type)}${a.detail ? '：' + esc(a.detail) : ''}</span><span class="note">${new Date(a.t).toLocaleString('zh-TW', { hour12: false })}</span></div>`).join('') : '<div class="empty">還沒有紀錄。</div>';
@@ -495,7 +624,7 @@ function refreshProfileUI() {
   $('sidebarAvatar').style.setProperty('--avatar', playerData.avatarBorder);
   $('sidebarPlayerName').textContent = playerData.name || '玩家';
   $('sidebarTitle').textContent = playerData.title;
-  $('sidebarId').textContent = '@' + acct; $('profileAcctId').textContent = acct;
+  $('sidebarId').textContent = acct ? '@' + acct : ''; $('profileAcctId').textContent = acct || '';
   renderActivity();
   let html = '';
   cosmeticsList.forEach(it => {
@@ -544,6 +673,30 @@ function codesForChar(ch) {
   return c ? [c] : [];
 }
 const fingerOfChar = ch => { const c = codesForChar(ch)[0]; return c ? FNAME[CODE2F[c]] : '特殊鍵'; };
+
+/* ===== 失誤分類：不是每一次按錯都一樣 ===== */
+const KEYPOS = {};
+KEYROWS.forEach((row, r) => { let x = 0; row.forEach(([label, code, w]) => { KEYPOS[code] = { x: x + w / 2, y: r }; x += w; }); });
+const keyDist = (a, b) => (KEYPOS[a] && KEYPOS[b]) ? Math.hypot(KEYPOS[a].x - KEYPOS[b].x, KEYPOS[a].y - KEYPOS[b].y) : 99;
+// weight：計入正確率的權重；weak：是否列入「弱鍵」統計
+const ERR_TYPES = {
+  spelling: { label: '字母記錯／拼錯', weight: 1, weak: true, tip: '不確定單字怎麼拼：打之前先看清楚整個單字，必要時唸一遍。' },
+  neighbor: { label: '手滑按到鄰鍵', weight: 0.5, weak: true, tip: '你知道要按哪個字，只是手指偏了：放慢一點，讓手指回到基準位置再出發。' },
+  case:     { label: '大小寫失誤（Shift／Caps Lock）', weight: 1, weak: false, tip: '留意 Caps Lock 燈號與 Shift；同一處重複的大小寫錯誤只算一次。' },
+  shift:    { label: '符號 Shift 失誤', weight: 0.5, weak: true, tip: '符號要先按住「另一隻手」的 Shift，再按符號鍵。' },
+  double:   { label: '連按同一個鍵', weight: 0.5, weak: false, tip: '手太急了：每個字母只按一次，放慢節奏。' },
+  skip:     { label: '漏打／順序顛倒', weight: 0.5, weak: false, tip: '眼睛看得比手快：看一個字、打一個字，不要跳著打。' },
+  space:    { label: '空白鍵失誤', weight: 1, weak: false, tip: '單字之間、句子換行時都要用拇指按空白鍵。' }
+};
+function classifyError(ex, ty, text, idx) {
+  const ce = codesForChar(ex)[0], ct = codesForChar(ty)[0];
+  if (ex !== ty && ce && ce === ct) return /[a-z]/i.test(ex) ? 'case' : 'shift'; // 同一顆實體鍵：大小寫／Shift 問題
+  if (ex === ' ' || ty === ' ') return 'space';
+  if (idx > 0 && ty === text[idx - 1]) return 'double';
+  if (ty === text[idx + 1]) return 'skip';
+  if (ce && ct && keyDist(ce, ct) <= 1.45) return 'neighbor';
+  return 'spelling';
+}
 
 const kbds = [];
 function buildKeyboard(container) {
@@ -618,7 +771,7 @@ function createTutorial(root, mandatory) {
   q('.tp').onclick = () => T.load(T.step - 1);
   q('.ts').onclick = () => { if (T.step < STAGES.length - 1) T.load(T.step + 1); };
   q('.tn').onclick = () => T.load(T.step + 1);
-  const err = (m) => { q('.tut-err').classList.remove('ok'); q('.tut-err').textContent = m; document.body.classList.remove('shake-error'); void document.body.offsetWidth; document.body.classList.add('shake-error'); setTimeout(() => document.body.classList.remove('shake-error'), 300); };
+  const err = (m) => { q('.tut-err').classList.remove('ok'); q('.tut-err').textContent = m; shakeScreen(); };
   const advance = () => {
     playBeep(); q('.tut-err').textContent = ''; T.idx++; T.render();
     if (T.idx < T.target.length) return;
@@ -651,11 +804,12 @@ function createTutorial(root, mandatory) {
 /* ================= 音效／輸入法確認 ================= */
 let audioCtx = null;
 function playBeep() {
+  if (!settings.sound || settings.volume <= 0) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
     o.type = 'square'; o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(990, t + .04);
-    g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .09);
+    g.gain.setValueAtTime(.08 * settings.volume / 100, t); g.gain.exponentialRampToValueAtTime(.001, t + .09);
     o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(t + .09);
   } catch (e) {}
 }
@@ -685,8 +839,8 @@ function cancelImeGate() { const cb = imeOnCancel; closeImeGate(); if (cb) cb();
 
 /* ================= 分頁 ================= */
 let currentTab = 'home', tutPage = null, tutModal = null;
-const PAGES = { home:'pageHome', game:'pageGame', library:'pageLibrary', tutorial:'pageTutorial', profile:'pageProfile' };
-const TABS = { home:'tabHome', game:'tabGame', library:'tabLibrary', tutorial:'tabTutorial', profile:'tabProfile' };
+const PAGES = { home:'pageHome', game:'pageGame', library:'pageLibrary', tutorial:'pageTutorial', profile:'pageProfile', settings:'pageSettings', lab:'pageLab' };
+const TABS = { home:'tabHome', game:'tabGame', library:'tabLibrary', tutorial:'tabTutorial', profile:'tabProfile', settings:'tabSettings', lab:'tabLab' };
 function applyShellLock(locked) { $('sidePanel').style.display = locked ? 'none' : ''; $('appShell').style.gridTemplateColumns = locked ? 'minmax(0,1fr)' : ''; }
 function switchTab(name) {
   const done = isTutorialCompleted();
@@ -700,6 +854,8 @@ function switchTab(name) {
   if (name === 'game') { refreshLibSelect(); toggleModeSettings(); }
   if (name === 'library') renderLibrary();
   if (name === 'profile') refreshProfileUI();
+  if (name === 'settings') renderSettings();
+  if (name === 'lab') renderLab();
   if (name === 'tutorial') {
     if (!tutPage) tutPage = createTutorial($('tutPageRoot'), () => !isTutorialCompleted());
     tutPage.reached = isTutorialCompleted() ? STAGES.length : tutPage.reached;
@@ -740,16 +896,19 @@ function barChart() {
   days.forEach((d, i) => { const h = (H - T - B) * d.v / max; s += `<rect x="${L + i * bw + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" fill="${d.v ? '#39ff88' : '#2b2457'}"/>${i % 2 === 0 ? `<text x="${L + i * bw}" y="${H - 6}">${d.l}</text>` : ''}`; });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges"><line x1="${L}" x2="${W - 6}" y1="${H - B}" y2="${H - B}" stroke="#6a60b8"/><text x="2" y="${T + 6}">${Math.round(max)}</text><text x="2" y="${H - B}">0</text>${s}</svg>`;
 }
-function renderHome() {
+function renderHomeBase() {
   const n = history.length, totalChars = history.reduce((a, h) => a + h.chars, 0), totalSecs = history.reduce((a, h) => a + h.secs, 0);
   const last10 = history.slice(-10), prev10 = history.slice(-20, -10);
   const avg = a => a.length ? Math.round(a.reduce((x, h) => x + h.wpm, 0) / a.length) : 0;
   const avgAcc = last10.length ? Math.round(last10.reduce((x, h) => x + h.acc, 0) / last10.length) : 0;
-  const level = Math.floor(Math.sqrt(totalChars / 200)) + 1, curBase = (level - 1) ** 2 * 200, nextBase = level ** 2 * 200;
-  const pct = Math.min(100, Math.round((totalChars - curBase) / (nextBase - curBase) * 100));
+  const level = getLevel(), curBase = (level - 1) ** 2 * 200, nextBase = level ** 2 * 200;
+  const pct = Math.max(0, Math.min(100, Math.round((totalChars - curBase) / (nextBase - curBase) * 100)));
   let trend = '';
   if (prev10.length && last10.length) { const d = avg(last10) - avg(prev10); trend = `<p class="note" style="margin-top:6px">近 10 場平均比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '+' : ''}${d} WPM</b></p>`; }
   const weak = Object.entries(playerData.keyErrors || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const tsum = {}; history.slice(-20).forEach(h => h.types && Object.entries(h.types).forEach(([k, v]) => { tsum[k] = (tsum[k] || 0) + v; }));
+  const tlist = Object.entries(tsum).filter(([k, v]) => ERR_TYPES[k] && v > 0).sort((a, b) => b[1] - a[1]);
+  const typesHtml = tlist.length ? `<h3 style="margin:14px 0 6px">失誤類型（近 20 場）</h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p>` : '';
   const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc(h.src || '')}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
   const card = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   $('pageHome').innerHTML = `
@@ -767,6 +926,8 @@ function renderHome() {
   <div class="grid2" style="margin-top:16px">
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">最常打錯的鍵</span></div><div class="win-body">
     ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
+    ${weak.length ? `<div class="row-actions"><button class="btn primary" onclick="weakDrillStart()">▶ 弱鍵專練（${weak.slice(0, 5).map(([c]) => esc(c === ' ' ? 'Space' : c)).join(' ')}）</button></div><p class="note" style="margin-top:6px">自動挑出最常錯的鍵出練習句；每正確打 10 次，該鍵的錯誤紀錄就減 1。</p>` : ''}
+    ${typesHtml}
    </div></div>
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">最近紀錄</span></div><div class="win-body">
     ${rows ? `<table class="tbl"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
@@ -776,17 +937,44 @@ function renderHome() {
 
 /* ================= 文本處理 ================= */
 function prepareText(raw, type) {
-  let t = String(raw || '').replace(/\r/g, '\n').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/[\u00A0\u3000\t]/g, ' ');
+  let t = String(raw || '').replace(/\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\]/g, '').replace(/^\s*\[[a-z]{2,}:[^\]]*\]\s*$/gim, '').replace(/\r/g, '\n').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u2026/g, '...').replace(/[\u00A0\u3000\t]/g, ' ');
   const removed = (t.match(/[^\x20-\x7E\n\s]/g) || []).length;
   t = t.replace(/[^\x20-\x7E\n]/g, ' ');
   const rawLines = t.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => /[A-Za-z0-9]/.test(l));
   if (!rawLines.length || !/[A-Za-z]/.test(rawLines.join(' '))) return { lines: [], removed };
   const med = [...rawLines.map(l => l.length)].sort((a, b) => a - b)[Math.floor(rawLines.length / 2)];
   const lineMode = type === 'lyrics' || (rawLines.length >= 3 && med <= 90);
-  let units = lineMode ? rawLines : (rawLines.join(' ').match(/[^.!?]+(?:[.!?]+["')\]]*)?/g) || []).map(s => s.trim()).filter(Boolean);
   const lines = [];
-  units.forEach(u => { while (u.length > 110) { let c = u.lastIndexOf(' ', 110); if (c < 40) c = 110; lines.push(u.slice(0, c).trim()); u = u.slice(c).trim(); } if (/[A-Za-z0-9]/.test(u)) lines.push(u); });
-  return { lines: lines.slice(0, 300), removed };
+  // 同一個段落／同一行被切成多行時，切口處保留一個空白（要按空白鍵才會換到下一行）；段落或整行的結尾不需要
+  const pushUnit = (u, more) => {
+    while (u.length > 110) {
+      let c = u.lastIndexOf(' ', 110); const sp = c >= 40; if (!sp) c = 110;
+      lines.push(u.slice(0, c).trim() + (sp ? ' ' : '')); u = u.slice(c).trim();
+    }
+    if (/[A-Za-z0-9]/.test(u)) lines.push(more ? u + ' ' : u);
+  };
+  if (lineMode) rawLines.forEach(l => pushUnit(l, false));
+  else rawLines.forEach(par => { const ss = (par.match(/[^.!?]+(?:[.!?]+["')\]]*)?/g) || []).map(x => x.trim()).filter(Boolean); ss.forEach((x, i) => pushUnit(x, i < ss.length - 1)); });
+  const out = lines.slice(0, 300); if (out.length) out[out.length - 1] = out[out.length - 1].trimEnd();
+  return { lines: out, removed };
+}
+
+/* 歌詞解析：支援 LRC 時間軸（[mm:ss.xx] 歌詞） */
+function parseLyrics(raw) {
+  const src = String(raw || '').replace(/\r/g, '\n'), re = /\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g, entries = [];
+  let nonEmpty = 0;
+  src.split('\n').forEach(line => {
+    const ts = [...line.matchAll(re)], text = line.replace(re, '').trim();
+    if (/^\[[a-z]{2,}:/i.test(line.trim()) && !ts.length) return;
+    if (!text) return; nonEmpty++;
+    ts.forEach(m => entries.push({ t: +m[1] * 60 + +m[2] + (m[3] ? +('0.' + m[3]) : 0), text }));
+  });
+  if (entries.length && entries.length >= nonEmpty * 0.5) {
+    entries.sort((x, y) => x.t - y.t);
+    const lines = entries.map(e => ({ t: e.t, text: prepareText(e.text, 'lyrics').lines.join('') })).filter(l => l.text);
+    if (lines.length) return { timed: true, lines };
+  }
+  return { timed: false, lines: prepareText(raw, 'lyrics').lines.map(text => ({ t: null, text })) };
 }
 
 /* ================= 倉庫 ================= */
@@ -800,44 +988,80 @@ function renderFiles() {
   const cnt = c => library.items.filter(i => i.category === c).length;
   const cur = L.sel === '__new' ? { id:null, name:'', category: L.cat === '__all' ? '未分類' : L.cat, text:'', type:'text' } : libItem(L.sel);
   $('libRoot').innerHTML = `
-  <div class="lib-bar"><button class="btn primary" onclick="libNew()">＋ 貼上文字</button><button class="btn" onclick="$('libFile').click()">📂 匯入 .txt（可多選）</button><button class="btn" onclick="libState.view='songs';renderLibrary()">${getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 '}歌曲／歌詞</button>
+  <div class="lib-bar"><button class="btn primary" onclick="libNew()">＋ 貼上文字</button><button class="btn" onclick="$('libFile').click()">📂 匯入 .txt / .lrc（可多選）</button><button class="btn" onclick="libState.view='songs';renderLibrary()">${getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 '}歌曲／歌詞</button>
    <input type="search" id="libSearch" placeholder="搜尋名稱或內容…" value="${esc(L.q)}" oninput="libState.q=this.value;renderFilesKeepFocus()" style="flex:1;min-width:140px">
    <select onchange="libState.sort=this.value;renderLibrary()"><option value="updated" ${L.sort === 'updated' ? 'selected' : ''}>最近更新</option><option value="name" ${L.sort === 'name' ? 'selected' : ''}>名稱</option></select>
-   <input type="file" id="libFile" accept=".txt,text/plain" multiple style="display:none" onchange="libImportFiles(event)"></div>
+   <input type="file" id="libFile" accept=".txt,.lrc,text/plain" multiple style="display:none" onchange="libImportFiles(event)"></div>
   <div class="note" id="libStatus" style="margin-bottom:8px">${esc(L.status)}</div>
   <div class="lib-grid">
    <div class="inset" style="padding:6px"><h3 style="margin:4px 6px 8px">分類</h3><div class="lib-cats">
     <button class="${L.cat === '__all' ? 'on' : ''}" onclick="libState.cat='__all';renderLibrary()">全部 (${library.items.length})</button>
     ${library.categories.map((c, i) => `<button class="${L.cat === c ? 'on' : ''}" onclick="libState.cat=library.categories[${i}];renderLibrary()">${esc(c)} (${cnt(c)})</button>`).join('')}
     <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" onclick="catAdd()">＋</button><button class="btn sm" style="width:auto" onclick="catRename()">改名</button><button class="btn sm danger" style="width:auto" onclick="catDelete()">刪除</button></div></div></div>
-   <div class="inset lib-list" style="padding:4px">${items.length ? items.map(i => `<button class="it ${L.sel === i.id ? 'on' : ''}" onclick="libSelect('${i.id}')"><b>${esc(i.name)}</b>${i.type === 'lyrics' ? '<span class="tag">歌詞</span>' : i.type === 'builtin' ? '<span class="tag">名句</span>' : ''}<small>${esc(i.category)}・${i.text.length} 字元・${dayKey(i.updated || i.created).slice(5)}</small></button>`).join('') : '<div class="empty">這裡還沒有文本。<br>貼上文字或匯入 .txt 吧！</div>'}</div>
+   <div class="inset lib-list" style="padding:4px">${items.length ? items.map(i => `<button class="it ${L.sel === i.id ? 'on' : ''}" onclick="libPick('${i.id}')"><b>${esc(i.name)}</b>${i.type === 'lyrics' ? '<span class="tag">歌詞</span>' : i.type === 'builtin' ? '<span class="tag">文章</span>' : ''}<small>${esc(i.category)}・${i.text.length} 字元・${dayKey(i.updated || i.created).slice(5)}</small></button>`).join('') : '<div class="empty">這裡還沒有文本。<br>貼上文字或匯入 .txt 吧！</div>'}</div>
    <div>${cur && cur.type === 'builtin' ? builtinPanel(cur) : cur ? `
     <div class="form-row" style="margin-top:0"><label for="edName">名稱</label><input type="text" id="edName" value="${esc(cur.name)}" style="flex:1" placeholder="為文本命名"></div>
     <div class="form-row"><label for="edCat">分類</label><select id="edCat">${library.categories.map(c => `<option ${c === cur.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
-    <textarea id="edText" rows="12" placeholder="在這裡貼上或輸入英文文本…" oninput="edInfo()">${esc(cur.text)}</textarea><div class="note" id="edInfo"></div>
+    <textarea id="edText" rows="12" placeholder="在這裡貼上或輸入英文文本…（歌詞可貼上帶時間軸的 LRC）" oninput="edInfo()">${esc(cur.text)}</textarea><div class="note" id="edInfo"></div>${cur.type === 'lyrics' && cur.id ? lyricsExtras(cur) : ''}
     <div class="row-actions"><button class="btn primary" onclick="libSave()">💾 儲存</button>${cur.id ? `<button class="btn" onclick="libChallenge('${cur.id}')">▶ 用此文本挑戰</button><button class="btn" onclick="libDup('${cur.id}')">複製一份</button><button class="btn danger" onclick="libDelete('${cur.id}')">刪除</button>` : ''}</div>` : '<div class="empty">選擇左側文本進行編輯，<br>或按「＋ 貼上文字」新增。</div>'}</div>
   </div>
-  <p class="note" style="margin-top:12px">🎁 名句收藏：內建名句每練習完成 ${UNLOCK_AFTER} 次，就會永久收進這裡，之後可無限次閱讀出處介紹與中文翻譯、隨時挑戰。目前已收藏 ${library.items.filter(i => i.type === 'builtin').length} / ${masterLibrary.length} 句。</p>`;
+  <p class="note" style="margin-top:12px">🎁 文章收藏：內建文章每次挑戰打完 ${Math.round(ARTICLE_RATIO * 100)}% 以上（耐力通關打完整篇最快）算練習一次，累計 ${UNLOCK_AFTER} 次就永久收進這裡，之後可無限次閱讀全文、中文摘要與重點詞彙，並隨時挑戰。目前已收藏 ${library.items.filter(i => i.type === 'builtin' && masterLibrary.some(m => m.id === i.bid)).length} / ${masterLibrary.length} 篇。</p>`;
   edInfo();
+  if (cur && cur.type === 'lyrics' && cur.id) audCheck(cur.id);
+}
+function loadLyricFile(input, targetId) {
+  const f = input.files && input.files[0]; input.value = ''; if (!f) return;
+  if (f.size > 2 * 1024 * 1024) { alert('檔案超過 2MB，請選擇較小的檔案。'); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    const ta = $(targetId); if (!ta) return;
+    ta.value = String(r.result || '').replace(/^\uFEFF/, '');
+    if (targetId === 'edText') { edInfo(); const nm = $('edName'); if (nm && !nm.value.trim()) nm.value = f.name.replace(/\.(txt|lrc)$/i, ''); }
+  };
+  r.onerror = () => alert('讀取檔案失敗，請重試。');
+  r.readAsText(f, 'UTF-8');
+}
+function lyricsExtras(c) {
+  return `<div class="dialog" style="border-color:var(--amber);margin-top:8px"><b style="color:var(--amber)">🎧 完整歌曲音檔（選填）</b><br><span class="note">歌曲挑戰會從頭完整播放你自己的音檔。貼上帶時間軸的 LRC 歌詞（例如 [01:23.45] 歌詞），音樂會精準對應每一句；沒有時間軸就依字數分配整首歌的時間。音檔只存在你的瀏覽器裡。</span>
+  <div class="form-row" style="margin:6px 0 0"><span id="audStatus" class="note">檢查中…</span><input type="file" accept="audio/*" onchange="libAttachAudio('${c.id}',this)"><button class="btn sm danger" onclick="libDetachAudio('${c.id}')">移除音檔</button></div>
+  <div class="form-row" style="margin:6px 0 0"><span class="note">📄 匯入歌詞檔（.lrc / .txt）</span><input type="file" accept=".lrc,.txt,text/plain" onchange="loadLyricFile(this,'edText')"></div><p class="note">匯入後會填入上方歌詞欄，按「儲存」才會寫入。</p></div>`;
+}
+async function audCheck(id) {
+  const el = $('audStatus'); if (!el) return;
+  try { const blob = await AudioStore.get(id); const it = libItem(id); if ($('audStatus')) $('audStatus').textContent = blob ? `已附音檔：${(it && it.meta && it.meta.audioName) || '音檔'}（${(blob.size / 1048576).toFixed(1)} MB）` : '尚未附音檔'; } catch (e) { if ($('audStatus')) $('audStatus').textContent = '無法讀取音檔儲存區'; }
+}
+async function libAttachAudio(id, input) {
+  const f = input.files && input.files[0]; input.value = ''; if (!f) return;
+  if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)) { alert('請選擇音訊檔（mp3、m4a、wav、ogg…）。'); return; }
+  if (f.size > 80 * 1024 * 1024) { alert('音檔超過 80MB，請選擇較小的檔案。'); return; }
+  try { await AudioStore.put(id, f); const it = libItem(id); it.meta = { ...(it.meta || {}), hasAudio: true, audioName: f.name }; it.updated = Date.now(); saveLib(); logAct('lib', '附上音檔 ' + it.name); libState.status = '已附上音檔'; renderFiles(); }
+  catch (e) { alert('儲存音檔失敗（瀏覽器儲存空間可能不足）。'); }
+}
+async function libDetachAudio(id) {
+  const it = libItem(id); if (!it || !confirm('確定移除這首歌的音檔？')) return;
+  try { await AudioStore.del(id); } catch (e) {}
+  it.meta = { ...(it.meta || {}), hasAudio: false, audioName: '' }; saveLib(); libState.status = '已移除音檔'; renderFiles();
 }
 function builtinPanel(c) {
+  const vocab = (c.vocab || []).map(v => `<span class="tag" style="background:var(--cyan);margin:2px">${esc(v[0])}</span> ${esc(v[1])}`).join('　');
   return `<h3 style="margin-bottom:8px">${esc(c.name)}</h3>
-  <div class="inset" style="padding:12px;font-size:1.5rem;color:var(--cyan);line-height:1.4">${esc(c.text)}</div>
-  <div class="dialog"><b style="color:var(--amber)">中文翻譯</b>　${esc(c.zh)}</div>
-  <div class="dialog" style="border-color:var(--mag)"><b style="color:var(--amber)">出處</b>　${esc(c.source)}<br><b style="color:var(--amber)">介紹與學習重點</b>　${esc(c.intro)}</div>
+  <div class="inset" style="padding:12px;font-size:1.25rem;color:var(--cyan);line-height:1.5;white-space:pre-wrap;max-height:320px;overflow:auto">${esc(c.text)}</div>
+  <div class="dialog"><b style="color:var(--amber)">中文摘要</b>　${esc(c.zh)}</div>
+  <div class="dialog" style="border-color:var(--mag)"><b style="color:var(--amber)">出處</b>　${esc(c.source)}<br><b style="color:var(--amber)">介紹與學習重點</b>　${esc(c.intro)}${vocab ? `<br><b style="color:var(--amber)">重點詞彙</b>　${vocab}` : ''}</div>
   <div class="form-row"><label for="edCat">分類</label><select id="edCat">${library.categories.map(x => `<option ${x === c.category ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
-  <div class="row-actions"><button class="btn" onclick="libSaveCat('${c.id}')">💾 儲存分類</button><button class="btn primary" onclick="libChallenge('${c.id}')">▶ 用此名句挑戰</button></div>
-  <p class="note" style="margin-top:8px">解鎖的名句不能刪除，但可以自由整理分類。</p>`;
+  <div class="row-actions"><button class="btn" onclick="libSaveCat('${c.id}')">💾 儲存分類</button><button class="btn primary" onclick="libChallenge('${c.id}')">▶ 用此文章挑戰</button></div>
+  <p class="note" style="margin-top:8px">解鎖的文章不能刪除，但可以自由整理分類。</p>`;
 }
 function libSaveCat(id) { const it = libItem(id); if (!it) return; it.category = $('edCat').value; it.updated = Date.now(); saveLib(); libState.status = '已更新分類'; renderFiles(); }
 function renderFilesKeepFocus() { const pos = $('libSearch').selectionStart; renderFiles(); const el = $('libSearch'); el.focus(); el.setSelectionRange(pos, pos); }
 function edInfo() {
   const t = $('edText'); if (!t) return;
   const cur = libItem(libState.sel); const p = prepareText(t.value, cur && cur.type);
-  $('edInfo').textContent = `可練習 ${p.lines.length} 行${p.removed ? `（將略過 ${p.removed} 個無法用英文鍵盤輸入的字元）` : ''}`;
+  const pl = cur && cur.type === 'lyrics' ? parseLyrics(t.value) : null;
+  $('edInfo').textContent = `可練習 ${p.lines.length} 行${p.removed ? `（將略過 ${p.removed} 個無法用英文鍵盤輸入的字元）` : ''}${pl && pl.timed ? `；偵測到時間軸（${pl.lines.length} 句）` : ''}`;
 }
 function libNew() { libState.sel = '__new'; renderFiles(); $('edName').focus(); }
-function libSelect(id) { libState.sel = id; renderFiles(); }
+function libPick(id) { libState.sel = id; renderFiles(); }
 function libSave() {
   const name = $('edName').value.trim(), text = $('edText').value, cat = $('edCat').value;
   if (!name) { alert('請先為文本命名。'); return; }
@@ -847,8 +1071,9 @@ function libSave() {
   Object.assign(it, { name, category: cat, text, updated: Date.now() });
   libState.sel = it.id; libState.status = `已儲存「${name}」`; logAct('lib', '儲存 ' + name); saveLib(); renderFiles();
 }
-function libDelete(id) { const it = libItem(id); if (!it || !confirm(`確定刪除「${it.name}」？`)) return; library.items = library.items.filter(i => i.id !== id); libState.sel = null; libState.status = '已刪除'; logAct('lib', '刪除 ' + it.name); saveLib(); renderFiles(); }
-function libDup(id) { const it = libItem(id); if (!it) return; const c = { ...it, id: uid(), name: it.name + '（複本）', created: Date.now(), updated: Date.now() }; library.items.push(c); libState.sel = c.id; saveLib(); renderFiles(); }
+function libDelete(id) { const it = libItem(id); if (!it || !confirm(`確定刪除「${it.name}」？`)) return; if (it.type === 'lyrics') AudioStore.del(id).catch(() => {});
+  library.items = library.items.filter(i => i.id !== id); libState.sel = null; libState.status = '已刪除'; logAct('lib', '刪除 ' + it.name); saveLib(); renderFiles(); }
+async function libDup(id) { const it = libItem(id); if (!it) return; const c = { ...it, id: uid(), name: it.name + '（複本）', created: Date.now(), updated: Date.now() }; if (it.meta && it.meta.hasAudio) { try { const bl = await AudioStore.get(id); if (bl) await AudioStore.put(c.id, bl); else c.meta = { ...c.meta, hasAudio: false }; } catch (e) { c.meta = { ...c.meta, hasAudio: false }; } } library.items.push(c); libState.sel = c.id; saveLib(); renderFiles(); }
 function libChallenge(id) {
   const t = libItem(id); if (t && t.type === 'lyrics' && getLevel() < SONG_LEVEL) { alert(`自選歌曲需要等級 ${SONG_LEVEL} 才能挑戰（目前 Lv.${getLevel()}）。`); return; }
   libState.pick = id; switchTab('game'); $('modeSelect').value = 'custom'; $('libSelect').value = id; toggleModeSettings(); }
@@ -856,12 +1081,15 @@ function libImportFiles(ev) {
   const files = [...ev.target.files]; ev.target.value = ''; if (!files.length) return;
   let ok = 0, bad = [], pending = files.length;
   files.forEach(f => {
-    if (!/\.txt$/i.test(f.name) && f.type !== 'text/plain') { bad.push(f.name); if (!--pending) fin(); return; }
+    if (!/\.(txt|lrc)$/i.test(f.name) && f.type !== 'text/plain') { bad.push(f.name); if (!--pending) fin(); return; }
     if (f.size > 2 * 1024 * 1024) { bad.push(f.name + '（超過 2MB）'); if (!--pending) fin(); return; }
     const r = new FileReader();
     r.onload = () => {
       const text = String(r.result || '').replace(/^\uFEFF/, '');
-      if (prepareText(text).lines.length) { library.items.push({ id: uid(), name: f.name.replace(/\.txt$/i, ''), category: libState.cat === '__all' ? '未分類' : libState.cat, type: 'file', text: text.slice(0, 200000), created: Date.now(), updated: Date.now() }); ok++; } else bad.push(f.name + '（沒有英文內容）');
+      if (prepareText(text).lines.length) {
+        const lyr = /\.lrc$/i.test(f.name) || parseLyrics(text).timed;
+        library.items.push({ id: uid(), name: f.name.replace(/\.(txt|lrc)$/i, ''), category: lyr ? '歌詞' : (libState.cat === '__all' ? '未分類' : libState.cat), type: lyr ? 'lyrics' : 'file', text: text.slice(0, 200000), meta: lyr ? { hasAudio: false } : undefined, created: Date.now(), updated: Date.now() }); ok++;
+      } else bad.push(f.name + '（沒有英文內容）');
       if (!--pending) fin();
     };
     r.onerror = () => { bad.push(f.name); if (!--pending) fin(); };
@@ -918,7 +1146,7 @@ function renderSongs() {
     return;
   }
   $('libRoot').innerHTML = back + `<div class="dialog" style="border-color:var(--green)"><b style="color:var(--green)">🎉 已解鎖</b>　建議先選<b>節奏慢、歌詞簡單</b>的歌曲，並把「歌曲速度」設成 0.6×～0.8× 開始，比較容易跟上，也更有成就感。</div>` + lyricsNote +
-  `<p class="note" style="margin-bottom:8px">搜尋歌名或歌手、試聽 30 秒片段，再把歌詞貼上存進倉庫。挑戰時音樂會一句一句播放：你打得比音樂快或一樣快，音樂就持續播放；比音樂慢，音樂會停下來等你打完。</p>
+  `<p class="note" style="margin-bottom:8px">搜尋歌名或歌手可試聽 30 秒片段。想讓整首歌<b>從頭完整播放</b>，請在存檔時附上你自己的音檔，並貼上帶時間軸的 LRC 歌詞：音樂會對應每一句歌詞；你打得比音樂快或一樣快就持續播放，比音樂慢就停下來等你打完。</p>
   <form class="lib-bar" onsubmit="event.preventDefault();songSearch()"><input type="search" id="songQ" placeholder="輸入歌名、歌手…" value="${esc(L.songQ || '')}" style="flex:1;min-width:160px"><button class="btn primary" type="submit">🔍 搜尋</button></form>
   <div class="lib-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="inset lib-list" id="songList" style="padding:4px"></div><div id="songPanel"></div></div>`;
   renderSongList(); renderSongPanel();
@@ -935,17 +1163,21 @@ function renderSongPanel() {
   const q = encodeURIComponent(`${s.artistName} ${s.trackName} lyrics`);
   p.innerHTML = `<div class="form-row" style="margin-top:0"><label>歌曲</label><b style="color:var(--cyan)">${esc(s.artistName)} - ${esc(s.trackName)}</b></div>
    <div class="row-actions" style="margin:0 0 8px"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">🔎 在網路上搜尋歌詞</a></div>
-   <textarea id="lyricText" rows="12" placeholder="把你取得的英文歌詞貼在這裡（每行一句，打字時會逐行出現）"></textarea>
+   <textarea id="lyricText" rows="10" placeholder="貼上你有權使用的英文歌詞（每行一句；可含 LRC 時間軸 [01:23.45]）"></textarea>
+   <div class="form-row" style="margin:6px 0"><label style="min-width:0">📄 匯入歌詞檔</label><input type="file" accept=".lrc,.txt,text/plain" onchange="loadLyricFile(this,'lyricText')"></div>
+   <div class="form-row" style="margin:6px 0"><label for="songAudioFile" style="min-width:0">🎧 音檔</label><input type="file" id="songAudioFile" accept="audio/*" style="max-width:100%"></div><p class="note">附上你自己的音檔，挑戰時會從頭完整播放（選填）。</p>
    <div class="row-actions"><button class="btn primary" onclick="songSave(false)">💾 存進倉庫</button><button class="btn" onclick="songSave(true)">▶ 存檔並挑戰</button></div>`;
 }
-function songSave(go) {
-  const s = libState.songs[libState.songSel], text = $('lyricText').value;
+async function songSave(go) {
+  const s = libState.songs[libState.songSel], text = $('lyricText').value, af = $('songAudioFile') && $('songAudioFile').files[0];
   if (!prepareText(text, 'lyrics').lines.length) { alert('請先貼上英文歌詞。'); return; }
   const it = { id: uid(), name: `${s.artistName} - ${s.trackName}`, category: '歌詞', type: 'lyrics', text: text.slice(0, 200000), meta: { artist: s.artistName, title: s.trackName, previewUrl: s.previewUrl || '', artwork: s.artworkUrl100 || '' }, created: Date.now(), updated: Date.now() };
+  if (af) { try { await AudioStore.put(it.id, af); it.meta.hasAudio = true; it.meta.audioName = af.name; } catch (e) { alert('音檔儲存失敗，歌詞仍已存入。'); } }
   library.items.push(it); saveLib(); logAct('lib', '新增歌詞 ' + it.name); stopPreview(); libState.status = `已存入「${it.name}」`;
   if (go) libChallenge(it.id); else { libState.view = 'files'; libState.cat = '歌詞'; libState.sel = it.id; renderLibrary(); }
 }
 function refreshLibSelect() {
+  refreshArticleSelect();
   const sel = $('libSelect'), prev = sel.value;
   sel.innerHTML = library.items.length ? library.categories.map(c => { const its = library.items.filter(i => i.category === c); return its.length ? `<optgroup label="${esc(c)}">${its.map(i => `<option value="${i.id}">${i.type === 'lyrics' ? (getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 ') : ''}${esc(i.name)}</option>`).join('')}</optgroup>` : ''; }).join('') : '<option value="">（倉庫是空的）</option>';
   if (prev && libItem(prev)) sel.value = prev;
@@ -953,39 +1185,45 @@ function refreshLibSelect() {
 }
 
 /* ================= 內建名句（練習 3 次後永久收進倉庫） ================= */
-const UNLOCK_AFTER = 3, SONG_LEVEL = 5;
+const UNLOCK_AFTER = 3, SONG_LEVEL = 5, ARTICLE_RATIO = 0.4;
+function makeBuiltinItem(b) { return { id: 'b_' + b.id, bid: b.id, type: 'builtin', name: b.title, category: '文章收藏', text: b.text, source: b.source, zh: b.zh, intro: b.intro, vocab: b.vocab, created: Date.now(), updated: Date.now() }; }
 const masterLibrary = [
-  { id:'b01', title:'選擇比能力重要', text:"It is our choices, Harry, that show what we truly are, far more than our abilities.", source:"《哈利波特：消失的密室》 J.K. Rowling", zh:"真正顯示我們是怎樣的人，是我們的選擇，遠比我們的能力更重要。", intro:"鄧不利多對哈利說的話，主題是「人的價值來自選擇而不是天賦」。學習重點：far more than 表示「遠比……更」，常用來加強比較。" },
-  { id:'b02', title:'如何運用時間', text:"All we have to decide is what to do with the time that is given to us.", source:"《魔戒首部曲》 J.R.R. Tolkien", zh:"我們唯一能決定的，是要如何運用被給予的時間。", intro:"巫師甘道夫安慰憂心的佛羅多時所說。學習重點：what to do with ... 是「該怎麼處理／運用……」的常見句型。" },
-  { id:'b03', title:'舉世公認的真理', text:"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.", source:"《傲慢與偏見》 Jane Austen", zh:"凡是有錢的單身漢，必定需要一位太太，這是舉世公認的真理。", intro:"英國文學最著名的開場白之一，帶著作者幽默的諷刺。學習重點：in possession of 是「擁有」，in want of 是「需要」。" },
-  { id:'b04', title:'逆流而上的小船', text:"So we beat on, boats against the current, borne back ceaselessly into the past.", source:"《大亨小傳》 F. Scott Fitzgerald", zh:"於是我們奮力前行，像逆流而上的小船，卻不斷被浪潮推回過去。", intro:"小說的結尾，象徵人無法擺脫過去。學習重點：borne 是 bear 的過去分詞，ceaselessly 意思是「不停地」。" },
-  { id:'b05', title:'艱難的時刻', text:"Dark and difficult times lie ahead. Soon we must all face the choice between what is right and what is easy.", source:"《哈利波特：火盃的考驗》 J.K. Rowling", zh:"黑暗而艱難的時刻就在前方，很快我們都得在「正確的事」與「容易的事」之間做選擇。", intro:"鄧不利多在學期末的演說，提醒大家面對選擇。學習重點：what is right 是名詞子句，意思是「正確的事」。" },
-  { id:'b06', title:'活著與存在', text:"To live is the rarest thing in the world. Most people exist, that is all.", source:"《社會主義下人的靈魂》 Oscar Wilde", zh:"真正活著是世上最稀有的事，大多數人只是存在而已。", intro:"王爾德用 live 與 exist 的對比，說明「過生活」和「度日」的差別。學習重點：rarest 是 rare 的最高級。" },
-  { id:'b07', title:'漂泊不等於迷路', text:"Not all those who wander are lost.", source:"《魔戒首部曲》 J.R.R. Tolkien", zh:"並非所有漂泊的人都迷失了方向。", intro:"出自書中描述遊俠亞拉岡的詩句。學習重點：not all 是部分否定，表示「不是全部都……」。" },
-  { id:'b08', title:'最好與最壞的時代', text:"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness.", source:"《雙城記》 Charles Dickens", zh:"那是最美好的時代，也是最糟糕的時代；是智慧的年代，也是愚昧的年代。", intro:"狄更斯描寫法國大革命前後的名句，用對比呈現矛盾的社會。學習重點：重複句型「it was the ...」製造節奏感。" },
-  { id:'b09', title:'相同的靈魂', text:"Whatever our souls are made of, his and mine are the same.", source:"《咆哮山莊》 Emily Brontë", zh:"不論我們的靈魂是什麼做的，他的和我的是一樣的。", intro:"女主角凱瑟琳談她與希斯克里夫的羈絆。學習重點：whatever 引導讓步子句，意思是「不論……」。" },
-  { id:'b10', title:'願原力與你同在', text:"May the Force be with you.", source:"《星際大戰》系列電影", zh:"願原力與你同在。", intro:"系列中最知名的祝福語。學習重點：May + 主詞 + 原形動詞，是表示祝願的正式句型。" },
-  { id:'b11', title:'做，或不做', text:"Do, or do not. There is no try.", source:"《星際大戰：帝國大反擊》 尤達大師", zh:"做，或者不做，沒有「試試看」這回事。", intro:"尤達教導天行者路克時所說，強調全心投入。學習重點：There is no ... 表示「沒有……」。" },
-  { id:'b12', title:'為什麼會跌倒', text:"Why do we fall? So that we might learn to pick ourselves up.", source:"《蝙蝠俠：開戰時刻》電影", zh:"我們為什麼會跌倒？為了學會如何再站起來。", intro:"電影中父親對年幼的布魯斯所說。學習重點：so that + might 表示目的；pick up 是「撿起、扶起」。" },
-  { id:'b13', title:'明天的極限', text:"The only limit to our realization of tomorrow will be our doubts of today.", source:"Franklin D. Roosevelt（美國前總統）", zh:"實現明天的唯一限制，就是我們今天的懷疑。", intro:"羅斯福準備的最後一篇演講稿中的句子，鼓勵人們不被疑慮困住。學習重點：realization 是 realize 的名詞形式。" },
-  { id:'b14', title:'相信夢想的美', text:"The future belongs to those who believe in the beauty of their dreams.", source:"常被歸於 Eleanor Roosevelt", zh:"未來屬於相信自己夢想之美的人。", intro:"這句話廣為流傳，常被引用為羅斯福夫人所說。學習重點：those who ... 表示「那些……的人」。" },
-  { id:'b15', title:'保持飢渴與愚直', text:"Stay hungry. Stay foolish.", source:"Steve Jobs 史丹佛畢業演說（2005）", zh:"保持飢渴，保持愚直。", intro:"賈伯斯引用自一本雜誌封底的告別語，鼓勵人保持求知與敢冒險的心。學習重點：stay 後面可接形容詞，表示「保持某種狀態」。" },
-  { id:'b16', title:'少說，給我程式碼', text:"Talk is cheap. Show me the code.", source:"Linus Torvalds（Linux 創始人）", zh:"空談不值錢，把程式碼拿給我看。", intro:"在程式社群中廣為流傳，意思是用成果說話。學習重點：cheap 在這裡指「不費力、不值錢」。" },
-  { id:'b17', title:'預測未來的方法', text:"The best way to predict the future is to invent it.", source:"Alan Kay（電腦科學家）", zh:"預測未來最好的方法，就是親手創造它。", intro:"電腦科學家艾倫·凱的名言，常被科技圈引用。學習重點：the best way to + 動詞 表示「最好的方法是……」。" },
-  { id:'b18', title:'每天練一點', text:"Practice a little every day, and your skills will grow over time.", source:"英打練習室｜原創練習句", zh:"每天練習一點點，你的技巧會隨著時間成長。", intro:"原創練習句。學習重點：over time 是「隨著時間」；祈使句 + and + 未來式表示「如果……就會……」。" },
-  { id:'b19', title:'錯誤是機會', text:"Every mistake is a chance to learn something new.", source:"英打練習室｜原創練習句", zh:"每一個錯誤，都是學習新事物的機會。", intro:"原創練習句。學習重點：a chance to + 動詞 表示「做某事的機會」。" },
-  { id:'b20', title:'小步也是進步', text:"Small steps can lead to great progress.", source:"英打練習室｜原創練習句", zh:"小小的步伐也能帶來大大的進步。", intro:"原創練習句。學習重點：lead to 是「導致、帶來」，progress 是不可數名詞。" }
+  { id:'a01', title:'小步習慣', text:"Most people think big changes need big efforts. In truth, a small step repeated every day is stronger than one huge leap you take only once.\n\nImagine you want to read more. You decide to read just one page each evening. It takes two minutes, so there is no reason to skip it. After a week, you have read seven pages. After a year, you have finished several books without ever feeling rushed.\n\nThe secret is that small steps remove fear. When a task looks tiny, your mind stops arguing with you. You simply begin, and beginning is the hardest part. Soon the habit becomes part of your day, like brushing your teeth.\n\nSo do not wait for the perfect moment or a burst of motivation. Choose one small action, attach it to something you already do, and repeat it. Progress will arrive quietly, one day at a time.", source:"原創文章｜英打練習室", zh:"大改變不一定需要大力氣：每天重複一個很小的動作，比偶爾一次的大跳躍更有力。把小行動綁在已有的習慣上，進步會悄悄累積。", intro:"勵志短文，句子簡單、節奏平穩，很適合當作第一篇練習。學習重點：用 so 表示結果、用 when 引導條件，以及 repeat、attach 等常用動詞。", vocab:[['effort','努力'],['leap','躍進'],['rushed','匆忙的'],['attach','連結、附加'],['progress','進步']] },
+  { id:'a02', title:'為什麼會犯錯', text:"Everyone makes mistakes, and that is not a sign of weakness. It is a sign that you are trying something new.\n\nWhen you learn to type, your fingers often hit the wrong keys. This happens because your brain is still building a map of the keyboard. Each wrong key is a small message telling the brain, try again, a little more carefully.\n\nScientists say that the brain learns best when it notices an error and then fixes it. If you never make a mistake, you may be practicing something that is too easy. A good practice session feels slightly difficult.\n\nSo be kind to yourself. Slow down when you need to, correct the error, and keep going. In a few weeks, the same words that once felt hard will flow under your fingers without any effort at all.", source:"原創文章｜英打練習室", zh:"犯錯不是軟弱，而是在嘗試新事物。大腦在發現錯誤並修正時學得最好，所以放慢速度、溫柔地修正，幾週後就會越打越順。", intro:"談學習與犯錯的短文，適合在練習失誤很多時閱讀。學習重點：sign of、tell somebody to 的用法，以及 slightly（稍微）這類程度副詞。", vocab:[['mistake','錯誤'],['weakness','弱點'],['error','錯誤、失誤'],['slightly','稍微'],['flow','流暢地進行']] },
+  { id:'a03', title:'市場的早晨', text:"The market wakes up before the sun. By six o'clock, the sellers are already setting up their stalls, and the street smells of fresh bread and ripe oranges.\n\nAn old man arranges bright red tomatoes in neat rows. A young woman pours cold water over a bucket of flowers. Somewhere behind them, a radio plays soft music, and a cat sleeps on a pile of empty boxes.\n\nSoon the first customers arrive. They walk slowly from stall to stall, touching the fruit, asking about prices, and laughing with the sellers they have known for years.\n\nBy noon, the crowd has grown loud and busy. But in the early morning, for a short time, the whole place feels calm, as if the city is holding its breath before the day begins.", source:"原創文章｜英打練習室", zh:"市場在日出前就醒來：攤販擺貨，空氣裡有麵包與橘子的香味。早晨的市場短暫而安靜，彷彿城市在開始一天前屏住了呼吸。", intro:"描寫場景的短文，練習許多生活中的具體名詞與形容詞。學習重點：現在簡單式描寫畫面、arrange、pour 等動作動詞，以及 as if 的比喻用法。", vocab:[['stall','攤位'],['ripe','成熟的'],['arrange','排列、整理'],['customer','顧客'],['calm','平靜的']] },
+  { id:'a04', title:'安靜的圖書館', text:"The library stands at the end of a quiet street. Its wooden doors are heavy, and they open with a long, low sound that seems to say, welcome.\n\nInside, sunlight falls through tall windows and lands on rows of old tables. The air smells of paper and dust. People move softly, and even the clock on the wall seems to tick more gently than anywhere else.\n\nYou can pick any book you like. A thin story about a lost dog, a thick book about the stars, or a dictionary full of words you have never heard before. Each shelf is a small door to another world.\n\nWhen you leave, the street outside feels too loud. But you carry something quiet with you, and it stays for the rest of the day.", source:"原創文章｜英打練習室", zh:"圖書館在安靜的街尾，陽光灑進高窗，空氣裡是紙張的味道。每個書架都是通往另一個世界的小門，離開時你也帶走了一份安靜。", intro:"氣氛細膩的描寫文，句子稍長，適合練習逗號與連接詞的節奏。學習重點：seems to + 動詞、介系詞片語 at the end of、以及 rest of the day 等慣用說法。", vocab:[['dusty','滿是灰塵的'],['gently','輕柔地'],['shelf','書架'],['dictionary','字典'],['carry','攜帶、帶著']] },
+  { id:'a05', title:'雨是怎麼形成的', text:"Rain begins with the sun. When sunlight warms the oceans, lakes, and rivers, some of the water turns into a gas called water vapor and rises into the air.\n\nHigh above the ground, the air is much colder. The vapor cools down and changes back into tiny drops of water. These drops gather together and form clouds.\n\nAs more and more drops join, the cloud becomes heavy. At last, the drops are too big to stay in the sky, and they fall to the ground as rain. If the air is very cold, they may freeze and fall as snow instead.\n\nThe rain flows into streams and rivers and returns to the sea. Then the sun warms the water again, and the whole journey starts once more. This endless trip is called the water cycle.", source:"原創文章｜英打練習室", zh:"陽光讓水蒸發成水蒸氣，上升後在高空冷卻成小水滴聚成雲；雲變重後就落下成雨。雨水流回海洋，再次被太陽加熱，這個循環叫做水循環。", intro:"科普說明文，用 first、then、at last 的順序描述過程。學習重點：被動語態 is called、changes into，以及科學詞彙如 vapor 與 cycle。", vocab:[['vapor','蒸氣'],['gather','聚集'],['freeze','結冰'],['stream','小溪'],['cycle','循環']] },
+  { id:'a06', title:'龜兔賽跑', text:"One sunny morning, a hare laughed at a tortoise for walking so slowly. The tortoise smiled and said, let us have a race, and we will see who wins.\n\nThe animals of the forest gathered to watch. When the signal came, the hare ran far ahead in a few seconds. He looked back and saw the tortoise still near the starting line.\n\nThere is plenty of time, he thought, so he lay down under a tree and fell asleep. Meanwhile, the tortoise kept walking, one careful step after another, never stopping to rest.\n\nWhen the hare woke up, the sun was low. He ran as fast as he could, but it was too late. The tortoise had already reached the finish line. Slow and steady wins the race.", source:"改寫自伊索寓言（公有領域故事），文字為原創改寫", zh:"兔子嘲笑烏龜走得慢，烏龜提議比賽。兔子領先後睡著了，烏龜一步一步前進，最後先抵達終點。寓意是：慢而穩定的人會獲勝。", intro:"經典寓言，使用過去式說故事，是學習敘事時態的好材料。學習重點：過去式動詞（laughed, gathered, kept）、meanwhile 與 never stopping 等連接寫法。", vocab:[['hare','野兔'],['tortoise','烏龜'],['signal','信號'],['meanwhile','同時'],['steady','穩定的']] },
+  { id:'a07', title:'給未來自己的一封信', text:"Dear future me,\n\nI am writing this on an ordinary evening. The window is open, the street is quiet, and I am a little tired. Still, I want to tell you what I hope for.\n\nI hope you are still curious. I hope you still ask questions, even when the answers are hard to find. I hope you have learned to be patient with yourself and kind to the people around you.\n\nI do not know where you are now, or what you do every day. Maybe you live in a new city. Maybe you have finally learned to type without looking at the keys.\n\nWhatever has happened, please remember this: you started here, with small hopes and a lot of courage. Thank you for never giving up.\n\nYours truly,\nThe past you", source:"原創文章｜英打練習室", zh:"一封寫給未來自己的信：希望你依然好奇、對自己有耐心、對身邊的人友善；不論現在在哪裡，記得你是帶著小小的希望與勇氣出發的。", intro:"書信格式的短文，可以練習換行、逗號與書信用語。學習重點：I hope you ... 的祝願句型、Whatever has happened 的讓步用法，以及 Dear 與 Yours truly 的書信格式。", vocab:[['ordinary','普通的'],['curious','好奇的'],['patient','有耐心的'],['courage','勇氣'],['remember','記得']] },
+  { id:'a08', title:'十指一個節奏', text:"Typing is like playing a piece of music. Ten fingers move together, and each finger has its own small job.\n\nIn the beginning, you look at the keyboard and search for every letter. Your speed is slow, and your eyes get tired. But if you keep your fingers on the home row and practice a little each day, your hands will start to remember.\n\nAfter some weeks, something strange happens. You no longer think about where the letters are. You think about the words, and your fingers follow without being told. This is called muscle memory.\n\nAccuracy comes first, and speed comes second. If you type carefully and correct every error, speed will grow by itself. Keep a steady rhythm, relax your shoulders, and enjoy the sound of the keys.", source:"原創文章｜英打練習室", zh:"打字像演奏音樂：十根手指各有任務。把手指放在基準列、每天練一點，手會慢慢記住位置，形成肌肉記憶。先求準確，再求速度。", intro:"與打字本身有關的文章，適合在學完指法教學後閱讀。學習重點：no longer（不再）、by itself（自行）等片語，以及 muscle memory、rhythm 等主題詞彙。", vocab:[['rhythm','節奏'],['accuracy','準確度'],['muscle','肌肉'],['relax','放鬆'],['steady','穩定的']] },
+  { id:'a09', title:'蓋茨堡演說', text:"Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.\n\nNow we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.\n\nBut, in a larger sense, we can not dedicate -- we can not consecrate -- we can not hallow -- this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us -- that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion -- that we here highly resolve that these dead shall not have died in vain -- that this nation, under God, shall have a new birth of freedom -- and that government of the people, by the people, for the people, shall not perish from the earth.", source:"Abraham Lincoln，蓋茨堡演說（1863，公有領域）", zh:"林肯在南北戰爭戰場紀念陣亡將士時的短短演說：先人建立了人人生而平等的國家，如今我們要完成他們未竟的事業，讓民有、民治、民享的政府永不消失。", intro:"美國歷史上最著名的演說之一，只有約兩百多字。學習重點：Four score and seven 是古式說法，等於 87 年；can not 是舊式拼法；以及三個 of/by/for the people 的平行結構。", vocab:[['conceived','構想、孕育'],['dedicate','奉獻、獻給'],['consecrate','使神聖'],['devotion','奉獻、忠誠'],['perish','消滅、滅亡']] },
+  { id:'a10', title:'莎士比亞十四行詩第 18 首', text:"Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer's lease hath all too short a date;\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm'd;\nAnd every fair from fair sometime declines,\nBy chance or nature's changing course untrimm'd;\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow'st;\nNor shall Death brag thou wander'st in his shade,\nWhen in eternal lines to time thou grow'st:\nSo long as men can breathe or eyes can see,\nSo long lives this, and this gives life to thee.", source:"William Shakespeare，《十四行詩》第 18 首（公有領域）", zh:"詩人問：能把你比作夏日嗎？你比夏天更可愛、更溫和。夏天會結束，但你的「永恆夏日」不會凋謝，因為只要有人讀這首詩，你就活在詩裡。", intro:"十四行詩（sonnet）共 14 行，押韻形式為 ABAB CDCD EFEF GG。學習重點：thou（你）、thee（你，受格）、art（是）、hath（有）是古英語；注意 dimm'd 等縮寫與詩的節奏。", vocab:[['temperate','溫和的'],['lease','租期、期限'],['complexion','氣色、面容'],['eternal','永恆的'],['brag','誇耀']] }
 ];
 
 let activeSentences = [], currentSentenceIdx = 0, currentCharIdx = 0, isPlaying = false, paused = false, pauseStart = 0;
 let hasStartedTyping = false, startTime = null, timerInterval = null, totalTyped = 0, errors = 0, errorLogList = [];
-let gameMode = 'timeAttack', timeLimit = 60, gameSource = '', completedBids = [], lastKeyAt = 0, idleTimer = null;
+let gameMode = 'timeAttack', timeLimit = 60, gameSource = '', completedBids = [], sessionBid = null, lastKeyAt = 0, idleTimer = null;
 const IDLE_START_MS = 60000, IDLE_PLAY_MS = 30000;
 
 /* ---- 設定畫面 ---- */
+function refreshArticleSelect() {
+  const sel = $('articleSelect'); if (!sel) return;
+  const prev = sel.value || 'random';
+  sel.innerHTML = '<option value="random">隨機（優先抽尚未收藏的）</option>' + masterLibrary.map(b => {
+    const got = library.items.some(i => i.bid === b.id), n = (playerData.bcount && playerData.bcount[b.id]) || 0;
+    return `<option value="${b.id}">${got ? '📖 ' : ''}${esc(b.title)}（${got ? '已收藏' : Math.min(n, UNLOCK_AFTER) + '/' + UNLOCK_AFTER}）</option>`;
+  }).join('');
+  sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'random';
+}
 function toggleModeSettings() {
   const m = $('modeSelect').value;
+  refreshArticleSelect();
   $('timeLimitGroup').style.display = m === 'timeAttack' ? 'flex' : 'none';
+  const noArt = m === 'custom' || m === 'weak';
+  $('articlePickGroup').style.display = noArt ? 'none' : 'flex';
+  $('articleNote').style.display = noArt ? 'none' : 'block';
+  const wk = weakKeys(); $('weakNote').style.display = m === 'weak' ? 'block' : 'none';
+  $('weakNote').innerHTML = wk.length ? `針對你最常打錯的鍵出題：<b style="color:var(--amber)">${wk.map(k => esc(k === ' ' ? 'Space' : k)).join('　')}</b>。共 12 行，不限時；每正確打 10 次，該鍵的錯誤紀錄就會減 1。` : '還沒有錯誤紀錄，先完成幾次挑戰，系統就會找出你的弱鍵。';
   $('textPickGroup').style.display = m === 'custom' ? 'flex' : 'none';
   songInfo();
 }
@@ -994,47 +1232,100 @@ function songInfo() {
   const it = songItemSelected(), box = $('songOpts');
   if (!it) { box.style.display = 'none'; return; }
   box.style.display = 'block';
-  const lines = prepareText(it.text, 'lyrics').lines;
-  if (!(it.meta && it.meta.previewUrl)) { $('songInfoTxt').textContent = '這首歌沒有試聽音檔，將以一般文本方式挑戰。'; $('songSync').style.display = 'none'; return; }
-  $('songSync').style.display = 'block';
-  const start = Math.max(0, (+$('songStart').value || 1) - 1), n = +$('songLines').value, rate = +$('songRate').value;
-  const seg = lines.slice(start, start + n), chars = seg.reduce((a, l) => a + l.length, 0), dur = 30;
-  const wpm = Math.round((chars / 5) / ((dur / rate) / 60));
-  $('songInfoTxt').innerHTML = `本次共 ${seg.length} 句、${chars} 個字元，歌曲約 ${Math.round(dur / rate)} 秒。要讓音樂不停下來，大約需要 <b style="color:var(--amber)">${wpm} WPM</b>。` + (!seg.length ? '<br><span style="color:var(--red)">起始行超過歌詞長度。</span>' : '');
+  const full = !!(it.meta && it.meta.hasAudio), prev = !full && !!(it.meta && it.meta.previewUrl), parsed = parseLyrics(it.text), rate = +$('songRate').value;
+  $('songPreviewBlk').style.display = prev ? 'block' : 'none'; $('songFullBlk').style.display = full ? 'block' : 'none'; $('songRateRow').style.display = (full || prev) ? 'flex' : 'none';
+  let msg = '';
+  if (full) {
+    $('songIntroRow').style.display = parsed.timed ? 'none' : 'flex';
+    if (parsed.timed) {
+      const ts = parsed.lines, span = ts[ts.length - 1].t - ts[0].t, chars = ts.slice(0, -1).reduce((a, l) => a + l.text.length, 0), wpm = span > 0 ? Math.round((chars / 5) / ((span / rate) / 60)) : 0;
+      msg = `偵測到時間軸（${ts.length} 句）：音樂會從頭完整播放並對應每一句，平均約需 <b style="color:var(--amber)">${wpm} WPM</b> 才不會讓音樂停下來。`;
+    } else msg = `沒有時間軸：音樂從頭完整播放，依字數把整首歌分配給 ${parsed.lines.length} 句。若歌曲有前奏，可填入前奏秒數讓對應更準。`;
+  } else if (prev) {
+    const start = Math.max(0, (+$('songFrom').value || 1) - 1), n = +$('songLines').value, seg = parsed.lines.slice(start, start + n), chars = seg.reduce((a, l) => a + l.text.length, 0);
+    msg = `這首歌只有 30 秒試聽片段（要完整播放請到倉庫附上你的音檔）。本次 ${seg.length} 句、${chars} 字元，約需 <b style="color:var(--amber)">${Math.round((chars / 5) / ((30 / rate) / 60))} WPM</b>。` + (!seg.length ? '<br><span style="color:var(--red)">起始行超過歌詞長度。</span>' : '');
+  } else msg = '這首歌還沒有音檔，將以一般文本方式挑戰（可在倉庫為它附上你的音檔）。';
+  $('songInfoTxt').innerHTML = msg;
 }
+let songSrc = null, songTimes = null, songKind = null, songIntroSec = 0;
+async function resolveSongSource(it) {
+  if (songSrc && songSrc.blobUrl) URL.revokeObjectURL(songSrc.blobUrl);
+  songSrc = null;
+  if (it.meta && it.meta.hasAudio) { try { const blob = await AudioStore.get(it.id); if (blob) { const u = URL.createObjectURL(blob); songSrc = { kind: 'full', url: u, blobUrl: u }; return; } } catch (e) {} }
+  if (it.meta && it.meta.previewUrl) songSrc = { kind: 'preview', url: it.meta.previewUrl };
+}
+/* ================= 弱鍵專練 ================= */
+let hitCount = {}, lastErr = null, errNotice = false, errWeighted = 0, errTypeCounts = {};
+const WORDS = "about above after again also always animal answer around ask away baby back ball basket beach because before begin better between bird black blue book bottle bright bring brother build busy butter call carry change check child circle city clean clear close cloud coffee cold color come cook cool corner country cover create cross crowd cry cup dance dark day dear deep desk dinner doctor dog door dream drink drive early earth easy eat edge egg empty enjoy enough every exact example face fall family far farm fast father field fight find fire first fish five flag floor flower fly follow food forest forget friend front fruit full funny game garden gentle gift glass glove gold good grass great green ground group grow guess guitar hair half hand happy hard hat head heart heavy help high hill hold home honest hope horse hour house idea important island jacket jelly job join joke journey juice jump just keep key kind king kitchen knee knife know lake large laugh learn leave lemon letter light line little live lock long look love lucky lunch machine magic make many map market master match maybe meet memory middle milk mirror money moon morning mother mountain move music name narrow near never new night noise north nothing number ocean often old open orange order outside paint paper party peace pencil people pepper phone piano picture piece pizza place plan plant play please pocket point polite pool poor power pretty prize quick quiet quite quote rabbit rain read ready really red remember rice right river road rock room round run safe salt same sand school sea second see seven shadow shape sharp sheep ship shirt shoe short shout show silver simple sing sister sit sky sleep slow small smile snow soft some song sorry sound south space speak special spring square stand star start stone story street strong study sugar summer sun sweet table take talk tall taste tea teach tell ten thank thing think three throw ticket time tiny today together tomorrow touch tower toy train travel tree trust truth try turn twelve under until upon use valley very village visit voice wait walk wall want warm wash watch water wave way weather week west wheel white wind window winter wish woman wonder wood word work world write yellow young zebra zero zone quiz jazz fix box exit extra queen";
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function weakKeys(n = 5) { return Object.entries(playerData.keyErrors || {}).filter(([k, v]) => k !== ' ' && v > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]); }
+function buildWeakDrill(keys, total = 12) {
+  const words = WORDS.split(' '), rnd = n => shuffle([...words]).slice(0, n), pairs = { '(': ')', '[': ']', '{': '}', '<': '>' }, closers = { ')': '(', ']': '[', '}': '{', '>': '<' };
+  const lineFor = k => {
+    if (/^[a-z]$/.test(k)) { const pool = shuffle(words.filter(w => w.includes(k))).slice(0, 7); return pool.concat(pool.length < 7 ? rnd(7 - pool.length) : []).join(' '); }
+    if (/^[A-Z]$/.test(k)) { const l = k.toLowerCase(), st = words.filter(w => w[0] === l), pool = st.length >= 5 ? st : words.filter(w => w.includes(l)); return shuffle([...pool]).slice(0, 6).map(w => w[0] === l ? w[0].toUpperCase() + w.slice(1) : w.replace(l, k)).join(' '); }
+    if (/^[0-9]$/.test(k)) { const out = []; while (out.length < 8) { const n = String(10 + Math.floor(Math.random() * 990)); if (n.includes(k)) out.push(n); } return out.join(' '); }
+    if (/^[,.;:!?]$/.test(k)) return rnd(6).map(w => w + k).join(' ');
+    if (k === "'") return shuffle(["don't", "can't", "it's", "I'm", "we'll", "they're", "you've", "isn't", "that's", "let's", "she's", "won't"]).slice(0, 7).join(' ');
+    if (k === '"') return rnd(4).map(w => '"' + w + '"').join(' ');
+    if (pairs[k] || closers[k]) { const o = pairs[k] ? k : closers[k], c = pairs[o]; return rnd(5).map(w => o + w + c).join(' '); }
+    if (k === '-') { const w = rnd(10); return [0, 2, 4, 6, 8].map(i => w[i] + '-' + w[i + 1]).join(' '); }
+    const w = rnd(8); return [0, 2, 4, 6].map(i => w[i] + k + w[i + 1]).join(' ');
+  };
+  const lines = []; for (let i = 0; i < total; i++) lines.push(lineFor(keys[i % keys.length]));
+  return lines;
+}
+function weakDrillStart() {
+  if (!weakKeys().length) { alert('還沒有錯誤紀錄，先完成幾次挑戰吧！'); return; }
+  switchTab('game'); $('modeSelect').value = 'weak'; toggleModeSettings(); startGame();
+}
+
 function pickSentences() {
   const m = $('modeSelect').value;
-  songStop();
+  songStop(); songTimes = null; songKind = null; sessionBid = null;
+  if (m === 'weak') {
+    const keys = weakKeys(); if (!keys.length) return false;
+    activeSentences = buildWeakDrill(keys).map(text => ({ text, source: '弱鍵專練' }));
+    gameSource = '弱鍵專練（' + keys.map(k => k === ' ' ? 'Space' : k).join(' ') + '）'; return true;
+  }
   if (m === 'custom') {
     const it = libItem($('libSelect').value); if (!it) return false;
-    let lines = prepareText(it.text, it.type).lines; if (!lines.length) return false;
-    gameSource = it.name;
-    if (it.type === 'lyrics' && it.meta && it.meta.previewUrl) {
-      const start = Math.max(0, (+$('songStart').value || 1) - 1), n = +$('songLines').value, seg = lines.slice(start, start + n);
-      if (!seg.length) { alert('起始行超過歌詞長度，請調整。'); return false; }
-      lines = seg; songPrepare(it, +$('songRate').value);
-    }
+    gameSource = it.name; let lines;
+    if (it.type === 'lyrics' && songSrc) {
+      const parsed = parseLyrics(it.text);
+      if (songSrc.kind === 'full') { lines = parsed.lines.map(l => l.text); songTimes = parsed.timed ? parsed.lines.map(l => l.t) : null; songKind = 'full'; songIntroSec = Math.max(0, +$('songIntro').value || 0); }
+      else { const start = Math.max(0, (+$('songFrom').value || 1) - 1), n = +$('songLines').value; lines = parsed.lines.map(l => l.text).slice(start, start + n); songKind = 'preview'; if (!lines.length) { alert('起始行超過歌詞長度，請調整。'); return false; } }
+      songPrepare(it, +$('songRate').value);
+    } else lines = prepareText(it.text, it.type).lines;
+    if (!lines.length) return false;
     activeSentences = lines.map(text => ({ text, source: it.name }));
   } else {
-    activeSentences = [...masterLibrary].sort(() => Math.random() - .5).slice(0, m === 'endless' ? 10 : 5).map(b => ({ text: b.text, source: b.source, bid: b.id }));
-    gameSource = m === 'endless' ? '耐力通關' : '限時挑戰';
+    const sel = $('articleSelect').value; let b;
+    if (sel !== 'random') b = masterLibrary.find(x => x.id === sel);
+    if (!b) { const locked = masterLibrary.filter(x => !library.items.some(i => i.bid === x.id)), pool = locked.length ? locked : masterLibrary; b = pool[Math.floor(Math.random() * pool.length)]; }
+    const lines = prepareText(b.text, 'auto').lines;
+    activeSentences = lines.map(text => ({ text, source: b.source, bid: b.id }));
+    sessionBid = b.id; gameSource = b.title;
   }
   return true;
 }
-function startGame(reuse = false) {
+async function startGame(reuse = false) {
+  if (!reuse && $('modeSelect').value === 'weak' && !weakKeys().length) { alert('還沒有錯誤紀錄，先完成幾次挑戰，系統才找得出你的弱鍵。'); return; }
   if (!reuse && $('modeSelect').value === 'custom') {
     const it = libItem($('libSelect').value);
     if (!it) { alert('請先在倉庫新增文本，並選擇一個練習文本。'); return; }
     if (it.type === 'lyrics' && getLevel() < SONG_LEVEL) { alert(`自選歌曲需要等級 ${SONG_LEVEL} 才能挑戰，請先到倉庫的「歌曲／歌詞」查看解鎖說明。`); return; }
+    if (it.type === 'lyrics') await resolveSongSource(it); else songSrc = null;
   }
   $('resultModal').style.display = 'none';
-  requireEnglishIME(() => beginGame(reuse), () => {});
+  if (!reuse) { forcedMode = null; labTag = null; }
+  requireEnglishIME(() => labGoalThen(reuse, () => beginGame(reuse)), () => {});
 }
 function beginGame(reuse) {
   if (!reuse && !pickSentences()) { alert('這份文本沒有可練習的英文內容。'); return; }
-  if (reuse && songMeta) songPrepare(songMeta.item, songMeta.rate);
-  gameMode = $('modeSelect').value; completedBids = [];
-  currentSentenceIdx = 0; currentCharIdx = 0; totalTyped = 0; errors = 0; errorLogList = [];
+  if (reuse && songMeta && songSrc) songPrepare(songMeta.item, songMeta.rate);
+  gameMode = forcedMode || $('modeSelect').value; completedBids = [];
+  currentSentenceIdx = 0; currentCharIdx = 0; totalTyped = 0; errors = 0; errorLogList = []; hitCount = {}; errWeighted = 0; errTypeCounts = {}; lastErr = null; errNotice = false;
   isPlaying = true; paused = false; hasStartedTyping = false; startTime = null; stopTimer();
   lastKeyAt = Date.now(); clearInterval(idleTimer); idleTimer = setInterval(idleCheck, 1000);
   $('wpmVal').textContent = '0'; $('accVal').textContent = '100%';
@@ -1044,12 +1335,13 @@ function beginGame(reuse) {
   $('playScreen').style.display = 'block'; $('pauseModal').style.display = 'none';
   setNotice(songAudio ? '按下第一個按鍵後，音樂與計時才會開始。' : '英文輸入法已確認；按下第一個按鍵後才開始計時。', false);
   logAct('start', gameSource);
+  labBegin();
   renderLines(); updateStats();
 }
 function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
 function setNotice(m, w) { $('inputMethodNotice').textContent = m; $('inputMethodNotice').classList.toggle('warn', !!w); }
 function idleCheck() {
-  if (!isPlaying || paused) return;
+  if (!isPlaying || paused || (dev.on && dev.noIdle)) return;
   const lim = hasStartedTyping ? IDLE_PLAY_MS : IDLE_START_MS, idle = Date.now() - lastKeyAt;
   if (idle >= lim) { endGame('停留太久，本次不計入成績', true, true); return; }
   if (idle >= lim - 10000) setNotice(`已停留 ${Math.floor(idle / 1000)} 秒，再 ${Math.ceil((lim - idle) / 1000)} 秒沒有輸入將不記錄本次成績！`, true);
@@ -1060,11 +1352,11 @@ function renderLines() {
   activeSentences.forEach((it, idx) => {
     let c = '';
     if (idx < currentSentenceIdx) c = `<span class="char-done">${esc(it.text)}</span>`;
-    else if (idx === currentSentenceIdx) [...it.text].forEach((ch, i) => { c += `<span class="${i < currentCharIdx ? 'char-done' : i === currentCharIdx ? 'char-current' : 'char-todo'}">${esc(ch)}</span>`; });
+    else if (idx === currentSentenceIdx) [...it.text].forEach((ch, i) => { c += `<span class="${i < currentCharIdx ? 'char-done' : i === currentCharIdx ? 'char-current' : 'char-todo'}">${i === currentCharIdx && ch === ' ' ? '␣' : esc(ch)}</span>`; });
     else c = `<span class="char-todo">${esc(it.text)}</span>`;
     h += `<div class="lyric-line ${idx === currentSentenceIdx ? 'active' : ''}">${c}</div>`;
   });
-  $('lyricsContainer').innerHTML = h; centerActive(); setTimeout(centerActive, 320);
+  $('lyricsContainer').innerHTML = h; centerActive(); setTimeout(centerActive, 320); labHint();
 }
 function centerActive() {
   const box = $('lyricsContainer'), a = box.querySelector('.lyric-line.active'); if (!a) return;
@@ -1076,7 +1368,7 @@ function updateStats() {
   if (gameMode === 'timeAttack') { const left = Math.max(0, timeLimit - sec); $('timeVal').textContent = left + 's'; if (left <= 0) { endGame('限時到！挑戰結算'); return; } }
   else $('timeVal').textContent = sec + 's';
   if (ms > 0) $('wpmVal').textContent = Math.round((totalTyped / 5) / (ms / 60000));
-  if (totalTyped + errors > 0) $('accVal').textContent = Math.round(totalTyped / (totalTyped + errors) * 100) + '%';
+  if (totalTyped + errWeighted > 0) $('accVal').textContent = Math.round(totalTyped / (totalTyped + errWeighted) * 100) + '%';
 }
 function wordAt(text, i) { let s = i, e = i; while (s > 0 && text[s - 1] !== ' ') s--; while (e < text.length && text[e] !== ' ') e++; return text.slice(s, e).replace(/[.,!?;:'"()]/g, ''); }
 function forceEndGame() { if (isPlaying) endGame('已強制結束挑戰', true); }
@@ -1091,7 +1383,7 @@ function returnHomeAfterResult() { $('playScreen').style.display = 'none'; $('re
 let songAudio = null, songWin = [], songWaiting = false, songTimer = null, songMeta = null;
 function songPrepare(item, rate) {
   songStop(); songMeta = { item, rate };
-  songAudio = new Audio(item.meta.previewUrl); songAudio.preload = 'auto';
+  songAudio = new Audio(songSrc.url); songAudio.preload = 'auto';
   songAudio.playbackRate = rate; songAudio.preservesPitch = true;
   songAudio.addEventListener('loadedmetadata', songWindows); songAudio.addEventListener('error', () => { setNotice('歌曲載入失敗，改為一般文本挑戰。', true); songStop(); });
   songWaiting = false;
@@ -1099,8 +1391,9 @@ function songPrepare(item, rate) {
 function songWindows() {
   if (!songAudio) return;
   const dur = songAudio.duration && isFinite(songAudio.duration) ? songAudio.duration : 30;
-  const lens = activeSentences.map(s => s.text.length), sum = lens.reduce((a, b) => a + b, 0) || 1;
-  let acc = 0; songWin = lens.map(l => (acc += dur * l / sum));
+  if (songTimes) { songWin = songTimes.map((t, i) => i + 1 < songTimes.length ? songTimes[i + 1] : dur); return; }
+  const intro = songKind === 'full' ? Math.min(songIntroSec, dur * 0.8) : 0, lens = activeSentences.map(s => s.text.length), sum = lens.reduce((a, b) => a + b, 0) || 1;
+  let acc = 0; songWin = lens.map(l => intro + (acc += (dur - intro) * l / sum));
 }
 function songStop() { if (songAudio) { songAudio.pause(); songAudio = null; } clearInterval(songTimer); songTimer = null; songWaiting = false; songWin = [];}
 function songStart() {
@@ -1148,24 +1441,27 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
   cleanupGame();
   const ms = startTime ? Date.now() - startTime : 0, secs = Math.round(ms / 1000);
   const wpm = ms > 0 ? Math.round((totalTyped / 5) / (ms / 60000)) : 0;
-  const acc = totalTyped + errors > 0 ? Math.round(totalTyped / (totalTyped + errors) * 100) : 100;
+  const acc = totalTyped + errWeighted > 0 ? Math.round(totalTyped / (totalTyped + errWeighted) * 100) : 100;
   let record = '', extra = '';
   if (noRecord) record = '⏱ 停留過久，本次不記錄';
   else if (totalTyped >= 5) {
-    history.push({ t: Date.now(), mode: gameMode, wpm, acc, chars: totalTyped, errors, secs, src: gameSource, forced }); saveHist();
-    errorLogList.forEach(e => { const k = e.targetChar; playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 1; });
+    history.push({ t: Date.now(), mode: gameMode, wpm, acc, chars: totalTyped, errors, secs, src: gameSource, forced, types: { ...errTypeCounts }, lab: labSessionInfo() }); saveHist(); labLastRec = history[history.length - 1];
+    errorLogList.filter(e => ERR_TYPES[e.type] && ERR_TYPES[e.type].weak).forEach(e => { const k = e.targetChar; playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 1; });
+    Object.keys(hitCount).forEach(k => { if (playerData.keyErrors[k]) { const v = playerData.keyErrors[k] - Math.floor(hitCount[k] / 10); if (v > 0) playerData.keyErrors[k] = v; else delete playerData.keyErrors[k]; } });
     if (!forced && wpm > playerData.maxWpm) { playerData.maxWpm = wpm; record = '🎉 新的最高紀錄！'; }
-    // 內建名句計次與解鎖
+    // 內建文章計次與解鎖
     playerData.bcount = playerData.bcount || {};
-    completedBids.forEach(bid => {
-      playerData.bcount[bid] = (playerData.bcount[bid] || 0) + 1;
-      if (playerData.bcount[bid] >= UNLOCK_AFTER && !library.items.some(i => i.bid === bid)) {
-        const b = masterLibrary.find(x => x.id === bid);
-        library.items.push({ id: 'b_' + bid, bid, type: 'builtin', name: b.title, category: '名句收藏', text: b.text, source: b.source, zh: b.zh, intro: b.intro, created: Date.now(), updated: Date.now() });
-        extra += `<div style="color:var(--green)">🎁 解鎖名句「${esc(b.title)}」，已收進倉庫！</div>`; logAct('unlock', b.title);
-      }
-    });
+    const art = sessionBid && masterLibrary.find(x => x.id === sessionBid);
+    if (art) {
+      const total = activeSentences.reduce((a, s) => a + s.text.length, 0), got = library.items.some(i => i.bid === art.id), pct = Math.round(totalTyped / total * 100);
+      if (!got && totalTyped >= total * ARTICLE_RATIO) {
+        const n = playerData.bcount[art.id] = (playerData.bcount[art.id] || 0) + 1;
+        if (n >= UNLOCK_AFTER) { library.items.push(makeBuiltinItem(art)); extra += `<div style="color:var(--green)">🎁 解鎖文章「${esc(art.title)}」，已收進倉庫，可以隨時閱讀全文與重點詞彙！</div>`; logAct('unlock', art.title); }
+        else extra += `<div style="color:var(--cyan)">📖 文章「${esc(art.title)}」練習進度 ${n} / ${UNLOCK_AFTER}</div>`;
+      } else if (!got) extra += `<div class="note">這次打了文章的 ${pct}%，需要達到 ${Math.round(ARTICLE_RATIO * 100)}% 才算一次練習。</div>`;
+    }
     saveLib();
+    extra += labAfterSession(acc, wpm, forced);
     const levelAfter = getLevel();
     if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！</div>`;
     if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始，比較容易跟上，也更有成就感。</div>`; logAct('unlock', '自選歌曲'); }
@@ -1177,11 +1473,15 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
   $('resultGrid').innerHTML = cell('WPM', wpm) + cell('正確率', acc + '%') + cell('打字數', totalTyped) + cell('誤按', errors) + cell('用時', secs + ' 秒') + cell('', record);
   $('resultSource').textContent = '文本：' + gameSource;
   $('resultExtra').innerHTML = extra;
+  $('labReflect').innerHTML = ''; $('labReviewWrap').innerHTML = '';
+  if (totalTyped >= 5 && !noRecord) labRenderResult(acc, wpm, forced);
   const agg = {};
-  errorLogList.forEach(e => { const k = e.word + '|' + e.targetChar + '|' + e.wrongChar; (agg[k] = agg[k] || { ...e, n: 0 }).n++; });
-  const list = Object.values(agg);
+  errorLogList.forEach(e => { const k = e.word + '|' + e.targetChar + '|' + e.wrongChar + '|' + e.type; (agg[k] = agg[k] || { ...e, n: 0 }).n++; });
+  const list = Object.values(agg), tsum = Object.entries(errTypeCounts).sort((x, y) => y[1] - x[1]);
   $('errorStatsBox').style.display = list.length ? 'block' : 'none';
-  $('errorTagList').innerHTML = list.slice(0, 30).map(i => `<div class="err-tag"><span>「${esc(i.word)}」應打 <b style="color:var(--green)">${esc(i.targetChar === ' ' ? 'Space' : i.targetChar)}</b> 誤按 <b style="color:var(--red)">${esc(i.wrongChar === ' ' ? 'Space' : i.wrongChar)}</b>${i.n > 1 ? ` ×${i.n}` : ''}</span><span style="color:var(--cyan)">${fingerOfChar(i.targetChar)}</span></div>`).join('');
+  const typeHtml = tsum.map(([k, n]) => `<div class="err-tag"><span><b style="color:var(--amber)">${ERR_TYPES[k].label}</b> ×${n}${ERR_TYPES[k].weight < 1 ? `（每次計 ${ERR_TYPES[k].weight}）` : ''}</span><span class="note">${ERR_TYPES[k].tip}</span></div>`).join('');
+  $('errorTagList').innerHTML = typeHtml + `<p class="note" style="margin:6px 0">正確率依失誤類型計算：手滑、連按、漏打、符號 Shift 只算半個失誤；同一處重複按同一個錯鍵只算一次。</p><h3 style="margin:8px 0 4px">逐字紀錄</h3>` +
+    list.slice(0, 30).map(i => `<div class="err-tag"><span>「${esc(i.word)}」應打 <b style="color:var(--green)">${esc(i.targetChar === ' ' ? 'Space' : i.targetChar)}</b> 誤按 <b style="color:var(--red)">${esc(i.wrongChar === ' ' ? 'Space' : i.wrongChar)}</b>${i.n > 1 ? ` ×${i.n}` : ''}　<span class="note">${ERR_TYPES[i.type] ? ERR_TYPES[i.type].label : ''}</span></span><span style="color:var(--cyan)">${fingerOfChar(i.targetChar)}</span></div>`).join('');
   $('resultModal').style.display = 'flex';
 }
 function gameKey(e) {
@@ -1195,16 +1495,31 @@ function gameKey(e) {
   const it = activeSentences[currentSentenceIdx]; if (!it) { endGame(); return; }
   const ex = it.text[currentCharIdx];
   if (e.key === ex) {
+    lastErr = null; if (errNotice) { errNotice = false; setNotice('', false); }
+    hitCount[ex] = (hitCount[ex] || 0) + 1;
     playBeep(); currentCharIdx++; totalTyped++; renderLines();
     if (currentCharIdx >= it.text.length) {
-      if (it.bid && !completedBids.includes(it.bid)) completedBids.push(it.bid);
       currentSentenceIdx++; currentCharIdx = 0; songResume();
       if (currentSentenceIdx >= activeSentences.length) setTimeout(() => { if (isPlaying) endGame(gameMode === 'timeAttack' ? '挑戰完成！' : '恭喜完成全部文本！'); }, 150);
       else setTimeout(() => { if (isPlaying) renderLines(); }, 100);
     }
   } else {
-    errors++; errorLogList.push({ word: wordAt(it.text, currentCharIdx) || '標點', targetChar: ex, wrongChar: e.key });
-    document.body.classList.remove('shake-error'); void document.body.offsetWidth; document.body.classList.add('shake-error'); setTimeout(() => document.body.classList.remove('shake-error'), 300);
+    const type = classifyError(ex, e.key, it.text, currentCharIdx), word = wordAt(it.text, currentCharIdx) || '標點';
+    const repeat = lastErr && lastErr.s === currentSentenceIdx && lastErr.i === currentCharIdx && lastErr.k === e.key;
+    lastErr = { s: currentSentenceIdx, i: currentCharIdx, k: e.key };
+    if (!repeat) { // 同一個位置重複按同一個錯誤鍵（例如 Caps Lock 開著一直重打）只算一次
+      errors++; errWeighted += ERR_TYPES[type].weight; errTypeCounts[type] = (errTypeCounts[type] || 0) + 1;
+      errorLogList.push({ word, targetChar: ex, wrongChar: e.key, type }); shakeScreen();
+    }
+    const nm = c => c === ' ' ? 'Space' : c; let msg;
+    if (type === 'case') { const caps = e.getModifierState && e.getModifierState('CapsLock'); msg = caps ? `⚠ Caps Lock 開著了！按一下 Caps Lock 關閉，再重打「${ex}」。（連續的大小寫錯誤只算一次）` : (/[A-Z]/.test(ex) ? `這裡要大寫「${ex}」：請按住 Shift 再按。` : `這裡是小寫「${ex}」：請確認 Shift 已放開、Caps Lock 是關的。`); }
+    else if (type === 'shift') msg = `符號「${ex}」要搭配 Shift（或多按了 Shift）：你按到同一顆鍵的另一個字元「${e.key}」。`;
+    else if (type === 'space') msg = ex === ' ' ? '這裡要按空白鍵（Space）。' : `這裡還不能按空白，下一個是「${ex}」。`;
+    else if (type === 'double') msg = `連按了同一個鍵「${nm(e.key)}」，放慢一點。`;
+    else if (type === 'skip') msg = `可能漏打或順序顛倒：你按了後面的「${nm(e.key)}」，這裡要先打「${ex}」。`;
+    else if (type === 'neighbor') msg = `手滑了：按到旁邊的「${nm(e.key)}」，目標是「${ex}」。`;
+    else msg = `字母記錯？目標是「${ex}」（單字「${word}」）。`;
+    setNotice(msg, true); errNotice = true;
   }
 }
 
@@ -1226,7 +1541,426 @@ window.addEventListener('blur', () => kbds.forEach(k => k.clear()));
 /* ================= 啟動 ================= */
 function tickClock() { $('clock').textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' }); }
 setInterval(tickClock, 15000); tickClock();
-function initApp() { startAuth(); }
+/* ================= 學習心理學實驗室 =================
+   依據《學習心理學》教材轉成可試驗的設計。每個實驗預設關閉、可單獨開關；
+   開啟狀態會記在每場成績裡，用來做「關閉 vs 開啟」的前後比較。
+   正式上線若不想保留，把 LAB_ENABLED 改成 false 即可完全隱藏。 */
+const LAB_ENABLED = true;
+const LAB_EXPS = {
+  scaffold: { icon: '🪜', title: '指法提示鷹架（自動淡出）',
+    basis: '第 7 章「提示與淡出」、第 10 章「鷹架：依表現調整並逐步淡出」、第 8 章「程序知識：認知→聯結→自動化」',
+    idea: '挑戰時在下方顯示鍵盤並標出下一個要按的鍵。準確率穩定後，提示自動減少（彩色手指提示 → 只標下一鍵 → 不提示）；並且每 5 場安排一場「無提示檢核」，確認你能獨立完成，而不是只會跟著提示打。',
+    hypo: '提示逐步淡出，比一直依賴提示更能讓你在「無提示」時維持準確率。',
+    metric: '「無提示檢核場」的準確率與 WPM（對照沒開實驗時的場次）；提示等級下降的速度。' },
+  goals: { icon: '🎯', title: '目標與反思循環',
+    basis: '第 11 章「自我調整：前思考→表現→反思」、第 12 章「目標要具體、適度困難、近期有回饋」「歸因與回饋」、第 12 章「精熟目標」',
+    idea: '每場開始前，依你最近的表現提出略高於現況的具體目標（準確率、速度或某個弱鍵）並選一個策略；結束後對照目標、自評難度，未達成時選擇原因，系統會給可以調整的下一步。只和自己過去比，沒有排行榜。',
+    hypo: '有具體、略有挑戰的目標與反思，會讓準確率或進步幅度比單純練習更好。',
+    metric: '目標達成率、有／無目標場次的準確率差異、自評難度分布。' },
+  review: { icon: '🔁', title: '失誤複盤小練習',
+    basis: '第 15 章「錯誤分析把答案轉為學習材料」、第 8 章「提取練習：失敗後立即取得回饋可校正」、第 7 章「新策略初期給頻繁、具資訊的回饋」',
+    idea: '結算後可立刻做約 30 秒的「複盤小練習」：把剛剛打錯的單字、弱鍵重新打對，趁還記得的時候修正。',
+    hypo: '立刻補救剛才的錯，比直接開始下一場更能減少同樣的失誤再出現。',
+    metric: '複盤練習的準確率、完成率，以及之後場次的失誤是否減少。' },
+  spaced: { icon: '📅', title: '間隔複習「今日練習」',
+    basis: '第 8 章「提取練習、分散練習、交錯練習」「有效練習要集中改善弱點」',
+    idea: '把你的弱鍵放進「間隔複習箱」：答對就把下次複習拉長（1→3→7→14 天），答錯就回到明天。首頁顯示「今日練習」，把到期的弱鍵和已解鎖文章的重點單字交錯出題。',
+    hypo: '分散、交錯的複習，比一次練很多更能讓弱鍵長期保持正確。',
+    metric: '弱鍵「畢業」數量、到期弱鍵的準確率、弱鍵清單縮短的速度。' }
+};
+let labSess = null, labTag = null, forcedMode = null, labKb = null, labGoal = null, labLastRec = null, labGoalCb = null, labGoalSel = -1, labStratSel = '';
+const labL = () => playerData.lab;
+const labOn = id => LAB_ENABLED && !!(labL() && labL().flags[id]);
+const mean = (a, k) => a.length ? a.reduce((s, h) => s + (+h[k] || 0), 0) / a.length : 0;
+function labSetFlag(id, v) { labL().flags[id] = !!v; if (!v && labL().plan && labL().plan.id === id) labL().plan = null; saveProfile(); renderLab(); }
+
+/* ---- 每場開始 ---- */
+function labBegin() {
+  const L = labL(), on = LAB_ENABLED ? Object.keys(L.flags).filter(k => L.flags[k]) : [];
+  labSess = { on, hint: 0, check: false, drill: !!(labTag && labTag.drill), today: !!(labTag && labTag.today), goal: labGoal };
+  const wrap = $('labKbdWrap'), chip = $('labGoalChip');
+  if (labOn('scaffold')) {
+    const n = history.filter(h => h.lab && h.lab.on && h.lab.on.includes('scaffold') && !h.forced).length;
+    labSess.check = n > 0 && (n + 1) % 5 === 0;
+    labSess.hint = labSess.check ? 0 : L.hint;
+  }
+  if (labSess.hint > 0) {
+    if (!labKb) labKb = buildKeyboard($('labKbd'));
+    $('labKbd').classList.toggle('kbd-plain', labSess.hint === 1);
+    wrap.style.display = 'block'; labKb.clear();
+  } else wrap.style.display = 'none';
+  if (labSess.check) setNotice('🔎 這場是「無提示檢核」：不顯示提示，看看你能不能獨立完成。', false);
+  if (labGoal) { chip.style.display = 'block'; chip.textContent = `🎯 目標：${labGoal.label}${labGoal.strategy ? '　｜　策略：' + labGoal.strategy : ''}`; } else chip.style.display = 'none';
+}
+function labHint() {
+  if (!labSess || !labSess.hint || !labKb) return;
+  const it = activeSentences[currentSentenceIdx], ch = it && it.text[currentCharIdx];
+  labKb.hint(ch ? codesForChar(ch) : []);
+}
+function labSessionInfo() { return labSess ? { on: labSess.on, hint: labSess.hint, check: labSess.check, drill: labSess.drill, today: labSess.today, goal: labSess.goal ? { type: labSess.goal.type, target: labSess.goal.target, key: labSess.goal.key || null, strategy: labSess.goal.strategy || '' } : null } : null; }
+
+/* ---- 目標（前思考） ---- */
+function labSuggestGoals() {
+  const rec = history.filter(h => !h.forced && h.chars >= 20).slice(-5), adj = labL().adj || 0;
+  const avgAcc = rec.length ? Math.round(mean(rec, 'acc')) : 88, avgW = rec.length ? Math.round(mean(rec, 'wpm')) : 15;
+  const out = [
+    { type: 'acc', target: Math.max(80, Math.min(99, avgAcc + 2 + adj)), why: `近 ${rec.length || 0} 場平均 ${avgAcc}%。目標只比現況高一點，才摸得到。` },
+    { type: 'wpm', target: Math.max(8, avgW + 2 + adj), why: `近 ${rec.length || 0} 場平均 ${avgW} WPM。為了不犧牲準確度，準確率也要 ≥ 85% 才算達成。` }
+  ];
+  out[0].label = `準確率 ≥ ${out[0].target}%`; out[1].label = `速度 ≥ ${out[1].target} WPM（且準確率 ≥ 85%）`;
+  const wk = weakKeys(1)[0];
+  if (wk) out.push({ type: 'key', key: wk, target: 1, label: `弱鍵「${wk === ' ' ? 'Space' : wk}」失誤 ≤ 1 次`, why: '把注意力集中在你最常錯的一個鍵。' });
+  return out;
+}
+const LAB_STRATS = ['看準再打（放慢一點）', '手指打完回基準位', '專注在弱鍵', '先求準，再求快'];
+function labGoalThen(reuse, cb) {
+  labGoal = null;
+  if (!labOn('goals') || (labTag && labTag.drill)) { cb(); return; }
+  labGoalCb = cb; labGoalSel = -1; labStratSel = ''; labGoalRender(); $('goalModal').style.display = 'flex';
+}
+function labGoalRender() {
+  const gs = labSuggestGoals();
+  $('goalBody').innerHTML = `<p class="note">開始前先想一下：這一場你想做到什麼？（只和你自己的過去比）</p>` +
+    gs.map((g, i) => `<button class="btn goal-opt ${labGoalSel === i ? 'on' : ''}" onclick="labGoalSel=${i};labGoalRender()"><b>${esc(g.label)}</b><br><span class="note">${esc(g.why)}</span></button>`).join('') +
+    `<p class="note" style="margin-top:10px">選一個策略（選填）：</p><div class="row-actions" style="margin:4px 0">${LAB_STRATS.map((s, i) => `<button class="btn sm ${labStratSel === s ? 'on' : ''}" onclick="labStratSel=LAB_STRATS[${i}];labGoalRender()">${esc(s)}</button>`).join('')}</div>`;
+}
+function labGoalGo(useGoal) {
+  const gs = labSuggestGoals();
+  labGoal = useGoal && labGoalSel >= 0 ? { ...gs[labGoalSel], strategy: labStratSel } : null;
+  $('goalModal').style.display = 'none';
+  const cb = labGoalCb; labGoalCb = null; if (cb) cb();
+}
+function labGoalEval(g, acc, wpm) {
+  if (!g) return null;
+  if (g.type === 'acc') return { ok: acc >= g.target, value: acc + '%' };
+  if (g.type === 'wpm') return { ok: wpm >= g.target && acc >= 85, value: `${wpm} WPM／${acc}%` };
+  const n = errorLogList.filter(e => e.targetChar === g.key).length, hit = hitCount[g.key] || 0;
+  if (hit + n < 3) return { ok: null, value: '本場很少遇到這個鍵' };
+  return { ok: n <= g.target, value: n + ' 次' };
+}
+
+/* ---- 每場結束 ---- */
+function labAfterSession(acc, wpm, forced) {
+  let html = ''; if (!labSess || !labLastRec) return html;
+  const L = labL(), rec = labLastRec, S = labSess, sc = h => h.lab && h.lab.on && h.lab.on.includes('scaffold') && !h.forced && h !== rec;
+  if (labOn('scaffold') && !forced) {
+    if (S.check) {
+      const hinted = history.filter(h => sc(h) && !h.lab.check && h.lab.hint > 0).slice(-3), avg = hinted.length ? Math.round(mean(hinted, 'acc')) : null;
+      html += `<div style="color:var(--cyan)">🔎 無提示檢核：準確率 ${acc}%、${wpm} WPM${avg !== null ? `（有提示時平均 ${avg}%）` : ''}。${avg !== null && acc < avg - 5 ? ' 沒提示時明顯下降，提示等級先維持不變。' : ' 看起來你已經能獨立完成。'}</div>`;
+    } else if (S.hint > 0) {
+      const recent = history.filter(h => sc(h) && !h.lab.check && h.lab.hint === S.hint).slice(-1);
+      if (recent.length === 1 && recent[0].acc >= 95 && acc >= 95) { L.hint = S.hint - 1; html += `<div style="color:var(--green)">🪜 連續兩場準確率 ≥ 95%：提示等級 ${S.hint} → ${L.hint}${L.hint === 0 ? '（提示已全部淡出！之後每 5 場仍會做一次獨立檢核）' : ''}。</div>`; }
+      else if (acc < 88 && S.hint < 2) { L.hint = S.hint + 1; html += `<div style="color:var(--amber)">🪜 準確率 ${acc}%：提示等級 ${S.hint} → ${L.hint}，先多一點支持。</div>`; }
+    } else if (acc < 88) { L.hint = 1; html += `<div style="color:var(--amber)">🪜 沒有提示時準確率 ${acc}%：先恢復「只標下一鍵」的提示。</div>`; }
+  }
+  if (S.goal) {
+    const r = labGoalEval(S.goal, acc, wpm); rec.lab.goalResult = r;
+    if (r && r.ok !== null) {
+      L.goalLog = (L.goalLog || []).concat(r.ok).slice(-10);
+      const last2 = L.goalLog.slice(-2);
+      if (last2.length === 2 && last2.every(x => x === true)) L.adj = Math.min(4, (L.adj || 0) + 1);
+      if (last2.length === 2 && last2.every(x => x === false)) L.adj = Math.max(-4, (L.adj || 0) - 1);
+    }
+  }
+  if (labOn('spaced')) html += labBoxUpdate();
+  html += labPlanTick(rec);
+  saveProfile(); saveHist();
+  return html;
+}
+function labRenderResult(acc, wpm, forced) {
+  const reflect = $('labReflect'), rv = $('labReviewWrap'); reflect.innerHTML = ''; rv.innerHTML = '';
+  if (!labSess || !labLastRec || forced) return;
+  const rec = labLastRec;
+  if (labOn('goals')) {
+    let h = '<div class="dialog" style="border-color:var(--green)"><b style="color:var(--amber)">🎯 反思</b><br>';
+    const r = rec.lab.goalResult;
+    if (labSess.goal) h += r ? `目標「${esc(labSess.goal.label)}」：${r.ok === null ? '這場沒機會判斷（' + esc(r.value) + '）' : r.ok ? '<b style="color:var(--green)">✔ 達成</b>' : '<b style="color:var(--red)">✘ 未達成</b>'}　本場結果：${esc(r.value)}<br>` : '';
+    h += `<span class="note">這場的難度對你來說：</span> <span id="labRate"><button class="btn sm" onclick="labRate('easy')">太簡單</button> <button class="btn sm" onclick="labRate('ok')">剛剛好</button> <button class="btn sm" onclick="labRate('hard')">太難</button></span>`;
+    if (r && r.ok === false) h += `<br><span class="note">沒達成的主要原因是？</span> <span id="labAttr"><button class="btn sm" onclick="labAttr('strategy')">方法／策略</button> <button class="btn sm" onclick="labAttr('focus')">專注度</button> <button class="btn sm" onclick="labAttr('difficulty')">目標太難</button> <button class="btn sm" onclick="labAttr('luck')">運氣</button></span>`;
+    h += '<div id="labReflectMsg" class="note" style="margin-top:6px"></div></div>';
+    reflect.innerHTML = h;
+  }
+  if (labOn('review') && errorLogList.length) {
+    const lines = labReviewLines();
+    if (lines.length) rv.innerHTML = `<div class="row-actions" style="margin:8px 0"><button class="btn" onclick="labReviewStart()">🔁 複盤小練習（把剛剛打錯的立刻打對）</button></div>`;
+  }
+}
+function labRate(v) {
+  const rec = labLastRec; if (!rec) return; rec.lab.rating = v; const L = labL();
+  if (v === 'easy') L.adj = Math.min(4, (L.adj || 0) + 1); if (v === 'hard') L.adj = Math.max(-4, (L.adj || 0) - 1);
+  $('labRate').innerHTML = `<b style="color:var(--cyan)">${{ easy: '太簡單 → 下次目標會高一點', ok: '剛剛好 → 目標維持', hard: '太難 → 下次目標會低一點' }[v]}</b>`;
+  saveProfile(); saveHist();
+}
+function labAttr(v) {
+  const rec = labLastRec; if (!rec) return; rec.lab.attr = v;
+  const top = Object.entries(errTypeCounts).sort((a, b) => b[1] - a[1])[0], T = top && ERR_TYPES[top[0]];
+  const msg = {
+    strategy: `好，從方法下手最有用。${T ? `這場最多的是「${T.label}」：${T.tip}` : '下次試著把一個策略（例如先看準再打）貫徹整場。'}`,
+    focus: '專注可以用做法來支撐：把目標縮小，只在每一個字按下前看準它；覺得分心時，暫停一下再繼續也沒關係。',
+    difficulty: '目標有可能設太高了，已記錄，下次會調低一些。' ,
+    luck: `運氣也許有一點影響，但這場${T ? `有 ${top[1]} 次「${T.label}」，那是可以調整的：${T.tip}` : '你還是有可以調整的地方：試著放慢一點、看準再打。'}`
+  }[v];
+  if (v === 'difficulty') labL().adj = Math.max(-4, (labL().adj || 0) - 1);
+  $('labAttr').innerHTML = `<b style="color:var(--cyan)">${{ strategy: '方法／策略', focus: '專注度', difficulty: '目標太難', luck: '運氣' }[v]}</b>`;
+  $('labReflectMsg').textContent = msg; saveProfile(); saveHist();
+}
+
+/* ---- 失誤複盤 ---- */
+function labReviewLines() {
+  const words = [...new Set(errorLogList.filter(e => ['spelling', 'neighbor', 'skip', 'double'].includes(e.type) && e.word && /^[A-Za-z']+$/.test(e.word)).map(e => e.word.toLowerCase()))].slice(0, 6);
+  const lines = words.map(w => `${w} ${w} ${w}`);
+  const chars = [...new Set(errorLogList.filter(e => ERR_TYPES[e.type] && ERR_TYPES[e.type].weak).map(e => e.targetChar))].slice(0, 3);
+  if (chars.length) buildWeakDrill(chars, chars.length).forEach(l => lines.push(l));
+  return lines.length ? shuffle(lines) : [];
+}
+function labReviewStart() { const lines = labReviewLines(); if (!lines.length) return; requireEnglishIME(() => labStartLines(lines, '失誤複盤', { drill: true }), () => {}); }
+
+/* ---- 間隔複習 ---- */
+const BOX_DAYS = [1, 3, 7, 14];
+function labRegisterWeak() { const L = labL(), now = Date.now(); Object.entries(playerData.keyErrors || {}).forEach(([k, v]) => { if (k !== ' ' && v >= 2 && !L.box[k]) L.box[k] = { box: 1, due: now }; }); }
+function labDueKeys() { labRegisterWeak(); const now = Date.now(); return Object.entries(labL().box).filter(([k, b]) => b.due <= now).sort((a, b) => a[1].box - b[1].box).map(e => e[0]); }
+function labBoxUpdate() {
+  const L = labL(), now = Date.now(), errCnt = {}; let html = '';
+  errorLogList.forEach(e => { errCnt[e.targetChar] = (errCnt[e.targetChar] || 0) + 1; });
+  labRegisterWeak();
+  Object.keys(L.box).forEach(k => {
+    const hit = hitCount[k] || 0, err = errCnt[k] || 0, n = hit + err; if (n < 5) return;
+    const b = L.box[k], acc = hit / n;
+    if (acc >= 0.9) {
+      if (now >= b.due) { b.box++; if (b.box > BOX_DAYS.length) { delete L.box[k]; L.grad = (L.grad || 0) + 1; html += `<div style="color:var(--green)">🎓 弱鍵「${esc(k === ' ' ? 'Space' : k)}」已畢業！</div>`; return; } b.due = now + BOX_DAYS[b.box - 1] * 864e5; html += `<div style="color:var(--cyan)">📅 「${esc(k)}」答對了，下次複習拉長到 ${BOX_DAYS[b.box - 1]} 天後。</div>`; }
+    } else { b.box = 1; b.due = now + 864e5; html += `<div style="color:var(--amber)">📅 「${esc(k)}」這場正確率 ${Math.round(acc * 100)}%，明天再複習一次。</div>`; }
+  });
+  return html;
+}
+function labTodayLines(keys) {
+  const lines = []; keys.slice(0, 4).forEach(k => buildWeakDrill([k], 2).forEach(l => lines.push(l)));
+  const vocab = []; library.items.filter(i => i.type === 'builtin' && i.bid).forEach(i => { const m = masterLibrary.find(x => x.id === i.bid); if (m && m.vocab) m.vocab.forEach(v => vocab.push(v[0])); });
+  if (vocab.length >= 4) for (let i = 0; i < 2; i++) lines.push(shuffle([...vocab]).slice(0, 6).join(' '));
+  return shuffle(lines);
+}
+function labTodayStart() {
+  const keys = labDueKeys(); if (!keys.length) { alert('今天沒有到期的複習，明天再來！'); return; }
+  requireEnglishIME(() => labStartLines(labTodayLines(keys), '今日練習（間隔複習）', { today: true }), () => {});
+}
+function labRenderHome() {
+  if (!labOn('spaced')) return;
+  const L = labL(), due = labDueKeys(), now = Date.now(), nm = k => k === ' ' ? 'Space' : k;
+  const chips = Object.entries(L.box).map(([k, b]) => `<span class="tag" style="background:${b.due <= now ? 'var(--amber)' : 'var(--hi)'};color:${b.due <= now ? '#000' : '#fff'};margin:2px">${esc(nm(k))}・第 ${b.box} 箱${b.due <= now ? '・到期' : ''}</span>`).join('') || '<span class="note">目前沒有需要複習的弱鍵。多打幾場，系統會自動把常錯的鍵放進來。</span>';
+  const html = `<div class="win" style="margin-top:16px"><div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">TODAY.PLN — 今日練習（實驗：間隔複習）</span></div><div class="win-body">
+    <div style="margin-bottom:8px">${chips}</div>
+    <p class="note">已畢業的弱鍵：${L.grad || 0} 個。今天到期：${due.length ? due.map(k => esc(nm(k))).join('、') : '沒有'}。</p>
+    <div class="row-actions"><button class="btn primary" onclick="labTodayStart()" ${due.length ? '' : 'disabled'}>▶ 開始今日練習（交錯出題）</button></div></div></div>`;
+  const first = $('pageHome').firstElementChild; if (first) first.insertAdjacentHTML('afterend', html);
+}
+function renderHome() { renderHomeBase(); labRenderHome(); }
+
+/* ---- 以自訂行數開始一場 ---- */
+function labStartLines(lines, source, tag) {
+  if (isPlaying) return;
+  songStop(); songMeta = null; songSrc = null; songKind = null; songTimes = null; sessionBid = null;
+  forcedMode = 'weak'; labTag = tag; labGoal = null; activeSentences = lines.map(text => ({ text, source })); gameSource = source;
+  $('resultModal').style.display = 'none';
+  beginGame(true);
+}
+
+/* ---- ABA 式試驗：先基線 5 場（關閉），再開啟 5 場 ---- */
+function labPlanStart(id) { const L = labL(); L.flags[id] = false; L.plan = { id, phase: 'A', done: 0 }; saveProfile(); renderLab(); }
+function labPlanStop() { labL().plan = null; saveProfile(); renderLab(); }
+function labPlanTick(rec) {
+  const L = labL(), p = L.plan; if (!p || rec.lab.drill || rec.forced) return '';
+  rec.lab.plan = { id: p.id, phase: p.phase }; p.done++;
+  if (p.phase === 'A' && p.done >= 5) { p.phase = 'B'; p.done = 0; L.flags[p.id] = true; return `<div style="color:var(--cyan)">🧪 基線 5 場完成！接下來 5 場會自動開啟「${esc(LAB_EXPS[p.id].title)}」。</div>`; }
+  if (p.phase === 'B' && p.done >= 5) { p.phase = 'done'; return `<div style="color:var(--green)">🧪 試驗完成！到「實驗室」看前後比較，再決定要不要納入。</div>`; }
+  return `<div class="note">🧪 試驗進度：${p.phase === 'A' ? '基線（關閉）' : '開啟'} ${p.done} / 5</div>`;
+}
+
+/* ---- 報告 ---- */
+function labGroups(id) {
+  const rec = history.filter(h => !h.forced && h.chars >= 20 && !(h.lab && h.lab.drill)).slice(-60);
+  const isOn = h => h.lab && h.lab.on && h.lab.on.includes(id);
+  return { on: rec.filter(h => isOn(h) && !(h.lab && h.lab.check)), off: rec.filter(h => !isOn(h)), chk: rec.filter(h => h.lab && h.lab.check) };
+}
+function labVerdict(a, b, minA, minB) {
+  if (a.length < minA || b.length < minB) return { tag: '樣本不足', color: 'var(--dim)', txt: `需要「開啟」至少 ${minA} 場、「對照」至少 ${minB} 場才有參考價值（目前 ${a.length} / ${b.length}）。` };
+  const dAcc = mean(a, 'acc') - mean(b, 'acc'), dW = mean(a, 'wpm') - mean(b, 'wpm');
+  if (dAcc >= 2 && dW >= -2) return { tag: '傾向有效', color: 'var(--green)', txt: `準確率 +${dAcc.toFixed(1)} 點，速度 ${dW >= 0 ? '+' : ''}${dW.toFixed(1)} WPM。可以考慮納入，並再多觀察幾場。` };
+  if (dAcc <= -2 || dW <= -4) return { tag: '可能有負面影響', color: 'var(--red)', txt: `準確率 ${dAcc.toFixed(1)} 點，速度 ${dW.toFixed(1)} WPM。建議先不納入，或調整設計後再試。` };
+  return { tag: '無明顯差異', color: 'var(--amber)', txt: `準確率 ${dAcc >= 0 ? '+' : ''}${dAcc.toFixed(1)} 點，速度 ${dW >= 0 ? '+' : ''}${dW.toFixed(1)} WPM。可保留為「選用功能」，不必強制。` };
+}
+function labReport(id) {
+  const g = labGroups(id), L = labL(); let h = '';
+  const row = (name, a) => `<div class="err-tag"><span>${name}</span><span>${a.length} 場｜準確率 ${a.length ? Math.round(mean(a, 'acc')) : '–'}%｜${a.length ? Math.round(mean(a, 'wpm')) : '–'} WPM</span></div>`;
+  h += row('開啟時', g.on) + row('對照（沒開）', g.off);
+  let v;
+  if (id === 'scaffold') { h += row('無提示檢核場', g.chk); v = labVerdict(g.chk, g.off, 3, 8); }
+  else if (id === 'goals') {
+    const gl = history.filter(x => x.lab && x.lab.goalResult && x.lab.goalResult.ok !== null), ok = gl.filter(x => x.lab.goalResult.ok).length;
+    h += `<div class="err-tag"><span>目標達成率</span><span>${gl.length ? Math.round(ok / gl.length * 100) + '%（' + ok + ' / ' + gl.length + '）' : '–'}</span></div>`;
+    const rs = { easy: 0, ok: 0, hard: 0 }; history.forEach(x => x.lab && x.lab.rating && rs[x.lab.rating]++);
+    h += `<div class="err-tag"><span>自評難度</span><span>太簡單 ${rs.easy}｜剛好 ${rs.ok}｜太難 ${rs.hard}</span></div>`; v = labVerdict(g.on, g.off, 8, 8);
+  } else if (id === 'review') {
+    const dr = history.filter(x => x.lab && x.lab.drill); h += row('複盤小練習', dr); v = labVerdict(g.on, g.off, 8, 8);
+  } else {
+    const td = history.filter(x => x.lab && x.lab.today); h += row('今日練習', td);
+    h += `<div class="err-tag"><span>已畢業的弱鍵</span><span>${L.grad || 0} 個（目前在箱中 ${Object.keys(L.box).length} 個）</span></div>`; v = labVerdict(g.on, g.off, 8, 8);
+  }
+  h += `<div class="dialog" style="border-color:${v.color};margin-top:8px"><b style="color:${v.color}">初步結論：${v.tag}</b><br>${v.txt}</div>`;
+  return h;
+}
+function renderLab() {
+  const L = labL();
+  let h = `<div class="dialog"><b style="color:var(--amber)">這裡是什麼？</b><br>把《學習心理學》教材裡的原理，做成可以「先試再決定」的小實驗。每個實驗<b>預設關閉</b>，原本的遊戲不受影響；開啟後，系統會把「開啟／沒開」記在每一場成績裡，幫你比較前後差異。</div>
+  <details class="ref" style="margin:8px 0"><summary>設計原則（來自教材的提醒）</summary><div class="note" style="margin-top:6px;line-height:1.7">
+    <b style="color:var(--green)">採用</b>：具體、有資訊的回饋；只和自己比（精熟目標）；近期、略有挑戰的子目標；提示要逐步淡出並做獨立檢核；提取、分散、交錯練習；規劃→表現→反思的循環。<br>
+    <b style="color:var(--red)">避免</b>：抽獎式、不可預測的獎勵；連續打卡的壓力；公開排名；只用單一行為推論動機（所以用「自評」補足）；永遠不消失的提示。<br>
+    <b style="color:var(--amber)">解讀要小心</b>：這是你自己的前後比較，場次少、狀態會變，不能證明因果；教材也提醒不要把相關或小樣本當成因果。</div></details>`;
+  Object.entries(LAB_EXPS).forEach(([id, e]) => {
+    const on = !!L.flags[id], p = L.plan && L.plan.id === id ? L.plan : null;
+    h += `<div class="win" style="margin-top:14px"><div class="win-title"><span class="grow">${e.icon} ${esc(e.title)}</span></div><div class="win-body">
+      <label style="display:block;margin-bottom:6px"><input type="checkbox" ${on ? 'checked' : ''} onchange="labSetFlag('${id}',this.checked)"> <b>${on ? '已開啟' : '關閉中'}</b></label>
+      <p class="note"><b style="color:var(--amber)">依據</b>　${esc(e.basis)}</p>
+      <p style="margin:6px 0">${esc(e.idea)}</p>
+      <p class="note"><b style="color:var(--amber)">假設</b>　${esc(e.hypo)}<br><b style="color:var(--amber)">看什麼指標</b>　${esc(e.metric)}</p>
+      <div class="row-actions" style="margin:8px 0">${p ? `<span class="note">🧪 試驗中：${p.phase === 'A' ? '基線（關閉）' : p.phase === 'B' ? '開啟' : '已完成'} ${p.phase === 'done' ? '' : p.done + ' / 5'}</span><button class="btn sm" onclick="labPlanStop()">結束試驗</button>` : `<button class="btn sm" onclick="labPlanStart('${id}')">🧪 開始試驗（先 5 場關閉當基線 → 再 5 場開啟）</button>`}</div>
+      <div class="inset" style="padding:8px">${labReport(id)}</div></div></div>`;
+  });
+  $('labRoot').innerHTML = h;
+}
+
+function initApp() { applySettings(); document.body.classList.toggle('no-acct', !ACCOUNTS_ENABLED); startAuth(); if (DEV_ENABLED && /#dev$/i.test(location.hash)) devToggle(); }
+
+/* ================= 開發者模式 =================
+   暗號（在遊戲任何畫面）：方向鍵 ↑ ↑ ↓ ↓ ← → ← →（每鍵間隔 2 秒內）
+   開發者模式是「沙盒」：所有改動只存在記憶體，不會寫進真實存檔；結束時還原。 */
+const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight'];
+const ARROWS = ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+let konamiBuf = [], konamiLast = 0, devClicks = [];
+// 方式 1：方向鍵暗號。用實體按鍵代碼 e.code 判斷，中文輸入法開啟時（key 會變成 "Process"）也有效；
+// 中途夾雜其他按鍵（Shift 等）會被忽略。
+function konamiHandler(e) {
+  if (!DEV_ENABLED || e.repeat) return;
+  const name = ARROWS.includes(e.code) ? e.code : (ARROWS.includes(e.key) ? e.key : null);
+  if (!name) return;
+  const now = Date.now(); if (now - konamiLast > 3000) konamiBuf = []; konamiLast = now;
+  konamiBuf.push(name); konamiBuf = konamiBuf.slice(-KONAMI.length);
+  if (konamiBuf.length === KONAMI.length && konamiBuf.every((k, i) => k === KONAMI[i])) { konamiBuf = []; devToggle(); }
+}
+window.addEventListener('keydown', konamiHandler, true);
+// 方式 2：4 秒內連點標題 7 次（登入畫面的「TYPE95 英打練習室」或左上角視窗標題），滑鼠、觸控都可以
+document.addEventListener('click', e => {
+  if (!DEV_ENABLED || !e.target.closest || !e.target.closest('#authTitle, #sidebarLogo')) return;
+  const now = Date.now(); devClicks = devClicks.filter(t => now - t < 4000); devClicks.push(now);
+  if (devClicks.length >= 7) { devClicks = []; devToggle(); }
+});
+// 方式 3：網址尾巴加 #dev（例如 index.html#dev）
+window.addEventListener('hashchange', () => { if (DEV_ENABLED && /#dev$/i.test(location.hash) && !dev.on) devToggle(); });
+if (DEV_ENABLED) console.info('開發者模式：方向鍵 ↑↑↓↓←→←→、連點標題 7 次，或網址加 #dev');
+
+/* ================= 設定與備份 ================= */
+function renderSettings() {
+  $('setSound').checked = settings.sound; $('setVolume').value = settings.volume; $('setVolumeVal').textContent = settings.volume + '%';
+  $('setScan').checked = settings.scanlines; $('setDeco').checked = settings.deco; $('setShake').checked = settings.shake; $('setFont').value = settings.font;
+}
+function setSetting(k, v) { settings[k] = v; saveSettings(); applySettings(); if (k === 'volume') $('setVolumeVal').textContent = v + '%'; }
+function backupMsg(m, err) { const el = $('backupMsg'); el.textContent = m; el.style.color = err ? 'var(--red)' : 'var(--green)'; }
+function exportBackup() {
+  if (dev.on) return backupMsg('開發者模式中無法匯出，請先結束開發者模式。', true);
+  const data = { app: 'TYPE95', version: 1, exportedAt: new Date().toISOString(), profile: playerData, history, library, activity, tutorialCompleted: isTutorialCompleted(), settings };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })), a = document.createElement('a');
+  a.href = url; a.download = `type95-backup-${dayKey(Date.now())}.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  backupMsg(`已匯出：${history.length} 筆練習紀錄、倉庫 ${library.items.length} 項（音檔不含在內）。`);
+}
+async function importBackup(ev) {
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  if (dev.on) return backupMsg('開發者模式中無法匯入，請先結束開發者模式。', true);
+  if (f.size > 20 * 1024 * 1024) return backupMsg('備份檔太大（超過 20MB）。', true);
+  let d; try { d = JSON.parse(await f.text()); } catch (e) { return backupMsg('這不是有效的備份檔（無法解析）。', true); }
+  if (!d || d.app !== 'TYPE95' || !d.profile || typeof d.profile !== 'object' || !Array.isArray(d.history) || !d.library || !Array.isArray(d.library.items)) return backupMsg('備份檔格式不正確。', true);
+  if (!confirm(`匯入會「覆蓋」目前的所有進度。\n\n目前：${history.length} 筆紀錄、倉庫 ${library.items.length} 項\n備份檔：${d.history.length} 筆紀錄、倉庫 ${d.library.items.length} 項\n\n建議先匯出目前的資料備份。確定要匯入嗎？`)) return;
+  const items = d.library.items.filter(i => i && typeof i.id === 'string' && typeof i.name === 'string' && typeof i.text === 'string').slice(0, 500);
+  const hist = d.history.filter(h => h && isFinite(h.t) && isFinite(h.wpm) && isFinite(h.chars)).slice(-500);
+  const cats = Array.isArray(d.library.categories) ? d.library.categories.filter(c => typeof c === 'string').slice(0, 100) : [];
+  lsSet(K.profile, JSON.stringify(d.profile)); lsSet(K.hist, JSON.stringify(hist)); lsSet(K.lib, JSON.stringify({ items, categories: cats })); lsSet(K.act, JSON.stringify(Array.isArray(d.activity) ? d.activity.slice(-500) : []));
+  if (d.tutorialCompleted) lsSet(K.tut, 'true');
+  if (d.settings && typeof d.settings === 'object') { settings = { ...settings, ...d.settings }; saveSettings(); applySettings(); }
+  loadAll(); let lost = 0;
+  for (const it of library.items) { if (it.type === 'lyrics' && it.meta && it.meta.hasAudio) { let ok = false; try { ok = !!(await AudioStore.get(it.id)); } catch (e) {} if (!ok) { it.meta.hasAudio = false; lost++; } } }
+  saveLib(); refreshProfileUI(); renderSettings();
+  backupMsg(`匯入完成：${hist.length} 筆紀錄、倉庫 ${items.length} 項。` + (lost ? `有 ${lost} 首歌的音檔不在備份內，需要重新附上。` : ''));
+}
+function resetAllData() {
+  if (dev.on) return backupMsg('開發者模式中無法重設，請先結束開發者模式。', true);
+  if ((prompt('這會刪除所有練習紀錄、倉庫文本、解鎖進度與設定，且無法復原。\n建議先匯出備份。\n\n若確定，請輸入 RESET：') || '').trim() !== 'RESET') return;
+  library.items.filter(i => i.type === 'lyrics').forEach(i => AudioStore.del(i.id).catch(() => {}));
+  [K.profile, K.hist, K.lib, K.tut, K.act, SET_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  location.reload();
+}
+
+function devStatus(m) { $('devStatus').textContent = m; }
+function devRefresh() {
+  refreshProfileUI();
+  $('devLevelNow').textContent = 'Lv.' + getLevel();
+  if (isPlaying || !acct) return;
+  if (currentTab === 'home') renderHome();
+  else if (currentTab === 'library') renderLibrary();
+  else if (currentTab === 'game') { refreshLibSelect(); toggleModeSettings(); }
+  $('devLevelNow').textContent = 'Lv.' + getLevel();
+}
+function devToggle() {
+  if (!dev.on) {
+    dev.on = true; $('devBadge').style.display = 'block'; $('devPanel').style.display = 'block'; $('devNoIdle').checked = dev.noIdle;
+    $('devLevel').value = getLevel(); devStatus('已進入開發者模式：所有改動只存在記憶體，不會寫入真實存檔。');
+    if (acct && !isPlaying && currentTab === 'tutorial') switchTab('home');
+    devRefresh();
+  } else {
+    const p = $('devPanel'); p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  }
+}
+function devExit() {
+  dev.on = false; dev.level = null; dev.noIdle = false; dev.forceFirstRun = false;
+  $('devPanel').style.display = 'none'; $('devBadge').style.display = 'none';
+  AudioStore.mem.clear();
+  if (acct) { loadAll(); refreshProfileUI(); if (!isPlaying) switchTab(isTutorialCompleted() ? (currentTab === 'tutorial' ? 'home' : currentTab) : 'tutorial'); }
+}
+function devSetLevel(n) {
+  n = Math.max(1, Math.min(99, Math.floor(+n) || 1)); dev.level = n; $('devLevel').value = n;
+  devStatus(`等級已設為 Lv.${n}（自選歌曲需 Lv.${SONG_LEVEL}）`); devRefresh();
+}
+function devUnlockQuotes() {
+  let n = 0;
+  masterLibrary.forEach(b => {
+    playerData.bcount[b.id] = Math.max(UNLOCK_AFTER, playerData.bcount[b.id] || 0);
+    if (!library.items.some(i => i.bid === b.id)) { library.items.push(makeBuiltinItem(b)); n++; }
+  });
+  devStatus(`已解鎖全部文章（新增 ${n} 篇到倉庫）`); devRefresh();
+}
+function makeToneWav(sec) {
+  const sr = 8000, n = sr * sec, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const f = 220 * Math.pow(2, (Math.floor(i / sr / 2) % 5) / 12); v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * f * i / sr) * 3000, true); }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+async function devAddSampleSong() {
+  const lines = ['Rainy window, morning light', 'Coffee cooling on the sill', 'Footsteps fade along the street', 'The city is waking up still', 'Hold the moment, hold it near', 'Every second slips away', 'Type it slowly, type it clear', 'We will find the words today'];
+  const text = lines.map((l, i) => `[00:${String(3 + i * 5).padStart(2, '0')}.00]${l}`).join('\n'), id = uid();
+  await AudioStore.put(id, makeToneWav(44));
+  library.items.push({ id, type: 'lyrics', name: 'Dev Sample - Original Song', category: '歌詞', text, meta: { artist: 'Dev Sample', title: 'Original Song', previewUrl: '', hasAudio: true, audioName: 'test-tone.wav (44s)' }, created: Date.now(), updated: Date.now() });
+  devStatus('已新增範例歌曲：原創歌詞＋帶時間軸（每句 5 秒）＋ 44 秒測試音檔，可測試完整播放與同步。'); devRefresh();
+}
+function devFakeHistory() {
+  const srcs = ['限時挑戰', '耐力通關', '名句收藏', 'Dev Sample - Original Song'];
+  for (let i = 0; i < 36; i++) {
+    const day = 17 - Math.floor(i / 2), t = Date.now() - day * 86400000 - (i % 2) * 3600000, wpm = Math.round(18 + i * 1.0 + Math.random() * 8);
+    history.push({ t, mode: 'timeAttack', wpm, acc: Math.round(88 + Math.random() * 11), chars: Math.round(150 + Math.random() * 250), errors: Math.round(Math.random() * 12), secs: 60, src: srcs[i % srcs.length], types: { spelling: Math.round(Math.random() * 4), neighbor: Math.round(Math.random() * 5), case: Math.round(Math.random() * 2), double: Math.round(Math.random() * 2), skip: Math.round(Math.random() * 2) } });
+  }
+  history.sort((x, y) => x.t - y.t);
+  ['e', 't', 'a', 'o', ';', 'p', 'q'].forEach((k, i) => playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 12 - i);
+  playerData.maxWpm = Math.max(playerData.maxWpm, ...history.map(h => h.wpm));
+  devStatus('已產生 36 筆模擬練習紀錄（首頁圖表可檢視）'); devRefresh();
+}
+function devFirstRun() { if (!acct) { devStatus('請先登入或註冊帳戶，再測試首次教學。'); return; } dev.forceFirstRun = true; devStatus('已切換為「首次進入」狀態：側欄隱藏、強制走一遍教學（完成後恢復）。'); if (!isPlaying) switchTab('tutorial'); }
+
 
 </script>
 </body>
