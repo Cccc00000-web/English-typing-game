@@ -155,7 +155,7 @@ h3{font-size:10px;color:var(--amber)}
 .ime-gate{z-index:3000;background:rgba(3,1,12,.94)}
 #imeGateInput{width:100%;text-align:center;font-size:1.6rem;letter-spacing:4px;margin:10px 0}
 .ime-status{min-height:26px;color:var(--dim)}.ime-status.err{color:var(--red)}.ime-status.ok{color:var(--green)}
-@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{position:static}.side-nav{display:grid;grid-template-columns:repeat(2,1fr)}.avatar-btn{flex-direction:row;justify-content:flex-start;border-bottom:0}.avatar-square{width:52px;height:52px;font-size:1.6rem}.lib-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.stats-bar{grid-template-columns:repeat(2,1fr)}.arena{height:240px}}
+@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{position:static}.side-nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav-drop{grid-column:1/-1}.avatar-btn{flex-direction:row;justify-content:flex-start;border-bottom:0}.avatar-square{width:52px;height:52px;font-size:1.6rem}.lib-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.stats-bar{grid-template-columns:repeat(2,1fr)}.arena{height:240px}}
 
 #pauseModal{gap:14px;align-items:flex-start;padding-top:10vh;flex-wrap:wrap;align-content:flex-start}
 #pauseModal .win{width:auto;max-width:none}
@@ -175,6 +175,13 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
 .lyric-line{white-space:pre-wrap}
 .nav-group{font-family:var(--px2);font-size:9px;color:var(--amber);margin:8px 2px 0;letter-spacing:1px}
 .nav-sub{margin-left:8px}
+.nav-drop{display:flex;flex-direction:column;gap:6px}
+.nav-drop-head{width:100%;font-size:23px}
+.nav-drop-head .drop-arrow{margin-left:auto;font-size:11px;color:var(--amber);transition:none}
+.nav-drop-list{display:none;flex-direction:column;gap:6px}
+.nav-drop:hover .nav-drop-list,.nav-drop:focus-within .nav-drop-list,.nav-drop.open .nav-drop-list{display:flex}
+.nav-drop:hover .drop-arrow,.nav-drop.open .drop-arrow{transform:rotate(180deg);display:inline-block}
+.nav-drop.has-active>.nav-drop-head{color:var(--cyan);text-shadow:0 0 6px var(--cyan)}
 .kbd .k.ok rect{fill:#39ff88;fill-opacity:.95;stroke:#fff}
 .kbd .k.bad rect{fill:#ff4d5e;fill-opacity:.95;stroke:#fff}
 .kbd .k.ok text,.kbd .k.bad text{fill:#000;font-weight:bold}
@@ -214,9 +221,13 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
    </button>
    <nav class="side-nav" aria-label="主選單">
     <button class="nav-btn active" id="tabHome" onclick="switchTab('home')"><svg class="ico"><use href="#i-home"/></svg>首頁</button>
-    <div class="nav-group">英打練習</div>
-    <button class="nav-btn nav-sub" id="tabGame" onclick="switchTab('game')"><svg class="ico"><use href="#i-kbd"/></svg>文章打字</button>
-    <button class="nav-btn nav-sub" id="tabKeys" onclick="switchTab('keys')"><svg class="ico"><use href="#i-sq"/></svg>看鍵盤打字</button>
+    <div class="nav-drop" id="practiceDrop">
+     <button class="nav-btn nav-drop-head" id="tabPractice" aria-haspopup="true" aria-expanded="false" onclick="togglePracticeDrop(event)"><svg class="ico"><use href="#i-kbd"/></svg>練習<span class="drop-arrow">▼</span></button>
+     <div class="nav-drop-list">
+      <button class="nav-btn nav-sub" id="tabKeys" onclick="switchTab('keys')"><svg class="ico"><use href="#i-sq"/></svg>鍵盤位置</button>
+      <button class="nav-btn nav-sub" id="tabGame" onclick="switchTab('game')"><svg class="ico"><use href="#i-kbd"/></svg>句子文章</button>
+     </div>
+    </div>
     <button class="nav-btn" id="tabLibrary" onclick="switchTab('library')"><svg class="ico"><use href="#i-dir"/></svg>倉庫</button>
     <button class="nav-btn" id="tabTutorial" onclick="switchTab('tutorial')"><svg class="ico"><use href="#i-eye"/></svg>指法教學</button>
     <button class="nav-btn" id="tabSettings" onclick="switchTab('settings')"><svg class="ico"><use href="#i-cube"/></svg>設定</button>
@@ -234,7 +245,9 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
    <div class="win">
     <div class="win-title"><svg class="ico"><use href="#i-kbd"/></svg><span class="grow">CHALLENGE.CFG — 英打挑戰設定</span><span class="wb"></span><span class="wb"></span></div>
     <div class="win-body">
-     <h2>選擇挑戰</h2>
+     <h2>句子文章</h2>
+     <div class="inset" style="padding:10px 12px;margin:8px 0 12px"><h3 style="margin-bottom:6px">📖 玩法說明</h3>
+      <p class="note" style="color:var(--ink)">每次挑戰會打一篇英文文章。完成 40% 以上算練習一次，同一篇練習 3 次就永久收進倉庫，之後可閱讀全文與重點詞彙。進入前會先確認英文輸入法；按下第一個按鍵後才開始計時。挑戰中可隨時暫停並開啟指法教學複習。</p></div>
      <div class="form-row"><label for="modeSelect">遊戲模式</label>
       <select id="modeSelect" onchange="toggleModeSettings()">
        <option value="timeAttack">限時挑戰（時間內打多少）</option>
@@ -245,7 +258,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
      <div class="form-row" id="timeLimitGroup"><label for="timeSelect">限時秒數</label>
       <select id="timeSelect"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></div>
      <div class="form-row" id="articlePickGroup"><label for="articleSelect">內建文章</label><select id="articleSelect"></select></div>
-     <p class="note" id="articleNote">每次挑戰會打一整篇英文文章。完成 40% 以上算練習一次，同一篇練習 3 次就永久收進倉庫，之後可閱讀全文、中文摘要與重點詞彙。</p>
+     <p class="note" id="articleNote">每次挑戰會打一篇英文文章。完成 40% 以上算練習一次，同一篇練習 3 次就永久收進倉庫，之後可閱讀全文與重點詞彙。</p>
      <p class="note" id="weakNote" style="display:none"></p>
      <div class="form-row" id="textPickGroup" style="display:none"><label for="libSelect">練習文本</label>
       <select id="libSelect" onchange="songInfo()"></select><span class="note" id="libSelectHint"></span></div>
@@ -271,10 +284,11 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
   <!-- 看鍵盤打字 -->
   <section class="page" id="pageKeys">
    <div class="win">
-    <div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">KEYPAD.CFG — 看鍵盤打字（盲打練習）</span><span class="wb"></span><span class="wb"></span></div>
+    <div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">KEYPAD.CFG — 鍵盤位置（盲打練習）</span><span class="wb"></span><span class="wb"></span></div>
     <div class="win-body">
-     <h2>只看螢幕，找到並按出正確的鍵</h2>
-     <p class="note" style="margin:6px 0 10px">畫面只會顯示一個大鍵盤，<b>框起來的就是要按的鍵</b>，沒有文章或文字。請看著螢幕、不要看實體鍵盤，直接按出對應的鍵；你按下哪個鍵，螢幕上的鍵盤也會同步亮起來。練習量和文章打字共用同一份等級。</p>
+     <h2>鍵盤位置</h2>
+     <div class="inset" style="padding:10px 12px;margin:8px 0 12px"><h3 style="margin-bottom:6px">📖 玩法說明</h3>
+      <p class="note" style="color:var(--ink)">請看著螢幕、不要看實體鍵盤，<b>框起來的就是要按的鍵</b>，依指示直接按出對應的鍵。（按下哪個鍵，螢幕上的鍵盤也會同步亮起）</p></div>
      <div class="form-row"><label for="kpRange">練習範圍</label><select id="kpRange">
       <option value="home">基準列（asdfghjkl;）</option><option value="top">上排（qwertyuiop）</option><option value="bottom">下排（zxcvbnm,./）</option>
       <option value="letters">全部字母</option><option value="numbers">數字列</option><option value="symbols">符號</option>
@@ -890,6 +904,8 @@ let currentTab = 'home', tutPage = null, tutModal = null;
 const PAGES = { home:'pageHome', game:'pageGame', library:'pageLibrary', tutorial:'pageTutorial', profile:'pageProfile', settings:'pageSettings', keys:'pageKeys' };
 const TABS = { home:'tabHome', game:'tabGame', library:'tabLibrary', tutorial:'tabTutorial', profile:'tabProfile', settings:'tabSettings', keys:'tabKeys' };
 function applyShellLock(locked) { $('sidePanel').style.display = locked ? 'none' : ''; $('appShell').style.gridTemplateColumns = locked ? 'minmax(0,1fr)' : ''; }
+function togglePracticeDrop(e) { e && e.stopPropagation(); const d = $('practiceDrop'), o = !d.classList.contains('open'); d.classList.toggle('open', o); $('tabPractice').setAttribute('aria-expanded', o); }
+document.addEventListener('click', e => { const d = $('practiceDrop'); if (d && !d.contains(e.target)) { d.classList.remove('open'); $('tabPractice').setAttribute('aria-expanded', false); } });
 function switchTab(name) {
   const done = isTutorialCompleted();
   if (!done) name = 'tutorial';
@@ -898,6 +914,7 @@ function switchTab(name) {
   currentTab = name;
   Object.keys(PAGES).forEach(k => $(PAGES[k]).style.display = k === name ? 'block' : 'none');
   Object.keys(TABS).forEach(k => $(TABS[k]).classList.toggle('active', k === name));
+  $('practiceDrop').classList.toggle('has-active', name === 'game' || name === 'keys'); $('practiceDrop').classList.remove('open');
   if (name === 'home') renderHome();
   if (name === 'game') { refreshLibSelect(); toggleModeSettings(); }
   if (name === 'keys') kpRenderSetup();
@@ -959,13 +976,22 @@ function renderHome() {
   const typesHtml = tlist.length ? `<h3 style="margin:14px 0 6px">失誤類型（近 20 場）</h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p>` : '';
   const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc(h.src || '')}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
   const card = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const artH = history.filter(h => h.mode !== 'keys'), keyH = history.filter(h => h.mode === 'keys');
+  const statCards = a => { const l10 = a.slice(-10), cs = a.reduce((x, h) => x + h.chars, 0), ss = a.reduce((x, h) => x + h.secs, 0);
+    const mx = a.reduce((m, h) => Math.max(m, h.forced ? 0 : h.wpm), 0), ac = l10.length ? Math.round(l10.reduce((x, h) => x + h.acc, 0) / l10.length) : 0;
+    return card('最高 WPM', mx) + card('近10場平均 WPM', avg(l10)) + card('近10場正確率', ac + '%') + card('練習場次', a.length) + card('總打字數', cs) + card('總練習時間', fmtTime(ss)); };
   $('pageHome').innerHTML = `
   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-home"/></svg><span class="grow">DESKTOP — 首頁</span><span class="wb"></span><span class="wb"></span></div>
    <div class="win-body"><div class="banner"><svg class="ico lg"><use href="#i-pyr"/></svg>
     <div style="flex:1;min-width:220px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次　·　等級 ${level}</p>
     <div class="inset xpbar" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div>
     </div>
-    <div class="cards">${card('最高 WPM', playerData.maxWpm)}${card('近10場平均 WPM', avg(last10))}${card('近10場正確率', avgAcc + '%')}${card('練習場次', n)}${card('總打字數', totalChars)}${card('總練習時間', fmtTime(totalSecs))}${card('連續練習', calcStreak() + ' 天')}</div>
+    <h3 style="margin:10px 0 6px">⌨ 鍵盤位置（看鍵盤盲打）</h3>
+    <div class="cards">${statCards(keyH)}</div>
+    <h3 style="margin:14px 0 6px">📄 句子文章</h3>
+    <div class="cards">${statCards(artH)}</div>
+    <div class="cards" style="margin-top:12px">${card('連續練習', calcStreak() + ' 天')}${card('目前等級（兩項合計）', 'Lv.' + level)}</div>
+    <p class="note" style="margin-top:6px">鍵盤位置與句子文章的數字分開記錄；等級由兩項的打字量合併計算。</p>
    </div></div>
   <div class="grid2" style="margin-top:16px">
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">WPM 成長曲線</span></div><div class="win-body">${lineChart(history.slice(-20).map(h => h.wpm))}${trend}</div></div>
@@ -1623,7 +1649,7 @@ function kpBegin() {
   kpActive = true; kpLastKey = Date.now();
   if (!kpKb) kpKb = buildKeyboard($('kpKbd'));
   $('kpKbd').classList.toggle('kbd-plain', !$('kpColor').checked); kpKb.clear();
-  $('kpTitle').textContent = 'KEYPAD.EXE — 看鍵盤打字・' + KP_RANGES[kpRange].label;
+  $('kpTitle').textContent = 'KEYPAD.EXE — 鍵盤位置・' + KP_RANGES[kpRange].label;
   $('kpScreen').style.display = 'block'; $('kpResultModal').style.display = 'none'; $('kpPauseModal').style.display = 'none';
   kpNotice('請看螢幕、不要看實體鍵盤：框起來的就是要按的鍵。按下第一個鍵後才開始計時。', false);
   clearInterval(kpTimer); clearInterval(kpIdleTimer); kpTimer = setInterval(kpTick, 100); kpIdleTimer = setInterval(kpIdle, 1000);
@@ -1705,7 +1731,7 @@ function kpEnd(title, forced = false, noRecord = false) {
     playerData.kpStats = playerData.kpStats || {};
     Object.entries(kpTimes).forEach(([k, arr]) => { const st = playerData.kpStats[k] || { n: 0, avg: 0 }, sum = arr.reduce((a, b) => a + b, 0), n = st.n + arr.length; st.avg = (st.avg * st.n + sum) / n; st.n = Math.min(n, 60); playerData.kpStats[k] = st; });
     const levelAfter = getLevel();
-    if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！（和文章打字共用等級）</div>`;
+    if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！（鍵盤位置與句子文章合計等級）</div>`;
     if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始。</div>`; }
     saveProfile(); refreshProfileUI(); logAct('finish', `看鍵盤練習｜${KP_RANGES[kpRange].label}｜${acc}%`);
   } else if (!forced) record = '打對的鍵太少，未計入紀錄';
