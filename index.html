@@ -79,7 +79,8 @@ h3{font-size:10px;color:var(--amber)}
 .card .v{font-family:var(--px2);font-size:16px;color:var(--cyan);margin-top:4px;text-shadow:0 0 8px rgba(46,230,255,.5)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .chart{width:100%;height:auto;display:block}
-.chart text{font-family:var(--px);font-size:13px;fill:var(--dim)}
+.chart text{font-family:var(--px);font-size:14px;fill:var(--dim)}
+.chart .glow{filter:drop-shadow(0 0 5px currentColor)}
 .tbl{width:100%;border-collapse:collapse}
 .tbl th,.tbl td{text-align:left;padding:2px 8px;border-bottom:1px dotted var(--hi)}
 .tbl th{color:var(--amber);font-weight:normal}
@@ -87,6 +88,44 @@ h3{font-size:10px;color:var(--amber)}
 .weak .k{min-width:96px;padding:4px 8px;text-align:center}
 .weak b{font-family:var(--px2);font-size:14px;color:var(--red)}
 .empty{color:var(--dim);padding:18px;text-align:center}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.lvl-badge{width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--amber);background:linear-gradient(160deg,#3d3182,#1b1636);box-shadow:0 0 16px rgba(255,210,63,.35),inset 0 0 0 2px var(--lo);color:var(--amber);flex:none}
+.lvl-badge small{font-size:13px;color:var(--dim);letter-spacing:2px}
+.lvl-badge b{font-family:var(--px2);font-size:28px;text-shadow:0 0 10px var(--amber);margin-top:2px}
+.hero h1{font-size:20px;color:#fff;text-shadow:3px 3px 0 var(--t2)}
+.xp-label{display:flex;justify-content:space-between;max-width:440px;color:var(--dim);font-size:16px;margin-top:8px}
+.xpbar.wide{max-width:440px;margin-top:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.chip{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.chip .em{font-size:26px;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
+.chip .k{color:var(--dim);font-size:16px}
+.chip .v{font-family:var(--px2);font-size:16px;color:var(--cyan);margin-top:2px}
+.tabs{display:inline-flex;border:3px solid var(--hi);background:var(--lo);padding:3px;gap:3px;margin-bottom:14px}
+.tabs button{font:inherit;font-size:19px;padding:6px 20px;background:transparent;border:0;color:var(--dim);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:linear-gradient(var(--t2),var(--t1));color:#fff;text-shadow:0 0 8px var(--mag);box-shadow:0 0 10px rgba(122,47,192,.6)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{padding:10px 12px;border-left:4px solid var(--cyan)}
+.stat .k{color:var(--dim);font-size:16px}
+.stat .v{font-family:var(--px2);font-size:20px;color:#fff;margin-top:4px}
+.stat .v small{font-size:12px;color:var(--dim);margin-left:3px}
+.stat.hl{border-left-color:var(--amber)}.stat.hl .v{color:var(--amber);text-shadow:0 0 8px rgba(255,210,63,.5)}
+.stat.gr{border-left-color:var(--green)}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.panel{padding:12px 14px}
+.panel h3{font-size:19px;color:var(--amber);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h3::before{content:'';width:6px;height:16px;background:var(--mag);box-shadow:0 0 8px var(--mag)}
+.panel h3 .sub{margin-left:auto;font-size:15px;color:var(--dim);font-weight:normal}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--dim);margin:0 0 6px}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+.weak{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.weak .k{position:relative;overflow:hidden;min-width:0;padding:8px 6px 10px}
+.weak b{display:block;font-size:22px;line-height:1.2}
+.weak .k i{position:absolute;left:0;bottom:0;height:3px;background:var(--red);box-shadow:0 0 6px var(--red)}
+.mtag{display:inline-block;padding:0 6px;margin-right:6px;border:1px solid var(--hi);background:transparent;color:var(--cyan);font-size:13px;line-height:1.4}
+.tbl.nowrap th,.tbl.nowrap td{white-space:nowrap}
+.tbl tr:hover td{background:rgba(46,230,255,.07)}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
 .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 /* forms */
 .form-row{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
@@ -300,7 +339,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
       <option value="letters">全部字母</option><option value="numbers">數字列</option><option value="symbols">符號</option>
       <option value="shift">大寫與 Shift 符號</option><option value="all">全部混合</option></select></div>
      <div class="form-row"><label for="kpCount">題數</label><select id="kpCount"><option value="20">20 個鍵</option><option value="40" selected>40 個鍵</option><option value="80">80 個鍵</option></select></div>
-     <label style="display:block;margin:6px 0"><input type="checkbox" id="kpWeak" checked> 多出現我的弱鍵（依你的錯誤紀錄）</label>
+     <label style="display:block;margin:6px 0"><input type="checkbox" id="kpWeak"> 多出現我的弱鍵（依你的錯誤紀錄）</label>
      <label style="display:block;margin:6px 0"><input type="checkbox" id="kpColor" checked> 顯示手指顏色（取消後鍵盤變單色，難度更高）</label>
      <div class="row-actions"><button class="btn primary" onclick="kpStart()">▶ 開始練習</button></div>
      <div id="kpStatsBox" style="margin-top:16px"></div>
@@ -1004,25 +1043,52 @@ function calcStreak() {
   while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-function lineChart(vals) {
-  const W = 560, H = 190, L = 34, B = 22, T = 10;
+let chartSeq = 0;
+function smoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2, lo = Math.min(p1[1], p2[1]), hi = Math.max(p1[1], p2[1]);
+    const c1y = Math.max(lo, Math.min(hi, p1[1] + (p2[1] - p0[1]) / 6)), c2y = Math.max(lo, Math.min(hi, p2[1] - (p3[1] - p1[1]) / 6));
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${c1y.toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+function lineChart(vals, color = '#2ee6ff') {
   if (vals.length < 1) return '<div class="empty">完成挑戰後，這裡會畫出你的 WPM 成長曲線。</div>';
-  const max = Math.max(10, ...vals) * 1.15, n = vals.length;
-  const X = i => L + (n === 1 ? (W - L - 10) / 2 : i * (W - L - 12) / (n - 1)), Y = v => T + (H - T - B) * (1 - v / max);
+  const W = 520, H = 230, L = 40, R = 16, T = 26, B = 32, n = vals.length, id = 'lc' + (++chartSeq);
+  const top = Math.max(20, Math.ceil(Math.max(...vals) * 1.15 / 20) * 20), step = top / 4;
+  const X = i => n === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1), Y = v => T + (H - T - B) * (1 - v / top);
+  const avgV = vals.reduce((a, v) => a + v, 0) / n, bestI = vals.indexOf(Math.max(...vals)), last = n - 1;
   let g = '';
-  for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; g += `<line x1="${L}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="#2b2457" stroke-dasharray="3 3"/><text x="2" y="${y + 4}">${Math.round(max * (1 - i / 4))}</text>`; }
-  const pts = vals.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
-  const dots = vals.map((v, i) => `<rect x="${X(i) - 3}" y="${Y(v) - 3}" width="7" height="7" fill="#ff3cac"/>`).join('');
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${g}<polyline points="${pts}" fill="none" stroke="#2ee6ff" stroke-width="3"/>${dots}<text x="${L}" y="${H - 4}">最近 ${n} 場</text></svg>`;
+  for (let i = 0; i <= 4; i++) { const v = step * i, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${i === 0 ? '#6a60b8' : '#2b2457'}" stroke-width="1" ${i === 0 ? '' : 'stroke-dasharray="2 5"'}/><text x="${L - 8}" y="${y + 5}" text-anchor="end">${v}</text>`; }
+  const every = Math.max(1, Math.ceil(n / 7));
+  for (let i = 0; i < n; i++) if (i % every === 0 || i === last) g += `<text x="${X(i)}" y="${H - 10}" text-anchor="middle">${i + 1}</text>`;
+  const pts = vals.map((v, i) => [X(i), Y(v)]);
+  const line = smoothPath(pts), area = n > 1 ? `${line} L${X(last)},${Y(0)} L${X(0)},${Y(0)} Z` : '';
+  const ay = Y(avgV);
+  const avgLine = n > 1 ? `<line x1="${L}" x2="${W - R}" y1="${ay}" y2="${ay}" stroke="#ffd23f" stroke-width="1.5" stroke-dasharray="6 5" opacity=".85"/>` : '';
+  const dots = vals.map((v, i) => `<g><title>第 ${i + 1} 場：${v} WPM</title><circle cx="${X(i)}" cy="${Y(v)}" r="10" fill="transparent"/><circle cx="${X(i)}" cy="${Y(v)}" r="${n > 24 ? 2.5 : 3.5}" fill="#0a0618" stroke="${color}" stroke-width="2"/></g>`).join('');
+  const bubble = (i, label, col, up) => { const x = X(i), y = Y(vals[i]), w = String(label).length * 9 + 16, bx = Math.max(L, Math.min(W - R - w, x - w / 2)), by = up ? y - 30 : y + 12;
+    return `<g><rect x="${bx}" y="${Math.max(2, by)}" width="${w}" height="20" rx="3" fill="${col}"/><text x="${bx + w / 2}" y="${Math.max(2, by) + 15}" text-anchor="middle" style="fill:#0a0618;font-weight:bold">${label}</text></g>`; };
+  let marks = bubble(last, vals[last], color, true);
+  if (n > 3 && bestI !== last) marks += `<circle cx="${X(bestI)}" cy="${Y(vals[bestI])}" r="7" fill="none" stroke="#ffd23f" stroke-width="2"/>` + bubble(bestI, '★ ' + vals[bestI], '#ffd23f', true);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="WPM 成長曲線"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".38"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${g}${area ? `<path d="${area}" fill="url(#${id})"/>` : ''}${avgLine}${n > 1 ? `<path class="glow" style="color:${color}" d="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}${dots}${marks}</svg>`;
 }
 function barChart() {
-  const W = 560, H = 190, L = 34, B = 22, T = 10, days = [];
-  for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ k: dayKey(d), l: (d.getMonth() + 1) + '/' + d.getDate(), v: 0 }); }
+  const W = 520, H = 230, L = 44, R = 10, T = 26, B = 32, days = [];
+  for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ k: dayKey(d), l: (d.getMonth() + 1) + '/' + d.getDate(), v: 0, today: i === 0 }); }
   history.forEach(h => { const d = days.find(x => x.k === dayKey(h.t)); if (d) d.v += h.chars; });
-  const max = Math.max(50, ...days.map(d => d.v)) * 1.1, bw = (W - L - 8) / 14;
-  let s = '';
-  days.forEach((d, i) => { const h = (H - T - B) * d.v / max; s += `<rect x="${L + i * bw + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" fill="${d.v ? '#39ff88' : '#2b2457'}"/>${i % 2 === 0 ? `<text x="${L + i * bw}" y="${H - 6}">${d.l}</text>` : ''}`; });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges"><line x1="${L}" x2="${W - 6}" y1="${H - B}" y2="${H - B}" stroke="#6a60b8"/><text x="2" y="${T + 6}">${Math.round(max)}</text><text x="2" y="${H - B}">0</text>${s}</svg>`;
+  const total = days.reduce((a, d) => a + d.v, 0), active = days.filter(d => d.v).length, id = 'bc' + (++chartSeq);
+  const top = Math.max(100, Math.ceil(Math.max(...days.map(d => d.v)) * 1.15 / 40) * 40), step = top / 4, bw = (W - L - R) / 14, Y = v => T + (H - T - B) * (1 - v / top);
+  let g = '', bars = '';
+  for (let i = 0; i <= 4; i++) { const v = step * i, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${i === 0 ? '#6a60b8' : '#2b2457'}" stroke-width="1" ${i === 0 ? '' : 'stroke-dasharray="2 5"'}/><text x="${L - 8}" y="${y + 5}" text-anchor="end">${v}</text>`; }
+  days.forEach((d, i) => { const x = L + i * bw + 4, w = bw - 8, y = Y(d.v), h = Math.max(0, Y(0) - y), col = d.today ? '#2ee6ff' : '#39ff88';
+    if (d.v) bars += `<g><title>${d.l}：${d.v} 字</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#${id}${d.today ? 't' : ''})"/><text x="${x + w / 2}" y="${y - 6}" text-anchor="middle" style="fill:${col};font-size:12px">${d.v}</text></g>`;
+    else bars += `<rect x="${x}" y="${Y(0) - 3}" width="${w}" height="3" rx="1.5" fill="#2b2457"/>`;
+    if (i % 2 === 1 || d.today) bars += `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" ${d.today ? 'style="fill:#2ee6ff"' : ''}>${d.today ? '今天' : d.l}</text>`; });
+  const grad = (gid, c) => `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".35"/></linearGradient>`;
+  return `<div class="legend"><span>14 天合計 <b style="color:var(--green)">${total}</b> 字</span><span>練習 <b style="color:var(--green)">${active}</b> 天</span><span>平均每個練習日 <b style="color:var(--green)">${active ? Math.round(total / active) : 0}</b> 字</span></div><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 14 天打字量"><defs>${grad(id, '#39ff88')}${grad(id + 't', '#2ee6ff')}</defs>${g}${bars}</svg>`;
 }
 let homeTab = 'keys';
 function homeSetTab(t) { homeTab = t; renderHome(); }
@@ -1031,48 +1097,51 @@ function renderHome() {
   const avg = a => a.length ? Math.round(a.reduce((x, h) => x + h.wpm, 0) / a.length) : 0;
   const level = getLevel(), curBase = (level - 1) ** 2 * 200, nextBase = level ** 2 * 200;
   const pct = Math.max(0, Math.min(100, Math.round((totalChars - curBase) / (nextBase - curBase) * 100)));
-  const card = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   const artH = history.filter(h => h.mode !== 'keys'), keyH = history.filter(h => h.mode === 'keys');
-  const isKeys = homeTab === 'keys', H = isKeys ? keyH : artH;
-  // ---- 目前分頁的統計 ----
+  const isKeys = homeTab === 'keys', H = isKeys ? keyH : artH, accent = isKeys ? '#2ee6ff' : '#ff3cac';
   const l10 = H.slice(-10), p10 = H.slice(-20, -10);
   const cs = H.reduce((x, h) => x + h.chars, 0), ss = H.reduce((x, h) => x + h.secs, 0);
   const mx = isKeys ? H.reduce((m, h) => Math.max(m, h.forced ? 0 : h.wpm), 0) : playerData.maxWpm;
   const ac = l10.length ? Math.round(l10.reduce((x, h) => x + h.acc, 0) / l10.length) : 0;
   let trend = '';
-  if (p10.length && l10.length) { const d = avg(l10) - avg(p10); trend = `<p class="note" style="margin-top:6px">近 10 場平均比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '+' : ''}${d} WPM</b></p>`; }
+  if (p10.length && l10.length) { const d = avg(l10) - avg(p10); trend = `<span>近 10 場比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '▲ +' : '▼ '}${d} WPM</b></span>`; }
   const weak = Object.entries((isKeys ? playerData.kpKeyErrors : playerData.keyErrors) || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const wmax = weak.length ? weak[0][1] : 1;
   const tsum = {}; H.slice(-20).forEach(h => h.types && Object.entries(h.types).forEach(([k, v]) => { tsum[k] = (tsum[k] || 0) + v; }));
   const tlist = Object.entries(tsum).filter(([k, v]) => ERR_TYPES[k] && v > 0).sort((a, b) => b[1] - a[1]);
-  const typesHtml = tlist.length ? `<h3 style="margin:14px 0 6px">失誤類型（近 20 場）</h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p>` : '';
+  const typesHtml = tlist.length ? `<div class="inset panel" style="margin-top:14px"><h3>失誤類型<span class="sub">近 20 場</span></h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p></div>` : '';
   const weakBtn = weak.length ? `<div class="row-actions"><button class="btn primary" onclick="${isKeys ? 'kpWeakStart()' : 'weakDrillStart()'}">▶ 弱鍵專練（${weak.slice(0, 5).map(([c]) => esc(c === ' ' ? 'Space' : c)).join(' ')}）</button></div><p class="note" style="margin-top:6px">${isKeys ? '鍵盤位置練習時，這些鍵會更常出現；每正確按 10 次，該鍵的錯誤紀錄就減 1。' : '自動挑出最常錯的鍵出練習句；每正確打 10 次，該鍵的錯誤紀錄就減 1。'}</p>` : '';
-  const tabBtn = (id, label) => `<button class="btn${homeTab === id ? ' primary' : ''}" role="tab" aria-selected="${homeTab === id}" onclick="homeSetTab('${id}')">${label}</button>`;
-  // ---- 兩項合計：最近紀錄 ----
-  const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${h.mode === 'keys' ? '⌨ ' : ''}${esc((h.src || '').replace(/^(看鍵盤練習|鍵盤位置)・/, '鍵盤位置・'))}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
+  const tabBtn = (id, label) => `<button class="${homeTab === id ? 'on' : ''}" role="tab" aria-selected="${homeTab === id}" onclick="homeSetTab('${id}')">${label}</button>`;
+  const stat = (k, v, cls = '') => `<div class="inset stat ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const chip = (em, k, v) => `<div class="inset chip"><span class="em">${em}</span><div><div class="k">${k}</div><div class="v">${v}</div></div></div>`;
+  const rows = history.slice(-8).reverse().map(h => { const wc = h.wpm >= 50 ? 'var(--green)' : h.wpm >= 30 ? 'var(--cyan)' : 'var(--ink)', ec = h.acc >= 95 ? 'var(--green)' : h.acc >= 85 ? 'var(--amber)' : 'var(--red)';
+    return `<tr><td>${dayKey(h.t).slice(5)}</td><td>${h.mode === 'keys' ? '<span class="mtag">鍵盤</span>' : '<span class="mtag" style="color:var(--mag);border-color:var(--mag)">文章</span>'}${esc((h.src || '').replace(/^(看鍵盤練習|鍵盤位置)・/, ''))}</td><td style="color:${wc}">${h.wpm}</td><td style="color:${ec}">${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`; }).join('');
   $('pageHome').innerHTML = `
   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-home"/></svg><span class="grow">DESKTOP — 首頁</span><span class="wb"></span><span class="wb"></span></div>
-   <div class="win-body"><div class="banner"><svg class="ico lg"><use href="#i-pyr"/></svg>
-    <div style="flex:1;min-width:220px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次　·　等級 ${level}</p>
-    <div class="inset xpbar" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div>
-    </div>
-    <div class="cards">${card('連續練習', calcStreak() + ' 天')}${card('目前等級（兩項合計）', 'Lv.' + level)}${card('總打字數（兩項合計）', totalChars)}</div>
+   <div class="win-body">
+    <div class="hero"><div class="lvl-badge"><small>LEVEL</small><b>${level}</b></div>
+     <div style="flex:1;min-width:230px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次</p>
+      <div class="xp-label"><span>下一級還差 ${Math.max(0, nextBase - totalChars)} 字</span><span>${pct}%</span></div>
+      <div class="inset xpbar wide" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div></div>
+    <div class="chips">${chip('🔥', '連續練習', calcStreak() + ' 天')}${chip('⌨', '總打字數（兩項合計）', totalChars)}${chip('📈', '練習場次（兩項合計）', history.length)}</div>
    </div></div>
   <div class="win" style="margin-top:16px"><div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">練習統計（兩項分開計算）</span></div>
    <div class="win-body">
-    <div class="home-tabs" role="tablist" style="display:flex;gap:8px;margin-bottom:12px">${tabBtn('keys', '⌨ 鍵盤位置')}${tabBtn('art', '📄 句子文章')}</div>
-    <div class="cards">${card('最高 WPM', mx)}${card('近10場平均 WPM', avg(l10))}${card('近10場正確率', ac + '%')}${card('練習場次', H.length)}${card('總打字數', cs)}${card('總練習時間', fmtTime(ss))}</div>
-    <div class="grid2" style="margin-top:14px">
-     <div><h3 style="margin:0 0 6px">WPM 成長曲線</h3>${lineChart(H.slice(-20).map(h => h.wpm))}${trend}</div>
-     <div><h3 style="margin:0 0 6px">最常打錯的鍵</h3>
-      ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
-      ${weakBtn}${typesHtml}
-     </div>
+    <div class="tabs" role="tablist">${tabBtn('keys', '⌨ 鍵盤位置')}${tabBtn('art', '📄 句子文章')}</div>
+    <div class="stats">${stat('最高 WPM', mx, 'hl')}${stat('近10場平均 WPM', avg(l10))}${stat('近10場正確率', ac + '<small>%</small>', 'gr')}${stat('練習場次', H.length)}${stat('總打字數', cs)}${stat('總練習時間', fmtTime(ss))}</div>
+    <div class="split">
+     <div class="inset panel"><h3>WPM 成長曲線<span class="sub">最近 ${Math.min(20, H.length)} 場・右側最新</span></h3>
+      <div class="legend"><span><i style="background:${accent}"></i>每場 WPM</span><span><i style="background:#ffd23f"></i>平均 ${H.length ? Math.round(H.slice(-20).reduce((a, h) => a + h.wpm, 0) / H.slice(-20).length) : 0}</span>${trend}</div>
+      ${lineChart(H.slice(-20).map(h => h.wpm), accent)}</div>
+     <div><div class="inset panel"><h3>最常打錯的鍵</h3>
+      ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div><i style="width:${Math.round(v / wmax * 100)}%"></i></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
+      ${weakBtn}</div>${typesHtml}</div>
     </div>
    </div></div>
   <div class="grid2" style="margin-top:16px">
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">近 14 天打字量（兩項合計）</span></div><div class="win-body">${barChart()}</div></div>
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">最近紀錄（兩項合計）</span></div><div class="win-body">
-    ${rows ? `<table class="tbl"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
+    ${rows ? `<div style="overflow-x:auto"><table class="tbl nowrap"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table></div>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
    </div></div>
   </div>`;
 }
@@ -1587,7 +1656,7 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
     history.push({ t: Date.now(), mode: gameMode, wpm, acc, chars: totalTyped, errors, secs, src: gameSource, forced, types: { ...errTypeCounts } }); saveHist();
     errorLogList.filter(e => ERR_TYPES[e.type] && ERR_TYPES[e.type].weak).forEach(e => { const k = e.targetChar; playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 1; });
     Object.keys(hitCount).forEach(k => { if (playerData.keyErrors[k]) { const v = playerData.keyErrors[k] - Math.floor(hitCount[k] / 10); if (v > 0) playerData.keyErrors[k] = v; else delete playerData.keyErrors[k]; } });
-    if (!forced && wpm > playerData.maxWpm) { playerData.maxWpm = wpm; record = '🎉 新的最高紀錄！'; }
+    if (!forced && totalTyped >= 20 && wpm > playerData.maxWpm) { playerData.maxWpm = wpm; record = '🎉 新的最高紀錄！'; }
     // 內建文章計次與解鎖
     playerData.bcount = playerData.bcount || {};
     const art = sessionBid && masterLibrary.find(x => x.id === sessionBid);
@@ -1623,7 +1692,8 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
 function gameKey(e) {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.isComposing || e.keyCode === 229 || e.key === 'Process' || e.key === 'Unidentified') { e.preventDefault(); setNotice('偵測到中文輸入法，請切換成英文輸入法後再打字（本次輸入未計入）。', true); return; }
-  if (e.key.length > 1) return;
+  if (e.repeat) { e.preventDefault(); return; }
+  if (e.key.length > 1) { if (e.key === 'Tab' || e.key === 'Enter' || e.key === 'Backspace') e.preventDefault(); return; }
   e.preventDefault();
   if (!/^[\x20-\x7E]$/.test(e.key)) { setNotice('目前輸入的不是英文／半形符號，請切換成英文輸入法。', true); return; }
   lastKeyAt = Date.now();
@@ -1673,7 +1743,12 @@ window.addEventListener('keydown', e => {
   }
 });
 window.addEventListener('keyup', e => { if (e.code) kbds.forEach(k => k.press(e.code, false)); });
-window.addEventListener('blur', () => kbds.forEach(k => k.clear()));
+function autoPauseOnLeave() {
+  if (isPlaying && !paused && hasStartedTyping && $('resultModal').style.display !== 'flex') pauseGame();
+  if (kpActive && !kpPaused && kpStartT && $('kpResultModal').style.display !== 'flex') kpPauseToggle();
+}
+window.addEventListener('blur', () => { kbds.forEach(k => k.clear()); autoPauseOnLeave(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) autoPauseOnLeave(); });
 
 /* ================= 啟動 ================= */
 function tickClock() { $('clock').textContent = new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' }); }
@@ -1757,7 +1832,8 @@ function kpKey(e) {
   if (e.key === 'Escape') { e.preventDefault(); kpPauseToggle(); return; }
   if (kpPaused || e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.isComposing || e.keyCode === 229 || e.key === 'Process' || e.key === 'Unidentified') { e.preventDefault(); kpNotice('偵測到中文輸入法，請切換成英文輸入法（本次輸入未計入）。', true); return; }
-  if (e.key.length > 1) return;
+  if (e.repeat) { e.preventDefault(); return; }
+  if (e.key.length > 1) { if (e.key === 'Tab' || e.key === 'Enter' || e.key === 'Backspace') e.preventDefault(); return; }
   e.preventDefault();
   if (!/^[\x20-\x7E]$/.test(e.key)) { kpNotice('目前輸入的不是英文／半形符號，請切換成英文輸入法。', true); return; }
   kpLastKey = Date.now();
