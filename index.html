@@ -79,8 +79,7 @@ h3{font-size:10px;color:var(--amber)}
 .card .v{font-family:var(--px2);font-size:16px;color:var(--cyan);margin-top:4px;text-shadow:0 0 8px rgba(46,230,255,.5)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .chart{width:100%;height:auto;display:block}
-.chart text{font-family:var(--px);font-size:14px;fill:var(--dim)}
-.chart .glow{filter:drop-shadow(0 0 5px currentColor)}
+.chart text{font-family:var(--px);font-size:13px;fill:var(--dim)}
 .tbl{width:100%;border-collapse:collapse}
 .tbl th,.tbl td{text-align:left;padding:2px 8px;border-bottom:1px dotted var(--hi)}
 .tbl th{color:var(--amber);font-weight:normal}
@@ -88,44 +87,6 @@ h3{font-size:10px;color:var(--amber)}
 .weak .k{min-width:96px;padding:4px 8px;text-align:center}
 .weak b{font-family:var(--px2);font-size:14px;color:var(--red)}
 .empty{color:var(--dim);padding:18px;text-align:center}
-.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.lvl-badge{width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--amber);background:linear-gradient(160deg,#3d3182,#1b1636);box-shadow:0 0 16px rgba(255,210,63,.35),inset 0 0 0 2px var(--lo);color:var(--amber);flex:none}
-.lvl-badge small{font-size:13px;color:var(--dim);letter-spacing:2px}
-.lvl-badge b{font-family:var(--px2);font-size:28px;text-shadow:0 0 10px var(--amber);margin-top:2px}
-.hero h1{font-size:20px;color:#fff;text-shadow:3px 3px 0 var(--t2)}
-.xp-label{display:flex;justify-content:space-between;max-width:440px;color:var(--dim);font-size:16px;margin-top:8px}
-.xpbar.wide{max-width:440px;margin-top:2px}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
-.chip{display:flex;align-items:center;gap:12px;padding:10px 14px}
-.chip .em{font-size:26px;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
-.chip .k{color:var(--dim);font-size:16px}
-.chip .v{font-family:var(--px2);font-size:16px;color:var(--cyan);margin-top:2px}
-.tabs{display:inline-flex;border:3px solid var(--hi);background:var(--lo);padding:3px;gap:3px;margin-bottom:14px}
-.tabs button{font:inherit;font-size:19px;padding:6px 20px;background:transparent;border:0;color:var(--dim);cursor:pointer}
-.tabs button:hover{color:var(--ink)}
-.tabs button.on{background:linear-gradient(var(--t2),var(--t1));color:#fff;text-shadow:0 0 8px var(--mag);box-shadow:0 0 10px rgba(122,47,192,.6)}
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.stat{padding:10px 12px;border-left:4px solid var(--cyan)}
-.stat .k{color:var(--dim);font-size:16px}
-.stat .v{font-family:var(--px2);font-size:20px;color:#fff;margin-top:4px}
-.stat .v small{font-size:12px;color:var(--dim);margin-left:3px}
-.stat.hl{border-left-color:var(--amber)}.stat.hl .v{color:var(--amber);text-shadow:0 0 8px rgba(255,210,63,.5)}
-.stat.gr{border-left-color:var(--green)}
-.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
-.panel{padding:12px 14px}
-.panel h3{font-size:19px;color:var(--amber);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.panel h3::before{content:'';width:6px;height:16px;background:var(--mag);box-shadow:0 0 8px var(--mag)}
-.panel h3 .sub{margin-left:auto;font-size:15px;color:var(--dim);font-weight:normal}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--dim);margin:0 0 6px}
-.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
-.weak{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.weak .k{position:relative;overflow:hidden;min-width:0;padding:8px 6px 10px}
-.weak b{display:block;font-size:22px;line-height:1.2}
-.weak .k i{position:absolute;left:0;bottom:0;height:3px;background:var(--red);box-shadow:0 0 6px var(--red)}
-.mtag{display:inline-block;padding:0 6px;margin-right:6px;border:1px solid var(--hi);background:transparent;color:var(--cyan);font-size:13px;line-height:1.4}
-.tbl.nowrap th,.tbl.nowrap td{white-space:nowrap}
-.tbl tr:hover td{background:rgba(46,230,255,.07)}
-@media(max-width:900px){.split{grid-template-columns:1fr}}
 .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 /* forms */
 .form-row{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
@@ -144,11 +105,6 @@ h3{font-size:10px;color:var(--amber)}
 .lib-list .it small{display:block;color:var(--dim);font-size:16px}
 .tag{font-size:15px;color:#000;background:var(--amber);padding:0 6px;margin-left:6px}
 .lib-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.song{display:flex;gap:10px;align-items:center;padding:6px;border-bottom:1px dotted var(--hi)}
-.song img{width:56px;height:56px;image-rendering:pixelated;border:2px solid var(--hi);background:#000}
-.song .meta{flex:1;min-width:0}.song .meta b,.song .meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.song small{color:var(--dim);font-size:16px}
-.song.on{background:#0b0820;outline:1px solid var(--cyan)}
 /* tutorial */
 .tut-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .tut-tabs button{padding:0 10px;font-family:var(--px2);font-size:10px;height:26px}
@@ -307,20 +263,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
      <div class="form-row" id="articlePickGroup"><label for="articleSelect">內建文章</label><select id="articleSelect"></select></div>
      <p class="note" id="weakNote" style="display:none"></p>
      <div class="form-row" id="textPickGroup" style="display:none"><label for="libSelect">練習文本</label>
-      <select id="libSelect" onchange="songInfo()"></select><span class="note" id="libSelectHint"></span></div>
-     <div id="songOpts" class="inset" style="display:none;padding:12px;margin:10px 0">
-      <h3 style="margin-bottom:6px">🎵 歌曲同步設定</h3>
-      <div id="songPreviewBlk" style="display:none">
-       <div class="form-row"><label for="songFrom">從第幾行開始</label><input type="number" id="songFrom" min="1" value="1" style="width:90px" onchange="songInfo()"></div>
-       <div class="form-row"><label for="songLines">挑戰行數</label><select id="songLines" onchange="songInfo()"><option value="3">3 句</option><option value="4" selected>4 句</option><option value="6">6 句</option><option value="8">8 句</option></select></div>
-      </div>
-      <div id="songFullBlk" style="display:none">
-       <div class="form-row" id="songIntroRow"><label for="songIntro">前奏秒數</label><input type="number" id="songIntro" min="0" max="120" value="0" style="width:90px" onchange="songInfo()"></div>
-      </div>
-      <div class="form-row" id="songRateRow"><label for="songRate">歌曲速度</label><select id="songRate" onchange="songInfo()"><option value="0.6">0.6×（慢，建議新手）</option><option value="0.8" selected>0.8×</option><option value="1">1.0×（原速）</option></select></div>
-      <p class="note">音樂會依歌詞一句一句往下播：你打得比音樂快或一樣快，音樂持續播放；比音樂慢，音樂會停在該句結尾，等你打完再繼續。</p>
-      <p class="note" id="songInfoTxt"></p>
-     </div>
+      <select id="libSelect"></select><span class="note" id="libSelectHint"></span></div>
      <div class="row-actions"><button class="btn primary" onclick="startGame()">▶ 開始挑戰</button></div>
     </div>
    </div>
@@ -401,7 +344,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
       <div class="form-row"><label for="setFont">字體大小</label><select id="setFont" onchange="setSetting('font',this.value)"><option value="s">小</option><option value="m">中（預設）</option><option value="l">大</option></select></div>
       <p class="note">系統若開啟「減少動態效果」，動畫會自動停用。</p></div>
      <div class="set-sec"><h3>資料備份</h3>
-      <p class="note">所有進度（練習紀錄、倉庫文本、解鎖、個人資料、設定）都存在這台裝置的瀏覽器裡。清除瀏覽資料會讓它們消失，建議定期匯出備份。歌曲音檔檔案較大，<b>不包含在備份內</b>，匯入後需要重新附上。</p>
+      <p class="note">所有進度（練習紀錄、倉庫文本、解鎖、個人資料、設定）都存在這台裝置的瀏覽器裡。清除瀏覽資料會讓它們消失，建議定期匯出備份。</p>
       <div class="row-actions" style="margin:8px 0"><button class="btn primary" onclick="exportBackup()">⬇ 匯出備份檔（.json）</button><button class="btn" onclick="$('backupFile').click()">⬆ 匯入備份檔</button><input type="file" id="backupFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div>
       <div class="note" id="backupMsg" role="status" style="min-height:24px"></div></div>
      <div class="set-sec"><h3 style="color:var(--red)">危險區</h3>
@@ -521,7 +464,6 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
   <div class="form-row"><label for="devLevel">等級</label><input type="number" id="devLevel" min="1" max="99" value="1" style="width:80px"><button class="btn sm" onclick="devSetLevel($('devLevel').value)">套用</button><b id="devLevelNow" style="color:var(--cyan)"></b></div>
   <div class="row-actions" style="margin:4px 0 10px"><button class="btn sm" onclick="devSetLevel(1)">Lv.1</button><button class="btn sm" onclick="devSetLevel(5)">Lv.5</button><button class="btn sm" onclick="devSetLevel(10)">Lv.10</button><button class="btn sm" onclick="devSetLevel(30)">Lv.30</button></div>
   <div class="row-actions" style="margin:0 0 8px"><button class="btn sm" onclick="devUnlockQuotes()">解鎖全部文章</button><button class="btn sm" onclick="devFakeHistory()">產生模擬紀錄</button><button class="btn sm" onclick="devFirstRun()">測試首次教學</button></div>
-  <div class="row-actions" style="margin:0 0 8px"><button class="btn sm" onclick="devAddSampleSong()">新增範例歌曲（含測試音檔）</button></div>
   <label style="display:block;margin:6px 0"><input type="checkbox" id="devNoIdle" onchange="dev.noIdle=this.checked"> 停用「停留過久」判定</label>
   <div class="note" id="devStatus" style="min-height:40px"></div>
   <div class="row-actions" style="margin-top:6px"><button class="btn sm danger" onclick="devExit()">結束開發者模式（還原存檔）</button></div>
@@ -594,7 +536,7 @@ const lsJson = (k, d) => { try { const v = JSON.parse(lsGet(k)); return v ?? d; 
 const DEV_ENABLED = true;
 const ACCOUNTS_ENABLED = false; // 帳戶／登入系統暫時停用（程式保留，之後再處理）
 const dev = { on: false, level: null, noIdle: false, forceFirstRun: false };
-const DEF_CATS = ['未分類', '文章', '歌詞', '文章收藏'];
+const DEF_CATS = ['未分類', '文章', '文章收藏'];
 const REG_KEY = 'typing_accounts_v1';
 let reg = { accounts: {}, current: null }, acct = null;
 const KP = () => 'typing_acc_' + acct + '_';
@@ -602,7 +544,7 @@ const K = { get profile() { return KP() + 'profile'; }, get hist() { return KP()
   old: 'solo_typing_player_data', lp: 'typing_practice_player_data', lh: 'typing_history_v1', ll: 'typing_library_v1', lt: 'typing_tutorial_completed' };
 let playerData, history, library, activity;
 function freshState() {
-  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, kpKeyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false, kpStats: {} };
+  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, kpKeyErrors: {}, bcount: {}, customText: '', libMigrated: false, kpStats: {} };
   history = []; library = { items: [], categories: [...DEF_CATS] }; activity = [];
 }
 freshState();
@@ -619,6 +561,7 @@ function loadAll() {
   const lib = lsJson(K.lib, null);
   if (lib && Array.isArray(lib.items)) library = { items: lib.items, categories: lib.categories || library.categories };
   DEF_CATS.forEach(c => { if (!library.categories.includes(c)) library.categories.push(c); });
+  library.items.forEach(i => { if (i && i.type === 'lyrics') { i.type = 'text'; delete i.meta; } }); // 舊版的歌詞文本改成一般文本
   if (playerData.customText && !playerData.libMigrated) {
     library.items.push({ id: uid(), name: '先前匯入的文本', category: '文章', type: 'file', text: playerData.customText, created: Date.now(), updated: Date.now() });
     playerData.customText = ''; saveLib();
@@ -653,15 +596,6 @@ function shakeScreen() {
   document.body.classList.remove('shake-error'); void document.body.offsetWidth; document.body.classList.add('shake-error');
   setTimeout(() => document.body.classList.remove('shake-error'), 300);
 }
-/* 音檔存放（IndexedDB；開發者模式只存在記憶體） */
-const AudioStore = {
-  db: null, mem: new Map(), key: id => acct + '|' + id,
-  open() { return new Promise((res, rej) => { if (this.db) return res(this.db); try { const r = indexedDB.open('typing_audio_v1', 1); r.onupgradeneeded = () => r.result.createObjectStore('blobs'); r.onsuccess = () => { this.db = r.result; res(this.db); }; r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
-  async tx(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('blobs', mode), rq = fn(t.objectStore('blobs')); t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); }); },
-  put(id, blob) { if (dev.on) { this.mem.set(this.key(id), blob); return Promise.resolve(); } return this.tx('readwrite', s => s.put(blob, this.key(id))); },
-  get(id) { const k = this.key(id); if (this.mem.has(k)) return Promise.resolve(this.mem.get(k)); return this.tx('readonly', s => s.get(k)); },
-  del(id) { this.mem.delete(this.key(id)); return dev.on ? Promise.resolve() : this.tx('readwrite', s => s.delete(this.key(id))); }
-};
 const saveReg = () => lsSet(REG_KEY, JSON.stringify(reg));
 function startAuth() {
   reg = lsJson(REG_KEY, { accounts: {}, current: null });
@@ -1012,7 +946,7 @@ function switchTab(name) {
   const done = isTutorialCompleted();
   if (!done) name = 'tutorial';
   if (isPlaying || kpActive) return;
-  applyShellLock(!done); closeImeGate(); stopPreview(); activeTutorial = null;
+  applyShellLock(!done); closeImeGate(); activeTutorial = null;
   currentTab = name;
   Object.keys(PAGES).forEach(k => $(PAGES[k]).style.display = k === name ? 'block' : 'none');
   Object.keys(TABS).forEach(k => $(TABS[k]).classList.toggle('active', k === name));
@@ -1043,52 +977,25 @@ function calcStreak() {
   while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-let chartSeq = 0;
-function smoothPath(pts) {
-  if (pts.length < 2) return '';
-  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2, lo = Math.min(p1[1], p2[1]), hi = Math.max(p1[1], p2[1]);
-    const c1y = Math.max(lo, Math.min(hi, p1[1] + (p2[1] - p0[1]) / 6)), c2y = Math.max(lo, Math.min(hi, p2[1] - (p3[1] - p1[1]) / 6));
-    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${c1y.toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-  return d;
-}
-function lineChart(vals, color = '#2ee6ff') {
+function lineChart(vals) {
+  const W = 560, H = 190, L = 34, B = 22, T = 10;
   if (vals.length < 1) return '<div class="empty">完成挑戰後，這裡會畫出你的 WPM 成長曲線。</div>';
-  const W = 520, H = 230, L = 40, R = 16, T = 26, B = 32, n = vals.length, id = 'lc' + (++chartSeq);
-  const top = Math.max(20, Math.ceil(Math.max(...vals) * 1.15 / 20) * 20), step = top / 4;
-  const X = i => n === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1), Y = v => T + (H - T - B) * (1 - v / top);
-  const avgV = vals.reduce((a, v) => a + v, 0) / n, bestI = vals.indexOf(Math.max(...vals)), last = n - 1;
+  const max = Math.max(10, ...vals) * 1.15, n = vals.length;
+  const X = i => L + (n === 1 ? (W - L - 10) / 2 : i * (W - L - 12) / (n - 1)), Y = v => T + (H - T - B) * (1 - v / max);
   let g = '';
-  for (let i = 0; i <= 4; i++) { const v = step * i, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${i === 0 ? '#6a60b8' : '#2b2457'}" stroke-width="1" ${i === 0 ? '' : 'stroke-dasharray="2 5"'}/><text x="${L - 8}" y="${y + 5}" text-anchor="end">${v}</text>`; }
-  const every = Math.max(1, Math.ceil(n / 7));
-  for (let i = 0; i < n; i++) if (i % every === 0 || i === last) g += `<text x="${X(i)}" y="${H - 10}" text-anchor="middle">${i + 1}</text>`;
-  const pts = vals.map((v, i) => [X(i), Y(v)]);
-  const line = smoothPath(pts), area = n > 1 ? `${line} L${X(last)},${Y(0)} L${X(0)},${Y(0)} Z` : '';
-  const ay = Y(avgV);
-  const avgLine = n > 1 ? `<line x1="${L}" x2="${W - R}" y1="${ay}" y2="${ay}" stroke="#ffd23f" stroke-width="1.5" stroke-dasharray="6 5" opacity=".85"/>` : '';
-  const dots = vals.map((v, i) => `<g><title>第 ${i + 1} 場：${v} WPM</title><circle cx="${X(i)}" cy="${Y(v)}" r="10" fill="transparent"/><circle cx="${X(i)}" cy="${Y(v)}" r="${n > 24 ? 2.5 : 3.5}" fill="#0a0618" stroke="${color}" stroke-width="2"/></g>`).join('');
-  const bubble = (i, label, col, up) => { const x = X(i), y = Y(vals[i]), w = String(label).length * 9 + 16, bx = Math.max(L, Math.min(W - R - w, x - w / 2)), by = up ? y - 30 : y + 12;
-    return `<g><rect x="${bx}" y="${Math.max(2, by)}" width="${w}" height="20" rx="3" fill="${col}"/><text x="${bx + w / 2}" y="${Math.max(2, by) + 15}" text-anchor="middle" style="fill:#0a0618;font-weight:bold">${label}</text></g>`; };
-  let marks = bubble(last, vals[last], color, true);
-  if (n > 3 && bestI !== last) marks += `<circle cx="${X(bestI)}" cy="${Y(vals[bestI])}" r="7" fill="none" stroke="#ffd23f" stroke-width="2"/>` + bubble(bestI, '★ ' + vals[bestI], '#ffd23f', true);
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="WPM 成長曲線"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".38"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${g}${area ? `<path d="${area}" fill="url(#${id})"/>` : ''}${avgLine}${n > 1 ? `<path class="glow" style="color:${color}" d="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}${dots}${marks}</svg>`;
+  for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; g += `<line x1="${L}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="#2b2457" stroke-dasharray="3 3"/><text x="2" y="${y + 4}">${Math.round(max * (1 - i / 4))}</text>`; }
+  const pts = vals.map((v, i) => `${X(i)},${Y(v)}`).join(' ');
+  const dots = vals.map((v, i) => `<rect x="${X(i) - 3}" y="${Y(v) - 3}" width="7" height="7" fill="#ff3cac"/>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">${g}<polyline points="${pts}" fill="none" stroke="#2ee6ff" stroke-width="3"/>${dots}<text x="${L}" y="${H - 4}">最近 ${n} 場</text></svg>`;
 }
 function barChart() {
-  const W = 520, H = 230, L = 44, R = 10, T = 26, B = 32, days = [];
-  for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ k: dayKey(d), l: (d.getMonth() + 1) + '/' + d.getDate(), v: 0, today: i === 0 }); }
+  const W = 560, H = 190, L = 34, B = 22, T = 10, days = [];
+  for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({ k: dayKey(d), l: (d.getMonth() + 1) + '/' + d.getDate(), v: 0 }); }
   history.forEach(h => { const d = days.find(x => x.k === dayKey(h.t)); if (d) d.v += h.chars; });
-  const total = days.reduce((a, d) => a + d.v, 0), active = days.filter(d => d.v).length, id = 'bc' + (++chartSeq);
-  const top = Math.max(100, Math.ceil(Math.max(...days.map(d => d.v)) * 1.15 / 40) * 40), step = top / 4, bw = (W - L - R) / 14, Y = v => T + (H - T - B) * (1 - v / top);
-  let g = '', bars = '';
-  for (let i = 0; i <= 4; i++) { const v = step * i, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${i === 0 ? '#6a60b8' : '#2b2457'}" stroke-width="1" ${i === 0 ? '' : 'stroke-dasharray="2 5"'}/><text x="${L - 8}" y="${y + 5}" text-anchor="end">${v}</text>`; }
-  days.forEach((d, i) => { const x = L + i * bw + 4, w = bw - 8, y = Y(d.v), h = Math.max(0, Y(0) - y), col = d.today ? '#2ee6ff' : '#39ff88';
-    if (d.v) bars += `<g><title>${d.l}：${d.v} 字</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#${id}${d.today ? 't' : ''})"/><text x="${x + w / 2}" y="${y - 6}" text-anchor="middle" style="fill:${col};font-size:12px">${d.v}</text></g>`;
-    else bars += `<rect x="${x}" y="${Y(0) - 3}" width="${w}" height="3" rx="1.5" fill="#2b2457"/>`;
-    if (i % 2 === 1 || d.today) bars += `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" ${d.today ? 'style="fill:#2ee6ff"' : ''}>${d.today ? '今天' : d.l}</text>`; });
-  const grad = (gid, c) => `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".35"/></linearGradient>`;
-  return `<div class="legend"><span>14 天合計 <b style="color:var(--green)">${total}</b> 字</span><span>練習 <b style="color:var(--green)">${active}</b> 天</span><span>平均每個練習日 <b style="color:var(--green)">${active ? Math.round(total / active) : 0}</b> 字</span></div><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 14 天打字量"><defs>${grad(id, '#39ff88')}${grad(id + 't', '#2ee6ff')}</defs>${g}${bars}</svg>`;
+  const max = Math.max(50, ...days.map(d => d.v)) * 1.1, bw = (W - L - 8) / 14;
+  let s = '';
+  days.forEach((d, i) => { const h = (H - T - B) * d.v / max; s += `<rect x="${L + i * bw + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" fill="${d.v ? '#39ff88' : '#2b2457'}"/>${i % 2 === 0 ? `<text x="${L + i * bw}" y="${H - 6}">${d.l}</text>` : ''}`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges"><line x1="${L}" x2="${W - 6}" y1="${H - B}" y2="${H - B}" stroke="#6a60b8"/><text x="2" y="${T + 6}">${Math.round(max)}</text><text x="2" y="${H - B}">0</text>${s}</svg>`;
 }
 let homeTab = 'keys';
 function homeSetTab(t) { homeTab = t; renderHome(); }
@@ -1097,51 +1004,48 @@ function renderHome() {
   const avg = a => a.length ? Math.round(a.reduce((x, h) => x + h.wpm, 0) / a.length) : 0;
   const level = getLevel(), curBase = (level - 1) ** 2 * 200, nextBase = level ** 2 * 200;
   const pct = Math.max(0, Math.min(100, Math.round((totalChars - curBase) / (nextBase - curBase) * 100)));
+  const card = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   const artH = history.filter(h => h.mode !== 'keys'), keyH = history.filter(h => h.mode === 'keys');
-  const isKeys = homeTab === 'keys', H = isKeys ? keyH : artH, accent = isKeys ? '#2ee6ff' : '#ff3cac';
+  const isKeys = homeTab === 'keys', H = isKeys ? keyH : artH;
+  // ---- 目前分頁的統計 ----
   const l10 = H.slice(-10), p10 = H.slice(-20, -10);
   const cs = H.reduce((x, h) => x + h.chars, 0), ss = H.reduce((x, h) => x + h.secs, 0);
   const mx = isKeys ? H.reduce((m, h) => Math.max(m, h.forced ? 0 : h.wpm), 0) : playerData.maxWpm;
   const ac = l10.length ? Math.round(l10.reduce((x, h) => x + h.acc, 0) / l10.length) : 0;
   let trend = '';
-  if (p10.length && l10.length) { const d = avg(l10) - avg(p10); trend = `<span>近 10 場比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '▲ +' : '▼ '}${d} WPM</b></span>`; }
+  if (p10.length && l10.length) { const d = avg(l10) - avg(p10); trend = `<p class="note" style="margin-top:6px">近 10 場平均比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '+' : ''}${d} WPM</b></p>`; }
   const weak = Object.entries((isKeys ? playerData.kpKeyErrors : playerData.keyErrors) || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const wmax = weak.length ? weak[0][1] : 1;
   const tsum = {}; H.slice(-20).forEach(h => h.types && Object.entries(h.types).forEach(([k, v]) => { tsum[k] = (tsum[k] || 0) + v; }));
   const tlist = Object.entries(tsum).filter(([k, v]) => ERR_TYPES[k] && v > 0).sort((a, b) => b[1] - a[1]);
-  const typesHtml = tlist.length ? `<div class="inset panel" style="margin-top:14px"><h3>失誤類型<span class="sub">近 20 場</span></h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p></div>` : '';
+  const typesHtml = tlist.length ? `<h3 style="margin:14px 0 6px">失誤類型（近 20 場）</h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p>` : '';
   const weakBtn = weak.length ? `<div class="row-actions"><button class="btn primary" onclick="${isKeys ? 'kpWeakStart()' : 'weakDrillStart()'}">▶ 弱鍵專練（${weak.slice(0, 5).map(([c]) => esc(c === ' ' ? 'Space' : c)).join(' ')}）</button></div><p class="note" style="margin-top:6px">${isKeys ? '鍵盤位置練習時，這些鍵會更常出現；每正確按 10 次，該鍵的錯誤紀錄就減 1。' : '自動挑出最常錯的鍵出練習句；每正確打 10 次，該鍵的錯誤紀錄就減 1。'}</p>` : '';
-  const tabBtn = (id, label) => `<button class="${homeTab === id ? 'on' : ''}" role="tab" aria-selected="${homeTab === id}" onclick="homeSetTab('${id}')">${label}</button>`;
-  const stat = (k, v, cls = '') => `<div class="inset stat ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
-  const chip = (em, k, v) => `<div class="inset chip"><span class="em">${em}</span><div><div class="k">${k}</div><div class="v">${v}</div></div></div>`;
-  const rows = history.slice(-8).reverse().map(h => { const wc = h.wpm >= 50 ? 'var(--green)' : h.wpm >= 30 ? 'var(--cyan)' : 'var(--ink)', ec = h.acc >= 95 ? 'var(--green)' : h.acc >= 85 ? 'var(--amber)' : 'var(--red)';
-    return `<tr><td>${dayKey(h.t).slice(5)}</td><td>${h.mode === 'keys' ? '<span class="mtag">鍵盤</span>' : '<span class="mtag" style="color:var(--mag);border-color:var(--mag)">文章</span>'}${esc((h.src || '').replace(/^(看鍵盤練習|鍵盤位置)・/, ''))}</td><td style="color:${wc}">${h.wpm}</td><td style="color:${ec}">${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`; }).join('');
+  const tabBtn = (id, label) => `<button class="btn${homeTab === id ? ' primary' : ''}" role="tab" aria-selected="${homeTab === id}" onclick="homeSetTab('${id}')">${label}</button>`;
+  // ---- 兩項合計：最近紀錄 ----
+  const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${h.mode === 'keys' ? '⌨ ' : ''}${esc((h.src || '').replace(/^(看鍵盤練習|鍵盤位置)・/, '鍵盤位置・'))}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
   $('pageHome').innerHTML = `
   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-home"/></svg><span class="grow">DESKTOP — 首頁</span><span class="wb"></span><span class="wb"></span></div>
-   <div class="win-body">
-    <div class="hero"><div class="lvl-badge"><small>LEVEL</small><b>${level}</b></div>
-     <div style="flex:1;min-width:230px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次</p>
-      <div class="xp-label"><span>下一級還差 ${Math.max(0, nextBase - totalChars)} 字</span><span>${pct}%</span></div>
-      <div class="inset xpbar wide" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div></div>
-    <div class="chips">${chip('🔥', '連續練習', calcStreak() + ' 天')}${chip('⌨', '總打字數（兩項合計）', totalChars)}${chip('📈', '練習場次（兩項合計）', history.length)}</div>
+   <div class="win-body"><div class="banner"><svg class="ico lg"><use href="#i-pyr"/></svg>
+    <div style="flex:1;min-width:220px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次　·　等級 ${level}</p>
+    <div class="inset xpbar" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div>
+    </div>
+    <div class="cards">${card('連續練習', calcStreak() + ' 天')}${card('目前等級（兩項合計）', 'Lv.' + level)}${card('總打字數（兩項合計）', totalChars)}</div>
    </div></div>
   <div class="win" style="margin-top:16px"><div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">練習統計（兩項分開計算）</span></div>
    <div class="win-body">
-    <div class="tabs" role="tablist">${tabBtn('keys', '⌨ 鍵盤位置')}${tabBtn('art', '📄 句子文章')}</div>
-    <div class="stats">${stat('最高 WPM', mx, 'hl')}${stat('近10場平均 WPM', avg(l10))}${stat('近10場正確率', ac + '<small>%</small>', 'gr')}${stat('練習場次', H.length)}${stat('總打字數', cs)}${stat('總練習時間', fmtTime(ss))}</div>
-    <div class="split">
-     <div class="inset panel"><h3>WPM 成長曲線<span class="sub">最近 ${Math.min(20, H.length)} 場・右側最新</span></h3>
-      <div class="legend"><span><i style="background:${accent}"></i>每場 WPM</span><span><i style="background:#ffd23f"></i>平均 ${H.length ? Math.round(H.slice(-20).reduce((a, h) => a + h.wpm, 0) / H.slice(-20).length) : 0}</span>${trend}</div>
-      ${lineChart(H.slice(-20).map(h => h.wpm), accent)}</div>
-     <div><div class="inset panel"><h3>最常打錯的鍵</h3>
-      ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div><i style="width:${Math.round(v / wmax * 100)}%"></i></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
-      ${weakBtn}</div>${typesHtml}</div>
+    <div class="home-tabs" role="tablist" style="display:flex;gap:8px;margin-bottom:12px">${tabBtn('keys', '⌨ 鍵盤位置')}${tabBtn('art', '📄 句子文章')}</div>
+    <div class="cards">${card('最高 WPM', mx)}${card('近10場平均 WPM', avg(l10))}${card('近10場正確率', ac + '%')}${card('練習場次', H.length)}${card('總打字數', cs)}${card('總練習時間', fmtTime(ss))}</div>
+    <div class="grid2" style="margin-top:14px">
+     <div><h3 style="margin:0 0 6px">WPM 成長曲線</h3>${lineChart(H.slice(-20).map(h => h.wpm))}${trend}</div>
+     <div><h3 style="margin:0 0 6px">最常打錯的鍵</h3>
+      ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
+      ${weakBtn}${typesHtml}
+     </div>
     </div>
    </div></div>
   <div class="grid2" style="margin-top:16px">
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">近 14 天打字量（兩項合計）</span></div><div class="win-body">${barChart()}</div></div>
    <div class="win"><div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">最近紀錄（兩項合計）</span></div><div class="win-body">
-    ${rows ? `<div style="overflow-x:auto"><table class="tbl nowrap"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table></div>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
+    ${rows ? `<table class="tbl"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
    </div></div>
   </div>`;
 }
@@ -1154,7 +1058,7 @@ function prepareText(raw, type) {
   const rawLines = t.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(l => /[A-Za-z0-9]/.test(l));
   if (!rawLines.length || !/[A-Za-z]/.test(rawLines.join(' '))) return { lines: [], removed };
   const med = [...rawLines.map(l => l.length)].sort((a, b) => a - b)[Math.floor(rawLines.length / 2)];
-  const lineMode = type === 'lyrics' || (rawLines.length >= 3 && med <= 90);
+  const lineMode = (rawLines.length >= 3 && med <= 90);
   const lines = [];
   // 同一個段落／同一行被切成多行時，切口處保留一個空白（要按空白鍵才會換到下一行）；段落或整行的結尾不需要
   const pushUnit = (u, more) => {
@@ -1170,28 +1074,10 @@ function prepareText(raw, type) {
   return { lines: out, removed };
 }
 
-/* 歌詞解析：支援 LRC 時間軸（[mm:ss.xx] 歌詞） */
-function parseLyrics(raw) {
-  const src = String(raw || '').replace(/\r/g, '\n'), re = /\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/g, entries = [];
-  let nonEmpty = 0;
-  src.split('\n').forEach(line => {
-    const ts = [...line.matchAll(re)], text = line.replace(re, '').trim();
-    if (/^\[[a-z]{2,}:/i.test(line.trim()) && !ts.length) return;
-    if (!text) return; nonEmpty++;
-    ts.forEach(m => entries.push({ t: +m[1] * 60 + +m[2] + (m[3] ? +('0.' + m[3]) : 0), text }));
-  });
-  if (entries.length && entries.length >= nonEmpty * 0.5) {
-    entries.sort((x, y) => x.t - y.t);
-    const lines = entries.map(e => ({ t: e.t, text: prepareText(e.text, 'lyrics').lines.join('') })).filter(l => l.text);
-    if (lines.length) return { timed: true, lines };
-  }
-  return { timed: false, lines: prepareText(raw, 'lyrics').lines.map(text => ({ t: null, text })) };
-}
-
 /* ================= 倉庫 ================= */
-let libState = { cat:'__all', sel:null, q:'', sort:'updated', view:'files', songs:[], songSel:null, status:'' };
+let libState = { cat:'__all', sel:null, q:'', sort:'updated', status:'' };
 const libItem = id => library.items.find(i => i.id === id);
-function renderLibrary() { libState.view === 'songs' ? renderSongs() : renderFiles(); }
+function renderLibrary() { renderFiles(); }
 function renderFiles() {
   const L = libState;
   let items = library.items.filter(i => (L.cat === '__all' || i.category === L.cat) && (!L.q || (i.name + ' ' + i.text).toLowerCase().includes(L.q.toLowerCase())));
@@ -1199,59 +1085,25 @@ function renderFiles() {
   const cnt = c => library.items.filter(i => i.category === c).length;
   const cur = L.sel === '__new' ? { id:null, name:'', category: L.cat === '__all' ? '未分類' : L.cat, text:'', type:'text' } : libItem(L.sel);
   $('libRoot').innerHTML = `
-  <div class="lib-bar"><button class="btn primary" onclick="libNew()">＋ 貼上文字</button><button class="btn" onclick="$('libFile').click()">📂 匯入 .txt / .lrc（可多選）</button><button class="btn" onclick="libState.view='songs';renderLibrary()">${getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 '}歌曲／歌詞</button>
+  <div class="lib-bar"><button class="btn primary" onclick="libNew()">＋ 貼上文字</button><button class="btn" onclick="$('libFile').click()">📂 匯入 .txt（可多選）</button>
    <input type="search" id="libSearch" placeholder="搜尋名稱或內容…" value="${esc(L.q)}" oninput="libState.q=this.value;renderFilesKeepFocus()" style="flex:1;min-width:140px">
    <select onchange="libState.sort=this.value;renderLibrary()"><option value="updated" ${L.sort === 'updated' ? 'selected' : ''}>最近更新</option><option value="name" ${L.sort === 'name' ? 'selected' : ''}>名稱</option></select>
-   <input type="file" id="libFile" accept=".txt,.lrc,text/plain" multiple style="display:none" onchange="libImportFiles(event)"></div>
+   <input type="file" id="libFile" accept=".txt,text/plain" multiple style="display:none" onchange="libImportFiles(event)"></div>
   <div class="note" id="libStatus" style="margin-bottom:8px">${esc(L.status)}</div>
   <div class="lib-grid">
    <div class="inset" style="padding:6px"><h3 style="margin:4px 6px 8px">分類</h3><div class="lib-cats">
     <button class="${L.cat === '__all' ? 'on' : ''}" onclick="libState.cat='__all';renderLibrary()">全部 (${library.items.length})</button>
     ${library.categories.map((c, i) => `<button class="${L.cat === c ? 'on' : ''}" onclick="libState.cat=library.categories[${i}];renderLibrary()">${esc(c)} (${cnt(c)})</button>`).join('')}
     <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" onclick="catAdd()">＋</button><button class="btn sm" style="width:auto" onclick="catRename()">改名</button><button class="btn sm danger" style="width:auto" onclick="catDelete()">刪除</button></div></div></div>
-   <div class="inset lib-list" style="padding:4px">${items.length ? items.map(i => `<button class="it ${L.sel === i.id ? 'on' : ''}" onclick="libPick('${i.id}')"><b>${esc(i.name)}</b>${i.type === 'lyrics' ? '<span class="tag">歌詞</span>' : i.type === 'builtin' ? '<span class="tag">文章</span>' : ''}<small>${esc(i.category)}・${i.text.length} 字元・${dayKey(i.updated || i.created).slice(5)}</small></button>`).join('') : '<div class="empty">這裡還沒有文本。<br>貼上文字或匯入 .txt 吧！</div>'}</div>
+   <div class="inset lib-list" style="padding:4px">${items.length ? items.map(i => `<button class="it ${L.sel === i.id ? 'on' : ''}" onclick="libPick('${i.id}')"><b>${esc(i.name)}</b>${i.type === 'builtin' ? '<span class="tag">文章</span>' : ''}<small>${esc(i.category)}・${i.text.length} 字元・${dayKey(i.updated || i.created).slice(5)}</small></button>`).join('') : '<div class="empty">這裡還沒有文本。<br>貼上文字或匯入 .txt 吧！</div>'}</div>
    <div>${cur && cur.type === 'builtin' ? builtinPanel(cur) : cur ? `
     <div class="form-row" style="margin-top:0"><label for="edName">名稱</label><input type="text" id="edName" value="${esc(cur.name)}" style="flex:1" placeholder="為文本命名"></div>
     <div class="form-row"><label for="edCat">分類</label><select id="edCat">${library.categories.map(c => `<option ${c === cur.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
-    <textarea id="edText" rows="12" placeholder="在這裡貼上或輸入英文文本…（歌詞可貼上帶時間軸的 LRC）" oninput="edInfo()">${esc(cur.text)}</textarea><div class="note" id="edInfo"></div>${cur.type === 'lyrics' && cur.id ? lyricsExtras(cur) : ''}
+    <textarea id="edText" rows="12" placeholder="在這裡貼上或輸入英文文本…" oninput="edInfo()">${esc(cur.text)}</textarea><div class="note" id="edInfo"></div>
     <div class="row-actions"><button class="btn primary" onclick="libSave()">💾 儲存</button>${cur.id ? `<button class="btn" onclick="libChallenge('${cur.id}')">▶ 用此文本挑戰</button><button class="btn" onclick="libDup('${cur.id}')">複製一份</button><button class="btn danger" onclick="libDelete('${cur.id}')">刪除</button>` : ''}</div>` : '<div class="empty">選擇左側文本進行編輯，<br>或按「＋ 貼上文字」新增。</div>'}</div>
   </div>
   <p class="note" style="margin-top:12px">🎁 文章收藏：內建文章每次挑戰打完 ${Math.round(ARTICLE_RATIO * 100)}% 以上（耐力通關打完整篇最快）算練習一次，累計 ${UNLOCK_AFTER} 次就永久收進這裡，之後可無限次閱讀全文、中文摘要與重點詞彙，並隨時挑戰。目前已收藏 ${library.items.filter(i => i.type === 'builtin' && masterLibrary.some(m => m.id === i.bid)).length} / ${masterLibrary.length} 篇。</p>`;
   edInfo();
-  if (cur && cur.type === 'lyrics' && cur.id) audCheck(cur.id);
-}
-function loadLyricFile(input, targetId) {
-  const f = input.files && input.files[0]; input.value = ''; if (!f) return;
-  if (f.size > 2 * 1024 * 1024) { alert('檔案超過 2MB，請選擇較小的檔案。'); return; }
-  const r = new FileReader();
-  r.onload = () => {
-    const ta = $(targetId); if (!ta) return;
-    ta.value = String(r.result || '').replace(/^\uFEFF/, '');
-    if (targetId === 'edText') { edInfo(); const nm = $('edName'); if (nm && !nm.value.trim()) nm.value = f.name.replace(/\.(txt|lrc)$/i, ''); }
-  };
-  r.onerror = () => alert('讀取檔案失敗，請重試。');
-  r.readAsText(f, 'UTF-8');
-}
-function lyricsExtras(c) {
-  return `<div class="dialog" style="border-color:var(--amber);margin-top:8px"><b style="color:var(--amber)">🎧 完整歌曲音檔（選填）</b><br><span class="note">歌曲挑戰會從頭完整播放你自己的音檔。貼上帶時間軸的 LRC 歌詞（例如 [01:23.45] 歌詞），音樂會精準對應每一句；沒有時間軸就依字數分配整首歌的時間。音檔只存在你的瀏覽器裡。</span>
-  <div class="form-row" style="margin:6px 0 0"><span id="audStatus" class="note">檢查中…</span><input type="file" accept="audio/*" onchange="libAttachAudio('${c.id}',this)"><button class="btn sm danger" onclick="libDetachAudio('${c.id}')">移除音檔</button></div>
-  <div class="form-row" style="margin:6px 0 0"><span class="note">📄 匯入歌詞檔（.lrc / .txt）</span><input type="file" accept=".lrc,.txt,text/plain" onchange="loadLyricFile(this,'edText')"></div><p class="note">匯入後會填入上方歌詞欄，按「儲存」才會寫入。</p></div>`;
-}
-async function audCheck(id) {
-  const el = $('audStatus'); if (!el) return;
-  try { const blob = await AudioStore.get(id); const it = libItem(id); if ($('audStatus')) $('audStatus').textContent = blob ? `已附音檔：${(it && it.meta && it.meta.audioName) || '音檔'}（${(blob.size / 1048576).toFixed(1)} MB）` : '尚未附音檔'; } catch (e) { if ($('audStatus')) $('audStatus').textContent = '無法讀取音檔儲存區'; }
-}
-async function libAttachAudio(id, input) {
-  const f = input.files && input.files[0]; input.value = ''; if (!f) return;
-  if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)) { alert('請選擇音訊檔（mp3、m4a、wav、ogg…）。'); return; }
-  if (f.size > 80 * 1024 * 1024) { alert('音檔超過 80MB，請選擇較小的檔案。'); return; }
-  try { await AudioStore.put(id, f); const it = libItem(id); it.meta = { ...(it.meta || {}), hasAudio: true, audioName: f.name }; it.updated = Date.now(); saveLib(); logAct('lib', '附上音檔 ' + it.name); libState.status = '已附上音檔'; renderFiles(); }
-  catch (e) { alert('儲存音檔失敗（瀏覽器儲存空間可能不足）。'); }
-}
-async function libDetachAudio(id) {
-  const it = libItem(id); if (!it || !confirm('確定移除這首歌的音檔？')) return;
-  try { await AudioStore.del(id); } catch (e) {}
-  it.meta = { ...(it.meta || {}), hasAudio: false, audioName: '' }; saveLib(); libState.status = '已移除音檔'; renderFiles();
 }
 function builtinPanel(c) {
   const vocab = (c.vocab || []).map(v => `<span class="tag" style="background:var(--cyan);margin:2px">${esc(v[0])}</span> ${esc(v[1])}`).join('　');
@@ -1268,8 +1120,7 @@ function renderFilesKeepFocus() { const pos = $('libSearch').selectionStart; ren
 function edInfo() {
   const t = $('edText'); if (!t) return;
   const cur = libItem(libState.sel); const p = prepareText(t.value, cur && cur.type);
-  const pl = cur && cur.type === 'lyrics' ? parseLyrics(t.value) : null;
-  $('edInfo').textContent = `可練習 ${p.lines.length} 行${p.removed ? `（將略過 ${p.removed} 個無法用英文鍵盤輸入的字元）` : ''}${pl && pl.timed ? `；偵測到時間軸（${pl.lines.length} 句）` : ''}`;
+  $('edInfo').textContent = `可練習 ${p.lines.length} 行${p.removed ? `（將略過 ${p.removed} 個無法用英文鍵盤輸入的字元）` : ''}`;
 }
 function libNew() { libState.sel = '__new'; renderFiles(); $('edName').focus(); }
 function libPick(id) { libState.sel = id; renderFiles(); }
@@ -1282,24 +1133,22 @@ function libSave() {
   Object.assign(it, { name, category: cat, text, updated: Date.now() });
   libState.sel = it.id; libState.status = `已儲存「${name}」`; logAct('lib', '儲存 ' + name); saveLib(); renderFiles();
 }
-function libDelete(id) { const it = libItem(id); if (!it || !confirm(`確定刪除「${it.name}」？`)) return; if (it.type === 'lyrics') AudioStore.del(id).catch(() => {});
+function libDelete(id) { const it = libItem(id); if (!it || !confirm(`確定刪除「${it.name}」？`)) return;
   library.items = library.items.filter(i => i.id !== id); libState.sel = null; libState.status = '已刪除'; logAct('lib', '刪除 ' + it.name); saveLib(); renderFiles(); }
-async function libDup(id) { const it = libItem(id); if (!it) return; const c = { ...it, id: uid(), name: it.name + '（複本）', created: Date.now(), updated: Date.now() }; if (it.meta && it.meta.hasAudio) { try { const bl = await AudioStore.get(id); if (bl) await AudioStore.put(c.id, bl); else c.meta = { ...c.meta, hasAudio: false }; } catch (e) { c.meta = { ...c.meta, hasAudio: false }; } } library.items.push(c); libState.sel = c.id; saveLib(); renderFiles(); }
+function libDup(id) { const it = libItem(id); if (!it) return; const c = { ...it, id: uid(), name: it.name + '（複本）', created: Date.now(), updated: Date.now() }; library.items.push(c); libState.sel = c.id; saveLib(); renderFiles(); }
 function libChallenge(id) {
-  const t = libItem(id); if (t && t.type === 'lyrics' && getLevel() < SONG_LEVEL) { alert(`自選歌曲需要等級 ${SONG_LEVEL} 才能挑戰（目前 Lv.${getLevel()}）。`); return; }
   libState.pick = id; switchTab('game'); $('modeSelect').value = 'custom'; $('libSelect').value = id; toggleModeSettings(); }
 function libImportFiles(ev) {
   const files = [...ev.target.files]; ev.target.value = ''; if (!files.length) return;
   let ok = 0, bad = [], pending = files.length;
   files.forEach(f => {
-    if (!/\.(txt|lrc)$/i.test(f.name) && f.type !== 'text/plain') { bad.push(f.name); if (!--pending) fin(); return; }
+    if (!/\.txt$/i.test(f.name) && f.type !== 'text/plain') { bad.push(f.name); if (!--pending) fin(); return; }
     if (f.size > 2 * 1024 * 1024) { bad.push(f.name + '（超過 2MB）'); if (!--pending) fin(); return; }
     const r = new FileReader();
     r.onload = () => {
       const text = String(r.result || '').replace(/^\uFEFF/, '');
       if (prepareText(text).lines.length) {
-        const lyr = /\.lrc$/i.test(f.name) || parseLyrics(text).timed;
-        library.items.push({ id: uid(), name: f.name.replace(/\.(txt|lrc)$/i, ''), category: lyr ? '歌詞' : (libState.cat === '__all' ? '未分類' : libState.cat), type: lyr ? 'lyrics' : 'file', text: text.slice(0, 200000), meta: lyr ? { hasAudio: false } : undefined, created: Date.now(), updated: Date.now() }); ok++;
+        library.items.push({ id: uid(), name: f.name.replace(/\.txt$/i, ''), category: libState.cat === '__all' ? '未分類' : libState.cat, type: 'file', text: text.slice(0, 200000), created: Date.now(), updated: Date.now() }); ok++;
       } else bad.push(f.name + '（沒有英文內容）');
       if (!--pending) fin();
     };
@@ -1320,83 +1169,20 @@ function catDelete() {
   library.items.forEach(i => { if (i.category === c) i.category = '未分類'; }); library.categories = library.categories.filter(x => x !== c); libState.cat = '__all'; saveLib(); renderFiles();
 }
 
-/* ---- 歌曲搜尋與試聽（歌詞由玩家自行貼上） ---- */
-let previewAudio = null, previewIdx = -1;
-function stopPreview() { if (previewAudio) { previewAudio.pause(); previewAudio = null; } previewIdx = -1; document.querySelectorAll('.pv-btn').forEach(b => b.textContent = '▶ 試聽'); }
-function togglePreview(i) {
-  const s = libState.songs[i]; if (!s || !s.previewUrl) return;
-  if (previewIdx === i) { stopPreview(); return; }
-  stopPreview(); previewAudio = new Audio(s.previewUrl); previewIdx = i;
-  previewAudio.play().catch(() => { libState.status = '無法播放試聽（瀏覽器可能阻擋了音訊）'; });
-  previewAudio.onended = stopPreview;
-  document.querySelectorAll('.pv-btn').forEach(b => b.textContent = +b.dataset.i === i ? '⏹ 停止' : '▶ 試聽');
-}
 function jsonp(url) {
   return new Promise((res, rej) => { const cb = 'itcb' + Date.now(); const sc = document.createElement('script'); const t = setTimeout(() => { sc.remove(); rej(new Error('timeout')); }, 8000);
     window[cb] = d => { clearTimeout(t); sc.remove(); delete window[cb]; res(d); }; sc.onerror = () => { clearTimeout(t); rej(new Error('network')); }; sc.src = url + '&callback=' + cb; document.head.appendChild(sc); });
 }
-async function songSearch() {
-  const q = $('songQ').value.trim(); if (!q) return;
-  libState.songQ = q; $('songList').innerHTML = '<div class="empty">搜尋中…</div>'; stopPreview();
-  const url = 'https://itunes.apple.com/search?' + new URLSearchParams({ term: q, media: 'music', entity: 'song', limit: '20' });
-  try {
-    let data; try { data = await (await fetch(url)).json(); } catch (e) { data = await jsonp(url); }
-    libState.songs = data.results || []; libState.songSel = null; renderSongList();
-  } catch (e) { $('songList').innerHTML = '<div class="empty">無法連線到音樂搜尋服務，請檢查網路後再試。</div>'; }
-}
-function renderSongs() {
-  const L = libState, lv = getLevel(), locked = lv < SONG_LEVEL;
-  const need = Math.max(0, (SONG_LEVEL - 1) ** 2 * 200 - totalCharsAll());
-  const back = `<div class="lib-bar"><button class="btn" onclick="stopPreview();libState.view='files';renderLibrary()">← 回到倉庫</button><b style="color:var(--amber)">🎵 歌曲／歌詞挑戰</b></div>`;
-  const lyricsNote = `<div class="dialog" style="border-color:var(--amber)"><b style="color:var(--amber)">關於歌詞</b>　歌詞受著作權保護，所以本遊戲<b>不提供、也不自動下載歌詞</b>。請自行貼上你有權使用的歌詞，內容只會存在你的瀏覽器裡，僅供個人打字練習。</div>`;
-  if (locked) {
-    $('libRoot').innerHTML = back + `<div class="dialog" style="border-color:var(--red)"><h3 style="color:var(--red);margin-bottom:6px">🔒 自選歌曲尚未解鎖</h3>
-      需要 <b>等級 ${SONG_LEVEL}</b>（目前 <b>Lv.${lv}</b>，還需要再打約 <b>${need}</b> 個字元）。<br><br>
-      <b style="color:var(--amber)">為什麼要等級解鎖？</b><br>歌詞的節奏快、有縮寫與口語，對還不熟悉鍵盤的人來說很容易挫折。先用內建名句與限時挑戰把基礎指法練穩，再來挑戰歌曲，不只打字更順，也能真正把歌詞裡的英文學進去。<br><br>
-      小提醒：完成內建挑戰會累積等級，也會把名句收進倉庫，一起加油！</div>` + lyricsNote;
-    return;
-  }
-  $('libRoot').innerHTML = back + `<div class="dialog" style="border-color:var(--green)"><b style="color:var(--green)">🎉 已解鎖</b>　建議先選<b>節奏慢、歌詞簡單</b>的歌曲，並把「歌曲速度」設成 0.6×～0.8× 開始，比較容易跟上，也更有成就感。</div>` + lyricsNote +
-  `<p class="note" style="margin-bottom:8px">搜尋歌名或歌手可試聽 30 秒片段。想讓整首歌<b>從頭完整播放</b>，請在存檔時附上你自己的音檔，並貼上帶時間軸的 LRC 歌詞：音樂會對應每一句歌詞；你打得比音樂快或一樣快就持續播放，比音樂慢就停下來等你打完。</p>
-  <form class="lib-bar" onsubmit="event.preventDefault();songSearch()"><input type="search" id="songQ" placeholder="輸入歌名、歌手…" value="${esc(L.songQ || '')}" style="flex:1;min-width:160px"><button class="btn primary" type="submit">🔍 搜尋</button></form>
-  <div class="lib-grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="inset lib-list" id="songList" style="padding:4px"></div><div id="songPanel"></div></div>`;
-  renderSongList(); renderSongPanel();
-}
-function renderSongList() {
-  const L = libState; if (!$('songList')) return;
-  $('songList').innerHTML = L.songs.length ? L.songs.map((s, i) => `<div class="song ${L.songSel === i ? 'on' : ''}"><img src="${esc((s.artworkUrl100 || '').replace(/^http:/, 'https:'))}" alt=""><div class="meta"><b>${esc(s.trackName)}</b><small>${esc(s.artistName)}・${esc(s.collectionName || '')}</small></div>
-    ${s.previewUrl ? `<button class="btn sm pv-btn" data-i="${i}" onclick="togglePreview(${i})">▶ 試聽</button>` : ''}<button class="btn sm" onclick="songPick(${i})">選擇</button></div>`).join('') : '<div class="empty">輸入關鍵字後按搜尋。</div>';
-}
-function songPick(i) { libState.songSel = i; renderSongList(); renderSongPanel(); }
-function renderSongPanel() {
-  const s = libState.songs[libState.songSel]; const p = $('songPanel'); if (!p) return;
-  if (!s) { p.innerHTML = '<div class="empty">選擇一首歌曲，<br>即可建立歌詞文本。</div>'; return; }
-  const q = encodeURIComponent(`${s.artistName} ${s.trackName} lyrics`);
-  p.innerHTML = `<div class="form-row" style="margin-top:0"><label>歌曲</label><b style="color:var(--cyan)">${esc(s.artistName)} - ${esc(s.trackName)}</b></div>
-   <div class="row-actions" style="margin:0 0 8px"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">🔎 在網路上搜尋歌詞</a></div>
-   <textarea id="lyricText" rows="10" placeholder="貼上你有權使用的英文歌詞（每行一句；可含 LRC 時間軸 [01:23.45]）"></textarea>
-   <div class="form-row" style="margin:6px 0"><label style="min-width:0">📄 匯入歌詞檔</label><input type="file" accept=".lrc,.txt,text/plain" onchange="loadLyricFile(this,'lyricText')"></div>
-   <div class="form-row" style="margin:6px 0"><label for="songAudioFile" style="min-width:0">🎧 音檔</label><input type="file" id="songAudioFile" accept="audio/*" style="max-width:100%"></div><p class="note">附上你自己的音檔，挑戰時會從頭完整播放（選填）。</p>
-   <div class="row-actions"><button class="btn primary" onclick="songSave(false)">💾 存進倉庫</button><button class="btn" onclick="songSave(true)">▶ 存檔並挑戰</button></div>`;
-}
-async function songSave(go) {
-  const s = libState.songs[libState.songSel], text = $('lyricText').value, af = $('songAudioFile') && $('songAudioFile').files[0];
-  if (!prepareText(text, 'lyrics').lines.length) { alert('請先貼上英文歌詞。'); return; }
-  const it = { id: uid(), name: `${s.artistName} - ${s.trackName}`, category: '歌詞', type: 'lyrics', text: text.slice(0, 200000), meta: { artist: s.artistName, title: s.trackName, previewUrl: s.previewUrl || '', artwork: s.artworkUrl100 || '' }, created: Date.now(), updated: Date.now() };
-  if (af) { try { await AudioStore.put(it.id, af); it.meta.hasAudio = true; it.meta.audioName = af.name; } catch (e) { alert('音檔儲存失敗，歌詞仍已存入。'); } }
-  library.items.push(it); saveLib(); logAct('lib', '新增歌詞 ' + it.name); stopPreview(); libState.status = `已存入「${it.name}」`;
-  if (go) libChallenge(it.id); else { libState.view = 'files'; libState.cat = '歌詞'; libState.sel = it.id; renderLibrary(); }
-}
 function refreshLibSelect() {
   refreshArticleSelect();
   const sel = $('libSelect'), prev = sel.value;
-  sel.innerHTML = library.items.length ? library.categories.map(c => { const its = library.items.filter(i => i.category === c); return its.length ? `<optgroup label="${esc(c)}">${its.map(i => `<option value="${i.id}">${i.type === 'lyrics' ? (getLevel() < SONG_LEVEL ? '🔒 ' : '🎵 ') : ''}${esc(i.name)}</option>`).join('')}</optgroup>` : ''; }).join('') : '<option value="">（倉庫是空的）</option>';
+  sel.innerHTML = library.items.length ? library.categories.map(c => { const its = library.items.filter(i => i.category === c); return its.length ? `<optgroup label="${esc(c)}">${its.map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join('')}</optgroup>` : ''; }).join('') : '<option value="">（倉庫是空的）</option>';
   if (prev && libItem(prev)) sel.value = prev;
   $('libSelectHint').innerHTML = library.items.length ? '' : '<a href="#" style="color:var(--cyan)" onclick="switchTab(\'library\');return false">前往倉庫新增</a>';
 }
 
 /* ================= 內建名句（練習 3 次後永久收進倉庫） ================= */
-const UNLOCK_AFTER = 3, SONG_LEVEL = 5, ARTICLE_RATIO = 0.4;
+const UNLOCK_AFTER = 3, ARTICLE_RATIO = 0.4;
 function makeBuiltinItem(b) { return { id: 'b_' + b.id, bid: b.id, type: 'builtin', name: b.title, category: '文章收藏', text: b.text, source: b.source, zh: b.zh, intro: b.intro, vocab: b.vocab, created: Date.now(), updated: Date.now() }; }
 const masterLibrary = [
   { id:'a01', title:'小步習慣', text:"Most people think big changes need big efforts. In truth, a small step repeated every day is stronger than one huge leap you take only once.\n\nImagine you want to read more. You decide to read just one page each evening. It takes two minutes, so there is no reason to skip it. After a week, you have read seven pages. After a year, you have finished several books without ever feeling rushed.\n\nThe secret is that small steps remove fear. When a task looks tiny, your mind stops arguing with you. You simply begin, and beginning is the hardest part. Soon the habit becomes part of your day, like brushing your teeth.\n\nSo do not wait for the perfect moment or a burst of motivation. Choose one small action, attach it to something you already do, and repeat it. Progress will arrive quietly, one day at a time.", source:"原創文章｜英打練習室", zh:"大改變不一定需要大力氣：每天重複一個很小的動作，比偶爾一次的大跳躍更有力。把小行動綁在已有的習慣上，進步會悄悄累積。", intro:"勵志短文，句子簡單、節奏平穩，很適合當作第一篇練習。學習重點：用 so 表示結果、用 when 引導條件，以及 repeat、attach 等常用動詞。", vocab:[['effort','努力'],['leap','躍進'],['rushed','匆忙的'],['attach','連結、附加'],['progress','進步']] },
@@ -1435,34 +1221,6 @@ function toggleModeSettings() {
   const wk = weakKeys(); $('weakNote').style.display = m === 'weak' ? 'block' : 'none';
   $('weakNote').innerHTML = wk.length ? `針對你最常打錯的鍵出題：<b style="color:var(--amber)">${wk.map(k => esc(k === ' ' ? 'Space' : k)).join('　')}</b>。共 12 行，不限時；每正確打 10 次，該鍵的錯誤紀錄就會減 1。` : '還沒有錯誤紀錄，先完成幾次挑戰，系統就會找出你的弱鍵。';
   $('textPickGroup').style.display = m === 'custom' ? 'flex' : 'none';
-  songInfo();
-}
-function songItemSelected() { const it = $('modeSelect').value === 'custom' ? libItem($('libSelect').value) : null; return it && it.type === 'lyrics' ? it : null; }
-function songInfo() {
-  const it = songItemSelected(), box = $('songOpts');
-  if (!it) { box.style.display = 'none'; return; }
-  box.style.display = 'block';
-  const full = !!(it.meta && it.meta.hasAudio), prev = !full && !!(it.meta && it.meta.previewUrl), parsed = parseLyrics(it.text), rate = +$('songRate').value;
-  $('songPreviewBlk').style.display = prev ? 'block' : 'none'; $('songFullBlk').style.display = full ? 'block' : 'none'; $('songRateRow').style.display = (full || prev) ? 'flex' : 'none';
-  let msg = '';
-  if (full) {
-    $('songIntroRow').style.display = parsed.timed ? 'none' : 'flex';
-    if (parsed.timed) {
-      const ts = parsed.lines, span = ts[ts.length - 1].t - ts[0].t, chars = ts.slice(0, -1).reduce((a, l) => a + l.text.length, 0), wpm = span > 0 ? Math.round((chars / 5) / ((span / rate) / 60)) : 0;
-      msg = `偵測到時間軸（${ts.length} 句）：音樂會從頭完整播放並對應每一句，平均約需 <b style="color:var(--amber)">${wpm} WPM</b> 才不會讓音樂停下來。`;
-    } else msg = `沒有時間軸：音樂從頭完整播放，依字數把整首歌分配給 ${parsed.lines.length} 句。若歌曲有前奏，可填入前奏秒數讓對應更準。`;
-  } else if (prev) {
-    const start = Math.max(0, (+$('songFrom').value || 1) - 1), n = +$('songLines').value, seg = parsed.lines.slice(start, start + n), chars = seg.reduce((a, l) => a + l.text.length, 0);
-    msg = `這首歌只有 30 秒試聽片段（要完整播放請到倉庫附上你的音檔）。本次 ${seg.length} 句、${chars} 字元，約需 <b style="color:var(--amber)">${Math.round((chars / 5) / ((30 / rate) / 60))} WPM</b>。` + (!seg.length ? '<br><span style="color:var(--red)">起始行超過歌詞長度。</span>' : '');
-  } else msg = '這首歌還沒有音檔，將以一般文本方式挑戰（可在倉庫為它附上你的音檔）。';
-  $('songInfoTxt').innerHTML = msg;
-}
-let songSrc = null, songTimes = null, songKind = null, songIntroSec = 0;
-async function resolveSongSource(it) {
-  if (songSrc && songSrc.blobUrl) URL.revokeObjectURL(songSrc.blobUrl);
-  songSrc = null;
-  if (it.meta && it.meta.hasAudio) { try { const blob = await AudioStore.get(it.id); if (blob) { const u = URL.createObjectURL(blob); songSrc = { kind: 'full', url: u, blobUrl: u }; return; } } catch (e) {} }
-  if (it.meta && it.meta.previewUrl) songSrc = { kind: 'preview', url: it.meta.previewUrl };
 }
 /* ================= 弱鍵專練 ================= */
 let hitCount = {}, lastErr = null, errNotice = false, errWeighted = 0, errTypeCounts = {};
@@ -1492,7 +1250,7 @@ function weakDrillStart() {
 
 function pickSentences() {
   const m = $('modeSelect').value;
-  songStop(); songTimes = null; songKind = null; sessionBid = null;
+  sessionBid = null;
   if (m === 'weak') {
     const keys = weakKeys(); if (!keys.length) return false;
     activeSentences = buildWeakDrill(keys).map(text => ({ text, source: '弱鍵專練' }));
@@ -1500,13 +1258,8 @@ function pickSentences() {
   }
   if (m === 'custom') {
     const it = libItem($('libSelect').value); if (!it) return false;
-    gameSource = it.name; let lines;
-    if (it.type === 'lyrics' && songSrc) {
-      const parsed = parseLyrics(it.text);
-      if (songSrc.kind === 'full') { lines = parsed.lines.map(l => l.text); songTimes = parsed.timed ? parsed.lines.map(l => l.t) : null; songKind = 'full'; songIntroSec = Math.max(0, +$('songIntro').value || 0); }
-      else { const start = Math.max(0, (+$('songFrom').value || 1) - 1), n = +$('songLines').value; lines = parsed.lines.map(l => l.text).slice(start, start + n); songKind = 'preview'; if (!lines.length) { alert('起始行超過歌詞長度，請調整。'); return false; } }
-      songPrepare(it, +$('songRate').value);
-    } else lines = prepareText(it.text, it.type).lines;
+    gameSource = it.name;
+    const lines = prepareText(it.text, it.type).lines;
     if (!lines.length) return false;
     activeSentences = lines.map(text => ({ text, source: it.name }));
   } else {
@@ -1524,15 +1277,12 @@ async function startGame(reuse = false) {
   if (!reuse && $('modeSelect').value === 'custom') {
     const it = libItem($('libSelect').value);
     if (!it) { alert('請先在倉庫新增文本，並選擇一個練習文本。'); return; }
-    if (it.type === 'lyrics' && getLevel() < SONG_LEVEL) { alert(`自選歌曲需要等級 ${SONG_LEVEL} 才能挑戰，請先到倉庫的「歌曲／歌詞」查看解鎖說明。`); return; }
-    if (it.type === 'lyrics') await resolveSongSource(it); else songSrc = null;
   }
   $('resultModal').style.display = 'none';
   requireEnglishIME(() => requireReady(() => beginGame(reuse)), () => {});
 }
 function beginGame(reuse) {
   if (!reuse && !pickSentences()) { alert('這份文本沒有可練習的英文內容。'); return; }
-  if (reuse && songMeta && songSrc) songPrepare(songMeta.item, songMeta.rate);
   gameMode = $('modeSelect').value; completedBids = [];
   currentSentenceIdx = 0; currentCharIdx = 0; totalTyped = 0; errors = 0; errorLogList = []; hitCount = {}; errWeighted = 0; errTypeCounts = {}; lastErr = null; errNotice = false;
   isPlaying = true; paused = false; hasStartedTyping = false; startTime = null; stopTimer();
@@ -1542,7 +1292,7 @@ function beginGame(reuse) {
   else { $('timeLabel').textContent = '已用時間'; $('timeVal').textContent = '0s'; }
   $('playTitle').textContent = 'TYPING.EXE — ' + gameSource;
   $('playScreen').style.display = 'block'; $('pauseModal').style.display = 'none';
-  setNotice(songAudio ? '按下第一個按鍵後，音樂與計時才會開始。' : '英文輸入法已確認；按下第一個按鍵後才開始計時。', false);
+  setNotice('英文輸入法已確認；按下第一個按鍵後才開始計時。', false);
   logAct('start', gameSource);
   renderLines(); updateStats();
 }
@@ -1580,50 +1330,19 @@ function updateStats() {
 }
 function wordAt(text, i) { let s = i, e = i; while (s > 0 && text[s - 1] !== ' ') s--; while (e < text.length && text[e] !== ' ') e++; return text.slice(s, e).replace(/[.,!?;:'"()]/g, ''); }
 function forceEndGame() { if (isPlaying) endGame('已強制結束挑戰', true); }
-function cleanupGame() { isPlaying = false; paused = false; stopTimer(); clearInterval(idleTimer); idleTimer = null; songStop(); $('pauseModal').style.display = 'none'; }
+function cleanupGame() { isPlaying = false; paused = false; stopTimer(); clearInterval(idleTimer); idleTimer = null; $('pauseModal').style.display = 'none'; }
 function leaveGameToHome() {
   if (isPlaying && !confirm('確定要結束目前挑戰並返回首頁嗎？（本次不計入紀錄）')) return;
   cleanupGame(); $('playScreen').style.display = 'none'; $('resultModal').style.display = 'none'; switchTab('home');
 }
 function returnHomeAfterResult() { $('playScreen').style.display = 'none'; $('resultModal').style.display = 'none'; switchTab('home'); }
 
-/* ---- 歌曲同步：音樂跟著歌詞一句一句播放 ---- */
-let songAudio = null, songWin = [], songWaiting = false, songTimer = null, songMeta = null;
-function songPrepare(item, rate) {
-  songStop(); songMeta = { item, rate };
-  songAudio = new Audio(songSrc.url); songAudio.preload = 'auto';
-  songAudio.playbackRate = rate; songAudio.preservesPitch = true;
-  songAudio.addEventListener('loadedmetadata', songWindows); songAudio.addEventListener('error', () => { setNotice('歌曲載入失敗，改為一般文本挑戰。', true); songStop(); });
-  songWaiting = false;
-}
-function songWindows() {
-  if (!songAudio) return;
-  const dur = songAudio.duration && isFinite(songAudio.duration) ? songAudio.duration : 30;
-  if (songTimes) { songWin = songTimes.map((t, i) => i + 1 < songTimes.length ? songTimes[i + 1] : dur); return; }
-  const intro = songKind === 'full' ? Math.min(songIntroSec, dur * 0.8) : 0, lens = activeSentences.map(s => s.text.length), sum = lens.reduce((a, b) => a + b, 0) || 1;
-  let acc = 0; songWin = lens.map(l => intro + (acc += (dur - intro) * l / sum));
-}
-function songStop() { if (songAudio) { songAudio.pause(); songAudio = null; } clearInterval(songTimer); songTimer = null; songWaiting = false; songWin = [];}
-function songStart() {
-  if (!songAudio) return;
-  songWindows(); songAudio.play().catch(() => setNotice('瀏覽器阻擋了音訊播放，請按任意鍵再試。', true));
-  clearInterval(songTimer); songTimer = setInterval(songTick, 40);
-}
-function songTick() {
-  if (!songAudio || paused || !isPlaying || songWaiting || songAudio.paused) return;
-  const i = currentSentenceIdx; if (i >= activeSentences.length) return;
-  if (songAudio.currentTime >= (songWin[i] ?? 1e9) - 0.03 || songAudio.ended) { songAudio.pause(); songWaiting = true; setNotice('🎵 音樂停下來了，打完這句歌詞就會繼續播放！', true); }
-}
-function songResume() {
-  if (!songAudio || !songWaiting) return;
-  songWaiting = false; songAudio.play().catch(() => {}); setNotice('🎵 繼續播放！', false);
-}
 
 /* ---- 暫停（小視窗＋旁邊的指法速查） ---- */
 let miniKbd = null;
 function pauseGame() {
   if (!isPlaying || paused) return;
-  paused = true; pauseStart = Date.now(); stopTimer(); if (songAudio) songAudio.pause();
+  paused = true; pauseStart = Date.now(); stopTimer();
   if (!miniKbd) miniKbd = buildKeyboard($('miniKbd'));
   miniKbd.clear();
   $('pauseModal').style.display = 'flex';
@@ -1634,7 +1353,6 @@ function resumeGame() {
   const gap = Date.now() - pauseStart;
   if (hasStartedTyping && startTime !== null) { startTime += gap; timerInterval = setInterval(updateStats, 100); }
   lastKeyAt = Date.now();
-  if (songAudio && hasStartedTyping && !songWaiting) songAudio.play().catch(() => {});
   paused = false; $('pauseModal').style.display = 'none';
   setNotice(hasStartedTyping ? '已繼續挑戰，計時繼續。' : '按下第一個按鍵後才開始計時。', false);
 }
@@ -1671,7 +1389,6 @@ function endGame(title = '挑戰完成！', forced = false, noRecord = false) {
     saveLib();
     const levelAfter = getLevel();
     if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！</div>`;
-    if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始，比較容易跟上，也更有成就感。</div>`; logAct('unlock', '自選歌曲'); }
     saveProfile(); refreshProfileUI();
     logAct('finish', `${gameSource}｜${wpm} WPM｜${acc}%`);
   } else if (!forced) record = '打字數太少，未計入紀錄';
@@ -1697,7 +1414,7 @@ function gameKey(e) {
   e.preventDefault();
   if (!/^[\x20-\x7E]$/.test(e.key)) { setNotice('目前輸入的不是英文／半形符號，請切換成英文輸入法。', true); return; }
   lastKeyAt = Date.now();
-  if (!hasStartedTyping) { hasStartedTyping = true; startTime = Date.now(); setNotice('計時開始！', false); stopTimer(); timerInterval = setInterval(updateStats, 100); songStart(); }
+  if (!hasStartedTyping) { hasStartedTyping = true; startTime = Date.now(); setNotice('計時開始！', false); stopTimer(); timerInterval = setInterval(updateStats, 100); }
   const it = activeSentences[currentSentenceIdx]; if (!it) { endGame(); return; }
   const ex = it.text[currentCharIdx];
   if (e.key === ex) {
@@ -1705,7 +1422,7 @@ function gameKey(e) {
     hitCount[ex] = (hitCount[ex] || 0) + 1;
     playBeep(); currentCharIdx++; totalTyped++; renderLines();
     if (currentCharIdx >= it.text.length) {
-      currentSentenceIdx++; currentCharIdx = 0; songResume();
+      currentSentenceIdx++; currentCharIdx = 0;
       if (currentSentenceIdx >= activeSentences.length) setTimeout(() => { if (isPlaying) endGame(gameMode === 'timeAttack' ? '挑戰完成！' : '恭喜完成全部文本！'); }, 150);
       else setTimeout(() => { if (isPlaying) renderLines(); }, 100);
     }
@@ -1879,7 +1596,6 @@ function kpEnd(title, forced = false, noRecord = false) {
     Object.entries(kpTimes).forEach(([k, arr]) => { const st = playerData.kpStats[k] || { n: 0, avg: 0 }, sum = arr.reduce((a, b) => a + b, 0), n = st.n + arr.length; st.avg = (st.avg * st.n + sum) / n; st.n = Math.min(n, 60); playerData.kpStats[k] = st; });
     const levelAfter = getLevel();
     if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！（鍵盤位置與句子文章合計等級）</div>`;
-    if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始。</div>`; }
     saveProfile(); refreshProfileUI(); logAct('finish', `鍵盤位置｜${KP_RANGES[kpRange].label}｜${acc}%`);
   } else if (!forced) record = '打對的鍵太少，未計入紀錄';
   const cell = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
@@ -1954,7 +1670,7 @@ function exportBackup() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' })), a = document.createElement('a');
   a.href = url; a.download = `type95-backup-${dayKey(Date.now())}.json`; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  backupMsg(`已匯出：${history.length} 筆練習紀錄、倉庫 ${library.items.length} 項（音檔不含在內）。`);
+  backupMsg(`已匯出：${history.length} 筆練習紀錄、倉庫 ${library.items.length} 項。`);
 }
 async function importBackup(ev) {
   const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return;
@@ -1970,14 +1686,12 @@ async function importBackup(ev) {
   if (d.tutorialCompleted) lsSet(K.tut, 'true');
   if (d.settings && typeof d.settings === 'object') { settings = { ...settings, ...d.settings }; saveSettings(); applySettings(); }
   loadAll(); let lost = 0;
-  for (const it of library.items) { if (it.type === 'lyrics' && it.meta && it.meta.hasAudio) { let ok = false; try { ok = !!(await AudioStore.get(it.id)); } catch (e) {} if (!ok) { it.meta.hasAudio = false; lost++; } } }
   saveLib(); refreshProfileUI(); renderSettings();
-  backupMsg(`匯入完成：${hist.length} 筆紀錄、倉庫 ${items.length} 項。` + (lost ? `有 ${lost} 首歌的音檔不在備份內，需要重新附上。` : ''));
+  backupMsg(`匯入完成：${hist.length} 筆紀錄、倉庫 ${items.length} 項。`);
 }
 function resetAllData() {
   if (dev.on) return backupMsg('開發者模式中無法重設，請先結束開發者模式。', true);
   if ((prompt('這會刪除所有練習紀錄、倉庫文本、解鎖進度與設定，且無法復原。\n建議先匯出備份。\n\n若確定，請輸入 RESET：') || '').trim() !== 'RESET') return;
-  library.items.filter(i => i.type === 'lyrics').forEach(i => AudioStore.del(i.id).catch(() => {}));
   [K.profile, K.hist, K.lib, K.tut, K.act, SET_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   location.reload();
 }
@@ -2005,12 +1719,11 @@ function devToggle() {
 function devExit() {
   dev.on = false; dev.level = null; dev.noIdle = false; dev.forceFirstRun = false;
   $('devPanel').style.display = 'none'; $('devBadge').style.display = 'none';
-  AudioStore.mem.clear();
   if (acct) { loadAll(); refreshProfileUI(); if (!isPlaying) switchTab(isTutorialCompleted() ? (currentTab === 'tutorial' ? 'home' : currentTab) : 'tutorial'); }
 }
 function devSetLevel(n) {
   n = Math.max(1, Math.min(99, Math.floor(+n) || 1)); dev.level = n; $('devLevel').value = n;
-  devStatus(`等級已設為 Lv.${n}（自選歌曲需 Lv.${SONG_LEVEL}）`); devRefresh();
+  devStatus(`等級已設為 Lv.${n}`); devRefresh();
 }
 function devUnlockQuotes() {
   let n = 0;
@@ -2020,21 +1733,8 @@ function devUnlockQuotes() {
   });
   devStatus(`已解鎖全部文章（新增 ${n} 篇到倉庫）`); devRefresh();
 }
-function makeToneWav(sec) {
-  const sr = 8000, n = sr * sec, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
-  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) { const f = 220 * Math.pow(2, (Math.floor(i / sr / 2) % 5) / 12); v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * f * i / sr) * 3000, true); }
-  return new Blob([buf], { type: 'audio/wav' });
-}
-async function devAddSampleSong() {
-  const lines = ['Rainy window, morning light', 'Coffee cooling on the sill', 'Footsteps fade along the street', 'The city is waking up still', 'Hold the moment, hold it near', 'Every second slips away', 'Type it slowly, type it clear', 'We will find the words today'];
-  const text = lines.map((l, i) => `[00:${String(3 + i * 5).padStart(2, '0')}.00]${l}`).join('\n'), id = uid();
-  await AudioStore.put(id, makeToneWav(44));
-  library.items.push({ id, type: 'lyrics', name: 'Dev Sample - Original Song', category: '歌詞', text, meta: { artist: 'Dev Sample', title: 'Original Song', previewUrl: '', hasAudio: true, audioName: 'test-tone.wav (44s)' }, created: Date.now(), updated: Date.now() });
-  devStatus('已新增範例歌曲：原創歌詞＋帶時間軸（每句 5 秒）＋ 44 秒測試音檔，可測試完整播放與同步。'); devRefresh();
-}
 function devFakeHistory() {
-  const srcs = ['限時挑戰', '耐力通關', '名句收藏', 'Dev Sample - Original Song'];
+  const srcs = ['限時挑戰', '耐力通關', '名句收藏'];
   for (let i = 0; i < 36; i++) {
     const day = 17 - Math.floor(i / 2), t = Date.now() - day * 86400000 - (i % 2) * 3600000, wpm = Math.round(18 + i * 1.0 + Math.random() * 8);
     history.push({ t, mode: 'timeAttack', wpm, acc: Math.round(88 + Math.random() * 11), chars: Math.round(150 + Math.random() * 250), errors: Math.round(Math.random() * 12), secs: 60, src: srcs[i % srcs.length], types: { spelling: Math.round(Math.random() * 4), neighbor: Math.round(Math.random() * 5), case: Math.round(Math.random() * 2), double: Math.round(Math.random() * 2), skip: Math.round(Math.random() * 2) } });
