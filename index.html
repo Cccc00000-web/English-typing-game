@@ -179,7 +179,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
 .nav-drop-head{width:100%;font-size:23px}
 .nav-drop-head .drop-arrow{margin-left:auto;font-size:11px;color:var(--amber);transition:none}
 .nav-drop-list{display:none;flex-direction:column;gap:6px}
-.nav-drop:hover .nav-drop-list,.nav-drop:focus-within .nav-drop-list,.nav-drop.open .nav-drop-list{display:flex}
+.nav-drop:hover .nav-drop-list,.nav-drop.open .nav-drop-list{display:flex}
 .nav-drop:hover .drop-arrow,.nav-drop.open .drop-arrow{transform:rotate(180deg);display:inline-block}
 .nav-drop.has-active>.nav-drop-head{color:var(--cyan);text-shadow:0 0 6px var(--cyan)}
 .kbd .k.ok rect{fill:#39ff88;fill-opacity:.95;stroke:#fff}
@@ -256,9 +256,8 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
        <option value="custom">倉庫文本（不限時）</option>
       </select></div>
      <div class="form-row" id="timeLimitGroup"><label for="timeSelect">限時秒數</label>
-      <select id="timeSelect"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></div>
+      <select id="timeSelect"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select><span class="note">時間到時，要已打完文章的 40% 才算練習一次</span></div>
      <div class="form-row" id="articlePickGroup"><label for="articleSelect">內建文章</label><select id="articleSelect"></select></div>
-     <p class="note" id="articleNote">每次挑戰會打一篇英文文章。完成 40% 以上算練習一次，同一篇練習 3 次就永久收進倉庫，之後可閱讀全文與重點詞彙。</p>
      <p class="note" id="weakNote" style="display:none"></p>
      <div class="form-row" id="textPickGroup" style="display:none"><label for="libSelect">練習文本</label>
       <select id="libSelect" onchange="songInfo()"></select><span class="note" id="libSelectHint"></span></div>
@@ -275,7 +274,6 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
       <p class="note">音樂會依歌詞一句一句往下播：你打得比音樂快或一樣快，音樂持續播放；比音樂慢，音樂會停在該句結尾，等你打完再繼續。</p>
       <p class="note" id="songInfoTxt"></p>
      </div>
-     <p class="note">進入前會先確認英文輸入法；按下第一個按鍵後才開始計時。挑戰中可隨時暫停並開啟指法教學複習。</p>
      <div class="row-actions"><button class="btn primary" onclick="startGame()">▶ 開始挑戰</button></div>
     </div>
    </div>
@@ -288,7 +286,7 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
     <div class="win-body">
      <h2>鍵盤位置</h2>
      <div class="inset" style="padding:10px 12px;margin:8px 0 12px"><h3 style="margin-bottom:6px">📖 玩法說明</h3>
-      <p class="note" style="color:var(--ink)">請看著螢幕、不要看實體鍵盤，<b>框起來的就是要按的鍵</b>，依指示直接按出對應的鍵。（按下哪個鍵，螢幕上的鍵盤也會同步亮起）</p></div>
+      <p class="note" style="color:var(--ink)">請看著螢幕、不要看實體鍵盤，框起來的就是要按的鍵，依指示直接按出對應的鍵<br>（按下哪個鍵，螢幕上的鍵盤也會同步亮起）</p></div>
      <div class="form-row"><label for="kpRange">練習範圍</label><select id="kpRange">
       <option value="home">基準列（asdfghjkl;）</option><option value="top">上排（qwertyuiop）</option><option value="bottom">下排（zxcvbnm,./）</option>
       <option value="letters">全部字母</option><option value="numbers">數字列</option><option value="symbols">符號</option>
@@ -542,7 +540,7 @@ const K = { get profile() { return KP() + 'profile'; }, get hist() { return KP()
   old: 'solo_typing_player_data', lp: 'typing_practice_player_data', lh: 'typing_history_v1', ll: 'typing_library_v1', lt: 'typing_tutorial_completed' };
 let playerData, history, library, activity;
 function freshState() {
-  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false, kpStats: {} };
+  playerData = { name: '玩家', title: 'BEGINNER TYPIST', maxWpm: 0, avatar: '👤', avatarBorder: '#2ee6ff', tutorialCompleted: false, loginCount: 0, keyErrors: {}, kpKeyErrors: {}, bcount: {}, songUnlockSeen: false, customText: '', libMigrated: false, kpStats: {} };
   history = []; library = { items: [], categories: [...DEF_CATS] }; activity = [];
 }
 freshState();
@@ -552,6 +550,7 @@ function loadAll() {
   const saved = lsJson(K.profile, null) || lsJson(K.old, null);
   if (saved) playerData = { ...playerData, ...saved };
   if (!playerData.keyErrors) playerData.keyErrors = {};
+  if (!playerData.kpKeyErrors) playerData.kpKeyErrors = {};
   if (!playerData.bcount) playerData.bcount = {};
   if (!playerData.kpStats) playerData.kpStats = {};
   history = lsJson(K.hist, []); activity = lsJson(K.act, []);
@@ -565,12 +564,15 @@ function loadAll() {
   playerData.libMigrated = true;
 }
 const saveProfile = () => acct && !dev.on && lsSet(K.profile, JSON.stringify(playerData));
-const saveHist = () => acct && !dev.on && lsSet(K.hist, JSON.stringify(history.slice(-500)));
+const saveHist = () => { if (!acct || dev.on) return;
+  if (history.length > 500) { const old = history.splice(0, history.length - 500); playerData.archivedChars = (playerData.archivedChars || 0) + old.reduce((a, h) => a + (h.chars || 0), 0); saveProfile(); }
+  lsSet(K.hist, JSON.stringify(history)); };
+const totalCharsAll = () => (playerData.archivedChars || 0) + history.reduce((a, h) => a + h.chars, 0);
 const saveLib = () => acct && !dev.on && lsSet(K.lib, JSON.stringify(library));
 const isTutorialCompleted = () => dev.on ? !dev.forceFirstRun : (!!acct && (lsGet(K.tut) === 'true' || playerData.tutorialCompleted === true));
 function markTutorialCompleted() { if (dev.on) { dev.forceFirstRun = false; return; } lsSet(K.tut, 'true'); playerData.tutorialCompleted = true; saveProfile(); logAct('tutorial', '完成指法教學'); }
 function logAct(type, detail) { if (!acct || dev.on) return; activity.push({ t: Date.now(), type, detail: detail || '' }); if (activity.length > 500) activity = activity.slice(-500); lsSet(K.act, JSON.stringify(activity)); }
-function getLevel() { if (dev.on && dev.level) return dev.level; const c = history.reduce((a, h) => a + h.chars, 0); return Math.floor(Math.sqrt(c / 200)) + 1; }
+function getLevel() { if (dev.on && dev.level) return dev.level; const c = totalCharsAll(); return Math.floor(Math.sqrt(c / 200)) + 1; }
 
 /* ---- 帳戶（目前存在這台裝置；之後可換成伺服器 API） ---- */
 const normId = s => String(s || '').trim().toLowerCase();
@@ -961,49 +963,54 @@ function barChart() {
   days.forEach((d, i) => { const h = (H - T - B) * d.v / max; s += `<rect x="${L + i * bw + 3}" y="${H - B - h}" width="${bw - 6}" height="${h}" fill="${d.v ? '#39ff88' : '#2b2457'}"/>${i % 2 === 0 ? `<text x="${L + i * bw}" y="${H - 6}">${d.l}</text>` : ''}`; });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges"><line x1="${L}" x2="${W - 6}" y1="${H - B}" y2="${H - B}" stroke="#6a60b8"/><text x="2" y="${T + 6}">${Math.round(max)}</text><text x="2" y="${H - B}">0</text>${s}</svg>`;
 }
+let homeTab = 'keys';
+function homeSetTab(t) { homeTab = t; renderHome(); }
 function renderHome() {
-  const n = history.length, totalChars = history.reduce((a, h) => a + h.chars, 0), totalSecs = history.reduce((a, h) => a + h.secs, 0);
-  const last10 = history.slice(-10), prev10 = history.slice(-20, -10);
+  const totalChars = totalCharsAll();
   const avg = a => a.length ? Math.round(a.reduce((x, h) => x + h.wpm, 0) / a.length) : 0;
-  const avgAcc = last10.length ? Math.round(last10.reduce((x, h) => x + h.acc, 0) / last10.length) : 0;
   const level = getLevel(), curBase = (level - 1) ** 2 * 200, nextBase = level ** 2 * 200;
   const pct = Math.max(0, Math.min(100, Math.round((totalChars - curBase) / (nextBase - curBase) * 100)));
-  let trend = '';
-  if (prev10.length && last10.length) { const d = avg(last10) - avg(prev10); trend = `<p class="note" style="margin-top:6px">近 10 場平均比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '+' : ''}${d} WPM</b></p>`; }
-  const weak = Object.entries(playerData.keyErrors || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const tsum = {}; history.slice(-20).forEach(h => h.types && Object.entries(h.types).forEach(([k, v]) => { tsum[k] = (tsum[k] || 0) + v; }));
-  const tlist = Object.entries(tsum).filter(([k, v]) => ERR_TYPES[k] && v > 0).sort((a, b) => b[1] - a[1]);
-  const typesHtml = tlist.length ? `<h3 style="margin:14px 0 6px">失誤類型（近 20 場）</h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p>` : '';
-  const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc(h.src || '')}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
   const card = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   const artH = history.filter(h => h.mode !== 'keys'), keyH = history.filter(h => h.mode === 'keys');
-  const statCards = a => { const l10 = a.slice(-10), cs = a.reduce((x, h) => x + h.chars, 0), ss = a.reduce((x, h) => x + h.secs, 0);
-    const mx = a.reduce((m, h) => Math.max(m, h.forced ? 0 : h.wpm), 0), ac = l10.length ? Math.round(l10.reduce((x, h) => x + h.acc, 0) / l10.length) : 0;
-    return card('最高 WPM', mx) + card('近10場平均 WPM', avg(l10)) + card('近10場正確率', ac + '%') + card('練習場次', a.length) + card('總打字數', cs) + card('總練習時間', fmtTime(ss)); };
+  const isKeys = homeTab === 'keys', H = isKeys ? keyH : artH;
+  // ---- 目前分頁的統計 ----
+  const l10 = H.slice(-10), p10 = H.slice(-20, -10);
+  const cs = H.reduce((x, h) => x + h.chars, 0), ss = H.reduce((x, h) => x + h.secs, 0);
+  const mx = isKeys ? H.reduce((m, h) => Math.max(m, h.forced ? 0 : h.wpm), 0) : playerData.maxWpm;
+  const ac = l10.length ? Math.round(l10.reduce((x, h) => x + h.acc, 0) / l10.length) : 0;
+  let trend = '';
+  if (p10.length && l10.length) { const d = avg(l10) - avg(p10); trend = `<p class="note" style="margin-top:6px">近 10 場平均比前 10 場 <b style="color:${d >= 0 ? 'var(--green)' : 'var(--red)'}">${d >= 0 ? '+' : ''}${d} WPM</b></p>`; }
+  const weak = Object.entries((isKeys ? playerData.kpKeyErrors : playerData.keyErrors) || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const tsum = {}; H.slice(-20).forEach(h => h.types && Object.entries(h.types).forEach(([k, v]) => { tsum[k] = (tsum[k] || 0) + v; }));
+  const tlist = Object.entries(tsum).filter(([k, v]) => ERR_TYPES[k] && v > 0).sort((a, b) => b[1] - a[1]);
+  const typesHtml = tlist.length ? `<h3 style="margin:14px 0 6px">失誤類型（近 20 場）</h3>${tlist.map(([k, v]) => `<div class="err-tag"><span>${ERR_TYPES[k].label}</span><b style="color:var(--amber)">${v}</b></div>`).join('')}<p class="note" style="margin-top:6px">最多的是「${ERR_TYPES[tlist[0][0]].label}」：${ERR_TYPES[tlist[0][0]].tip}</p>` : '';
+  const weakBtn = weak.length ? `<div class="row-actions"><button class="btn primary" onclick="${isKeys ? 'kpWeakStart()' : 'weakDrillStart()'}">▶ 弱鍵專練（${weak.slice(0, 5).map(([c]) => esc(c === ' ' ? 'Space' : c)).join(' ')}）</button></div><p class="note" style="margin-top:6px">${isKeys ? '鍵盤位置練習時，這些鍵會更常出現；每正確按 10 次，該鍵的錯誤紀錄就減 1。' : '自動挑出最常錯的鍵出練習句；每正確打 10 次，該鍵的錯誤紀錄就減 1。'}</p>` : '';
+  const tabBtn = (id, label) => `<button class="btn${homeTab === id ? ' primary' : ''}" role="tab" aria-selected="${homeTab === id}" onclick="homeSetTab('${id}')">${label}</button>`;
+  // ---- 兩項合計：最近紀錄 ----
+  const rows = history.slice(-8).reverse().map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${h.mode === 'keys' ? '⌨ ' : ''}${esc((h.src || '').replace(/^(看鍵盤練習|鍵盤位置)・/, '鍵盤位置・'))}</td><td>${h.wpm}</td><td>${h.acc}%</td><td>${fmtTime(h.secs)}</td></tr>`).join('');
   $('pageHome').innerHTML = `
   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-home"/></svg><span class="grow">DESKTOP — 首頁</span><span class="wb"></span><span class="wb"></span></div>
    <div class="win-body"><div class="banner"><svg class="ico lg"><use href="#i-pyr"/></svg>
     <div style="flex:1;min-width:220px"><h1>歡迎回來，${esc(playerData.name)}</h1><p class="note">${esc(playerData.title)}　·　登入第 ${playerData.loginCount} 次　·　等級 ${level}</p>
     <div class="inset xpbar" title="距離下一級 ${pct}%"><i style="width:${pct}%"></i></div></div>
     </div>
-    <h3 style="margin:10px 0 6px">⌨ 鍵盤位置（看鍵盤盲打）</h3>
-    <div class="cards">${statCards(keyH)}</div>
-    <h3 style="margin:14px 0 6px">📄 句子文章</h3>
-    <div class="cards">${statCards(artH)}</div>
-    <div class="cards" style="margin-top:12px">${card('連續練習', calcStreak() + ' 天')}${card('目前等級（兩項合計）', 'Lv.' + level)}</div>
-    <p class="note" style="margin-top:6px">鍵盤位置與句子文章的數字分開記錄；等級由兩項的打字量合併計算。</p>
+    <div class="cards">${card('連續練習', calcStreak() + ' 天')}${card('目前等級（兩項合計）', 'Lv.' + level)}${card('總打字數（兩項合計）', totalChars)}</div>
+   </div></div>
+  <div class="win" style="margin-top:16px"><div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">練習統計（兩項分開計算）</span></div>
+   <div class="win-body">
+    <div class="home-tabs" role="tablist" style="display:flex;gap:8px;margin-bottom:12px">${tabBtn('keys', '⌨ 鍵盤位置')}${tabBtn('art', '📄 句子文章')}</div>
+    <div class="cards">${card('最高 WPM', mx)}${card('近10場平均 WPM', avg(l10))}${card('近10場正確率', ac + '%')}${card('練習場次', H.length)}${card('總打字數', cs)}${card('總練習時間', fmtTime(ss))}</div>
+    <div class="grid2" style="margin-top:14px">
+     <div><h3 style="margin:0 0 6px">WPM 成長曲線</h3>${lineChart(H.slice(-20).map(h => h.wpm))}${trend}</div>
+     <div><h3 style="margin:0 0 6px">最常打錯的鍵</h3>
+      ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
+      ${weakBtn}${typesHtml}
+     </div>
+    </div>
    </div></div>
   <div class="grid2" style="margin-top:16px">
-   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-eye"/></svg><span class="grow">WPM 成長曲線</span></div><div class="win-body">${lineChart(history.slice(-20).map(h => h.wpm))}${trend}</div></div>
-   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">近 14 天打字量</span></div><div class="win-body">${barChart()}</div></div>
-  </div>
-  <div class="grid2" style="margin-top:16px">
-   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-sq"/></svg><span class="grow">最常打錯的鍵</span></div><div class="win-body">
-    ${weak.length ? `<div class="weak">${weak.map(([c, v]) => `<div class="inset k"><b>${esc(c === ' ' ? 'Space' : c)}</b><div class="note">${v} 次・${fingerOfChar(c)}</div></div>`).join('')}</div>` : '<div class="empty">還沒有錯誤紀錄。</div>'}
-    ${weak.length ? `<div class="row-actions"><button class="btn primary" onclick="weakDrillStart()">▶ 弱鍵專練（${weak.slice(0, 5).map(([c]) => esc(c === ' ' ? 'Space' : c)).join(' ')}）</button></div><p class="note" style="margin-top:6px">自動挑出最常錯的鍵出練習句；每正確打 10 次，該鍵的錯誤紀錄就減 1。</p>` : ''}
-    ${typesHtml}
-   </div></div>
-   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">最近紀錄</span></div><div class="win-body">
+   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-cube"/></svg><span class="grow">近 14 天打字量（兩項合計）</span></div><div class="win-body">${barChart()}</div></div>
+   <div class="win"><div class="win-title"><svg class="ico"><use href="#i-dir"/></svg><span class="grow">最近紀錄（兩項合計）</span></div><div class="win-body">
     ${rows ? `<table class="tbl"><tr><th>日期</th><th>文本</th><th>WPM</th><th>正確率</th><th>時間</th></tr>${rows}</table>` : '<div class="empty">還沒有紀錄，開始你的第一場挑戰吧！</div>'}
    </div></div>
   </div>`;
@@ -1209,7 +1216,7 @@ async function songSearch() {
 }
 function renderSongs() {
   const L = libState, lv = getLevel(), locked = lv < SONG_LEVEL;
-  const need = Math.max(0, (SONG_LEVEL - 1) ** 2 * 200 - history.reduce((a, h) => a + h.chars, 0));
+  const need = Math.max(0, (SONG_LEVEL - 1) ** 2 * 200 - totalCharsAll());
   const back = `<div class="lib-bar"><button class="btn" onclick="stopPreview();libState.view='files';renderLibrary()">← 回到倉庫</button><b style="color:var(--amber)">🎵 歌曲／歌詞挑戰</b></div>`;
   const lyricsNote = `<div class="dialog" style="border-color:var(--amber)"><b style="color:var(--amber)">關於歌詞</b>　歌詞受著作權保護，所以本遊戲<b>不提供、也不自動下載歌詞</b>。請自行貼上你有權使用的歌詞，內容只會存在你的瀏覽器裡，僅供個人打字練習。</div>`;
   if (locked) {
@@ -1295,7 +1302,6 @@ function toggleModeSettings() {
   $('timeLimitGroup').style.display = m === 'timeAttack' ? 'flex' : 'none';
   const noArt = m === 'custom' || m === 'weak';
   $('articlePickGroup').style.display = noArt ? 'none' : 'flex';
-  $('articleNote').style.display = noArt ? 'none' : 'block';
   const wk = weakKeys(); $('weakNote').style.display = m === 'weak' ? 'block' : 'none';
   $('weakNote').innerHTML = wk.length ? `針對你最常打錯的鍵出題：<b style="color:var(--amber)">${wk.map(k => esc(k === ' ' ? 'Space' : k)).join('　')}</b>。共 12 行，不限時；每正確打 10 次，該鍵的錯誤紀錄就會減 1。` : '還沒有錯誤紀錄，先完成幾次挑戰，系統就會找出你的弱鍵。';
   $('textPickGroup').style.display = m === 'custom' ? 'flex' : 'none';
@@ -1332,7 +1338,7 @@ async function resolveSongSource(it) {
 let hitCount = {}, lastErr = null, errNotice = false, errWeighted = 0, errTypeCounts = {};
 const WORDS = "about above after again also always animal answer around ask away baby back ball basket beach because before begin better between bird black blue book bottle bright bring brother build busy butter call carry change check child circle city clean clear close cloud coffee cold color come cook cool corner country cover create cross crowd cry cup dance dark day dear deep desk dinner doctor dog door dream drink drive early earth easy eat edge egg empty enjoy enough every exact example face fall family far farm fast father field fight find fire first fish five flag floor flower fly follow food forest forget friend front fruit full funny game garden gentle gift glass glove gold good grass great green ground group grow guess guitar hair half hand happy hard hat head heart heavy help high hill hold home honest hope horse hour house idea important island jacket jelly job join joke journey juice jump just keep key kind king kitchen knee knife know lake large laugh learn leave lemon letter light line little live lock long look love lucky lunch machine magic make many map market master match maybe meet memory middle milk mirror money moon morning mother mountain move music name narrow near never new night noise north nothing number ocean often old open orange order outside paint paper party peace pencil people pepper phone piano picture piece pizza place plan plant play please pocket point polite pool poor power pretty prize quick quiet quite quote rabbit rain read ready really red remember rice right river road rock room round run safe salt same sand school sea second see seven shadow shape sharp sheep ship shirt shoe short shout show silver simple sing sister sit sky sleep slow small smile snow soft some song sorry sound south space speak special spring square stand star start stone story street strong study sugar summer sun sweet table take talk tall taste tea teach tell ten thank thing think three throw ticket time tiny today together tomorrow touch tower toy train travel tree trust truth try turn twelve under until upon use valley very village visit voice wait walk wall want warm wash watch water wave way weather week west wheel white wind window winter wish woman wonder wood word work world write yellow young zebra zero zone quiz jazz fix box exit extra queen";
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function weakKeys(n = 5) { return Object.entries(playerData.keyErrors || {}).filter(([k, v]) => k !== ' ' && v > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]); }
+function weakKeys(n = 5, src) { return Object.entries((src === 'kp' ? playerData.kpKeyErrors : playerData.keyErrors) || {}).filter(([k, v]) => k !== ' ' && v > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]); }
 function buildWeakDrill(keys, total = 12) {
   const words = WORDS.split(' '), rnd = n => shuffle([...words]).slice(0, n), pairs = { '(': ')', '[': ']', '{': '}', '<': '>' }, closers = { ')': '(', ']': '[', '}': '{', '>': '<' };
   const lineFor = k => {
@@ -1632,7 +1638,7 @@ const kpTypeLabel = t => KP_TYPE_LABEL[t] || ERR_TYPES[t].label;
 const kpTypeTip = t => KP_TYPE_TIP[t] || ERR_TYPES[t].tip;
 
 function kpBuildSeq(range, n, weak) {
-  const pool = [...KP_RANGES[range].keys], wk = weak ? weakKeys(8).filter(k => pool.includes(k)) : [], seq = []; let prev = '';
+  const pool = [...KP_RANGES[range].keys], wk = weak ? weakKeys(8, 'kp').filter(k => pool.includes(k)) : [], seq = []; let prev = '';
   while (seq.length < n) {
     const k = (wk.length && Math.random() < 0.4) ? wk[Math.floor(Math.random() * wk.length)] : pool[Math.floor(Math.random() * pool.length)];
     if (k === prev && pool.length > 1) continue;
@@ -1641,6 +1647,10 @@ function kpBuildSeq(range, n, weak) {
   return seq;
 }
 function kpNotice(m, warn) { const el = $('kpNotice'); el.textContent = m; el.classList.toggle('warn', !!warn); }
+function kpWeakStart() {
+  if (!weakKeys(8, 'kp').length) { alert('還沒有錯誤紀錄，先完成幾次鍵盤位置練習吧！'); return; }
+  switchTab('keys'); $('kpWeak').checked = true; kpStart();
+}
 function kpStart() { requireEnglishIME(() => kpBegin(), () => {}); }
 function kpBegin() {
   kpRange = $('kpRange').value;
@@ -1725,15 +1735,15 @@ function kpEnd(title, forced = false, noRecord = false) {
   let extra = '', record = '';
   if (noRecord) record = '⏱ 停留過久，本次不記錄';
   else if (kpTyped >= 5) {
-    history.push({ t: Date.now(), mode: 'keys', wpm, acc, chars: kpTyped, errors: kpErr, secs, src: '看鍵盤練習・' + KP_RANGES[kpRange].label, forced, types: { ...kpTypes } }); saveHist();
-    kpLog.filter(x => ERR_TYPES[x.type].weak).forEach(x => { playerData.keyErrors[x.ex] = (playerData.keyErrors[x.ex] || 0) + 1; });
-    Object.keys(kpHit).forEach(k => { if (playerData.keyErrors[k]) { const v = playerData.keyErrors[k] - Math.floor(kpHit[k] / 10); if (v > 0) playerData.keyErrors[k] = v; else delete playerData.keyErrors[k]; } });
+    history.push({ t: Date.now(), mode: 'keys', wpm, acc, chars: kpTyped, errors: kpErr, secs, src: '鍵盤位置・' + KP_RANGES[kpRange].label, forced, types: { ...kpTypes } }); saveHist();
+    kpLog.filter(x => ERR_TYPES[x.type].weak).forEach(x => { playerData.kpKeyErrors[x.ex] = (playerData.kpKeyErrors[x.ex] || 0) + 1; });
+    Object.keys(kpHit).forEach(k => { if (playerData.kpKeyErrors[k]) { const v = playerData.kpKeyErrors[k] - Math.floor(kpHit[k] / 10); if (v > 0) playerData.kpKeyErrors[k] = v; else delete playerData.kpKeyErrors[k]; } });
     playerData.kpStats = playerData.kpStats || {};
     Object.entries(kpTimes).forEach(([k, arr]) => { const st = playerData.kpStats[k] || { n: 0, avg: 0 }, sum = arr.reduce((a, b) => a + b, 0), n = st.n + arr.length; st.avg = (st.avg * st.n + sum) / n; st.n = Math.min(n, 60); playerData.kpStats[k] = st; });
     const levelAfter = getLevel();
     if (levelAfter > levelBefore) extra += `<div style="color:var(--amber)">⬆ 等級提升到 Lv.${levelAfter}！（鍵盤位置與句子文章合計等級）</div>`;
     if (levelAfter >= SONG_LEVEL && !playerData.songUnlockSeen) { playerData.songUnlockSeen = true; extra += `<div style="color:var(--cyan)">🎵 自選歌曲已解鎖！建議先選節奏慢、歌詞簡單的歌，並用 0.6× 慢速開始。</div>`; }
-    saveProfile(); refreshProfileUI(); logAct('finish', `看鍵盤練習｜${KP_RANGES[kpRange].label}｜${acc}%`);
+    saveProfile(); refreshProfileUI(); logAct('finish', `鍵盤位置｜${KP_RANGES[kpRange].label}｜${acc}%`);
   } else if (!forced) record = '打對的鍵太少，未計入紀錄';
   const cell = (k, v) => `<div class="inset card"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   $('kpResultTitle').textContent = title;
@@ -1762,7 +1772,7 @@ function kpRenderSetup() {
   const st = Object.entries(playerData.kpStats || {}).filter(([k, v]) => v.n >= 3).sort((a, b) => b[1].avg - a[1].avg).slice(0, 8);
   const recent = history.filter(h => h.mode === 'keys').slice(-5).reverse();
   $('kpStatsBox').innerHTML = (st.length ? `<h3 style="margin-bottom:6px">反應最慢的鍵（近期平均）</h3><div class="weak">${st.map(([k, v]) => `<div class="inset k"><b style="color:var(--amber)">${esc(k === ' ' ? 'Space' : k)}</b><div class="note">${Math.round(v.avg)} 毫秒・${fingerOfChar(k)}</div></div>`).join('')}</div>` : '<div class="empty">完成幾次練習後，這裡會顯示你反應最慢的鍵，方便針對性練習。</div>') +
-    (recent.length ? `<h3 style="margin:14px 0 6px">最近 5 次</h3><table class="tbl"><tr><th>日期</th><th>範圍</th><th>速度</th><th>正確率</th></tr>${recent.map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc((h.src || '').replace('看鍵盤練習・', ''))}</td><td>${h.wpm}</td><td>${h.acc}%</td></tr>`).join('')}</table>` : '');
+    (recent.length ? `<h3 style="margin:14px 0 6px">最近 5 次</h3><table class="tbl"><tr><th>日期</th><th>範圍</th><th>速度</th><th>正確率</th></tr>${recent.map(h => `<tr><td>${dayKey(h.t).slice(5)}</td><td>${esc((h.src || '').replace(/^(看鍵盤練習|鍵盤位置)・/, ''))}</td><td>${h.wpm}</td><td>${h.acc}%</td></tr>`).join('')}</table>` : '');
 }
 
 function initApp() { applySettings(); document.body.classList.toggle('no-acct', !ACCOUNTS_ENABLED); startAuth(); if (DEV_ENABLED && /#dev$/i.test(location.hash)) devToggle(); }
@@ -1893,7 +1903,7 @@ function devFakeHistory() {
     history.push({ t, mode: 'timeAttack', wpm, acc: Math.round(88 + Math.random() * 11), chars: Math.round(150 + Math.random() * 250), errors: Math.round(Math.random() * 12), secs: 60, src: srcs[i % srcs.length], types: { spelling: Math.round(Math.random() * 4), neighbor: Math.round(Math.random() * 5), case: Math.round(Math.random() * 2), double: Math.round(Math.random() * 2), skip: Math.round(Math.random() * 2) } });
   }
   history.sort((x, y) => x.t - y.t);
-  ['e', 't', 'a', 'o', ';', 'p', 'q'].forEach((k, i) => playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 12 - i);
+  ['e', 't', 'a', 'o', ';', 'p', 'q'].forEach((k, i) => { playerData.keyErrors[k] = (playerData.keyErrors[k] || 0) + 12 - i; playerData.kpKeyErrors[k] = (playerData.kpKeyErrors[k] || 0) + 10 - i; });
   playerData.maxWpm = Math.max(playerData.maxWpm, ...history.map(h => h.wpm));
   devStatus('已產生 36 筆模擬練習紀錄（首頁圖表可檢視）'); devRefresh();
 }
