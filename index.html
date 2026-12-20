@@ -154,6 +154,14 @@ h3{font-size:10px;color:var(--amber)}
 .err-tag{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px dotted var(--hi);padding:2px 0;font-size:18px}
 .ime-gate{z-index:3000;background:rgba(3,1,12,.94)}
 #imeGateInput{width:100%;text-align:center;font-size:1.6rem;letter-spacing:4px;margin:10px 0}
+.rg-keys{display:flex;gap:28px;justify-content:center;margin:18px 0 12px}
+.rg-key{width:104px;padding:14px 0 10px;display:flex;flex-direction:column;align-items:center;background:var(--face2);border:3px solid var(--hi);color:var(--ink);font-size:2.6rem;font-weight:bold;line-height:1;box-shadow:0 7px 0 var(--lo);transition:transform .05s}
+.rg-key::after{content:'';width:24px;height:4px;background:currentColor;margin-top:8px;opacity:.7}
+.rg-key small{font-size:.8rem;font-weight:normal;color:var(--dim);margin-top:8px}
+.rg-key.down{transform:translateY(6px);box-shadow:0 1px 0 var(--lo);border-color:var(--green);color:var(--green);background:#12331f}
+.rg-key.down small{color:var(--green)}
+.rg-bar{height:12px;border:2px solid var(--hi);background:var(--lo);margin:0 auto 8px;max-width:320px}
+.rg-bar i{display:block;height:100%;width:0;background:var(--green)}
 .ime-status{min-height:26px;color:var(--dim)}.ime-status.err{color:var(--red)}.ime-status.ok{color:var(--green)}
 @media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{position:static}.side-nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav-drop{grid-column:1/-1}.avatar-btn{flex-direction:row;justify-content:flex-start;border-bottom:0}.avatar-square{width:52px;height:52px;font-size:1.6rem}.lib-grid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.stats-bar{grid-template-columns:repeat(2,1fr)}.arena{height:240px}}
 
@@ -516,6 +524,21 @@ input[type=range]{accent-color:var(--mag);width:200px;vertical-align:middle}
    <input id="imeGateInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="typing" aria-label="輸入 typing 以驗證英文輸入法">
    <div id="imeGateStatus" class="ime-status" role="status"></div>
    <button class="btn" id="imeGateCancel" onclick="cancelImeGate()">← 返回</button>
+  </div>
+ </div>
+</div>
+
+<!-- 準備姿勢確認 -->
+<div id="readyGate" class="modal ime-gate" role="dialog" aria-modal="true" aria-labelledby="readyGateTitle">
+ <div class="win" style="max-width:520px">
+  <div class="win-title"><svg class="ico"><use href="#i-kbd"/></svg><span class="grow">READY CHECK</span><span class="wb"></span></div>
+  <div class="win-body" style="text-align:center">
+   <h2 id="readyGateTitle">準備姿勢確認</h2>
+   <p style="text-align:left;margin-top:8px">把<b>左手食指放在 <span style="color:var(--amber)">F</span></b>、<b>右手食指放在 <span style="color:var(--amber)">J</span></b>，其餘手指自然放在旁邊的基準列。然後<b>同時按下 F 與 J 並按住</b>，表示你已準備好。<br><span class="note">F、J 鍵上通常有一個小凸點，不用低頭就能摸到這個位置。</span></p>
+   <div class="rg-keys"><div class="rg-key" id="rgF">F<small>左手食指</small></div><div class="rg-key" id="rgJ">J<small>右手食指</small></div></div>
+   <div class="rg-bar"><i id="rgBar"></i></div>
+   <div id="readyGateStatus" class="ime-status" role="status">等待你按下 F 與 J…</div>
+   <button class="btn" onclick="cancelReady()">← 返回</button>
   </div>
  </div>
 </div>
@@ -900,6 +923,44 @@ function cancelImeGate() { const cb = imeOnCancel; closeImeGate(); if (cb) cb();
   });
   input.addEventListener('keydown', e => { if (e.key === 'Escape') cancelImeGate(); });
 })();
+
+/* ================= 準備姿勢確認（F＋J） ================= */
+const READY_HOLD_MS = 600;
+let readyOpen = false, readyOnPass = null, readyDown = new Set(), readyT = null, readyDone = false, readyTimer = null;
+function setReadyStatus(m, c) { const el = $('readyGateStatus'); el.textContent = m; el.className = 'ime-status' + (c ? ' ' + c : ''); }
+function requireReady(onPass) {
+  readyOpen = true; readyOnPass = onPass; readyDown = new Set(); readyT = null; readyDone = false;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  $('rgBar').style.width = '0'; $('rgF').classList.remove('down'); $('rgJ').classList.remove('down');
+  setReadyStatus('等待你按下 F 與 J…', ''); $('readyGate').style.display = 'flex';
+  clearInterval(readyTimer); readyTimer = setInterval(readyTick, 30);
+}
+function closeReady() { readyOpen = false; readyOnPass = null; clearInterval(readyTimer); readyTimer = null; $('readyGate').style.display = 'none'; }
+function cancelReady() { closeReady(); }
+function readyTick() {
+  if (!readyOpen || readyDone) return;
+  const both = readyDown.has('KeyF') && readyDown.has('KeyJ');
+  if (!both) { readyT = null; $('rgBar').style.width = '0'; return; }
+  if (readyT === null) readyT = performance.now();
+  const p = Math.min(1, (performance.now() - readyT) / READY_HOLD_MS); $('rgBar').style.width = (p * 100) + '%';
+  if (p >= 1) { readyDone = true; playBeep(); setReadyStatus('✔ 準備完成！請放開按鍵，遊戲就會開始。', 'ok'); readyMaybeGo(); }
+}
+function readyMaybeGo() {
+  if (!readyOpen || !readyDone || readyDown.size) return;
+  const cb = readyOnPass; closeReady(); setTimeout(() => { if (cb) cb(); }, 250);
+}
+window.addEventListener('keydown', e => {
+  if (!readyOpen) return;
+  if (e.key === 'Escape') { e.preventDefault(); cancelReady(); return; }
+  e.preventDefault();
+  if (e.code === 'KeyF' || e.code === 'KeyJ') { readyDown.add(e.code); $(e.code === 'KeyF' ? 'rgF' : 'rgJ').classList.add('down'); if (!readyDone) setReadyStatus(readyDown.size === 2 ? '保持按住…' : '還差另一隻食指：' + (e.code === 'KeyF' ? '右手按 J' : '左手按 F'), ''); }
+  else if (!e.repeat && !readyDone && !['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key)) setReadyStatus('請只用兩手食指按 F 與 J。', 'err');
+}, true);
+window.addEventListener('keyup', e => {
+  if (!readyOpen) return;
+  if (e.code === 'KeyF' || e.code === 'KeyJ') { readyDown.delete(e.code); $(e.code === 'KeyF' ? 'rgF' : 'rgJ').classList.remove('down'); if (!readyDone) setReadyStatus('等待你按下 F 與 J…', ''); readyMaybeGo(); }
+}, true);
+window.addEventListener('blur', () => { if (!readyOpen) return; readyDown.clear(); $('rgF').classList.remove('down'); $('rgJ').classList.remove('down'); readyT = null; if (readyDone) readyMaybeGo(); else setReadyStatus('等待你按下 F 與 J…', ''); });
 
 /* ================= 分頁 ================= */
 let currentTab = 'home', tutPage = null, tutModal = null;
@@ -1398,7 +1459,7 @@ async function startGame(reuse = false) {
     if (it.type === 'lyrics') await resolveSongSource(it); else songSrc = null;
   }
   $('resultModal').style.display = 'none';
-  requireEnglishIME(() => beginGame(reuse), () => {});
+  requireEnglishIME(() => requireReady(() => beginGame(reuse)), () => {});
 }
 function beginGame(reuse) {
   if (!reuse && !pickSentences()) { alert('這份文本沒有可練習的英文內容。'); return; }
@@ -1602,7 +1663,7 @@ function gameKey(e) {
 window.addEventListener('keydown', e => {
   if (e.code) kbds.forEach(k => k.press(e.code, true));
   if (e.getModifierState) { capsOn = e.getModifierState('CapsLock'); kbds.forEach(k => k.caps(capsOn)); if (activeTutorial) activeTutorial.render(); }
-  if (imeGateOpen || $('authScreen').style.display === 'flex') return;
+  if (imeGateOpen || readyOpen || $('authScreen').style.display === 'flex') return;
   if (kpActive) { kpKey(e); return; }
   if (paused) { if (e.key === 'Escape') { e.preventDefault(); resumeGame(); } return; }
   if (activeTutorial) { activeTutorial.onKey(e); return; }
@@ -1651,7 +1712,7 @@ function kpWeakStart() {
   if (!weakKeys(8, 'kp').length) { alert('還沒有錯誤紀錄，先完成幾次鍵盤位置練習吧！'); return; }
   switchTab('keys'); $('kpWeak').checked = true; kpStart();
 }
-function kpStart() { requireEnglishIME(() => kpBegin(), () => {}); }
+function kpStart() { requireEnglishIME(() => requireReady(() => kpBegin()), () => {}); }
 function kpBegin() {
   kpRange = $('kpRange').value;
   kpSeq = kpBuildSeq(kpRange, +$('kpCount').value, $('kpWeak').checked);
